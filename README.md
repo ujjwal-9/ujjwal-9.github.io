@@ -40,6 +40,6 @@ Use `published: false` or keep work in `_drafts/` to exclude it from the build. 
 
 ## GitHub Pages
 
-In the repository’s **Settings → Pages**, choose **GitHub Actions** as the publishing source and keep the custom domain set to `ujjwal9.com`. If the github-pages environment restricts deployments to specific branches, allow `main`.
+Pushes to `main` and pull requests run checks and build the site. They do not deploy it. The live site currently uses the separate `gh-pages` branch.
 
-The [Pages workflow](.github/workflows/pages.yml) checks and builds pull requests. Pushes to `main` deploy the tested `dist/` artifact. The workflow can also run manually on `main`. The site needs no application server or Ruby installation. The old `master` and `gh-pages` branches are independent of this build.
+If you later want to publish this version, choose **GitHub Actions** under **Settings → Pages** and keep the custom domain set to `ujjwal9.com`. Allow deployments from `main` in the github-pages environment. GitHub shows the **Run workflow** control when the [Pages workflow](.github/workflows/pages.yml) is on the default branch. Run it manually on `main` to publish the tested `dist/` artifact. No application server or Ruby installation is needed.

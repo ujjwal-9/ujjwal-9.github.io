@@ -5,7 +5,7 @@ import '@fontsource/instrument-serif/latin-400-italic.css';
 import '../styles/site.css';
 import Arrow from '../components/Arrow.astro';
 const { title, description = 'I’m Ujjwal Upadhyay, an AI researcher working on medical imaging and 3D vision.', image = '/assets/img/ujjwal.webp' } = Astro.props;
-const nav = [['/', 'About'], ['/writings', 'Writing'], ['/research', 'Research'], ['/scratchpad', 'Notes']];
+const nav = [['/', 'Home'], ['/writings', 'Writing'], ['/research', 'Research'], ['/scratchpad', 'Notes']];
 const pathname = Astro.url.pathname.replace(/^\/index\.html$/, '/').replace(/\.html$/, '');
 const here = pathname.startsWith('/articles/') ? '/writings' : pathname;
 const email = 'mailto:ujjwalupadhyay8@gmail.com';
@@ -18,7 +18,7 @@ const pageTitle = title ? title + ' — Ujjwal Upadhyay' : 'Ujjwal Upadhyay — 
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>{pageTitle}</title>
     <meta name="description" content={description}/>
-    <meta name="theme-color" content="#f5f2e9"/>
+    <meta name="theme-color" content="#faf9f6"/>
     <meta property="og:title" content={pageTitle}/>
     <meta property="og:description" content={description}/>
     <meta property="og:image" content={new URL(image, Astro.site)}/>
@@ -36,11 +36,11 @@ const pageTitle = title ? title + ' — Ujjwal Upadhyay' : 'Ujjwal Upadhyay — 
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="mast">
-      <a href="/" class="brand" aria-label="Ujjwal Upadhyay — Home"><img width="48" height="40" src="/mark.svg" alt=""/></a>
+      <a href="/" class="brand" aria-label="Ujjwal Upadhyay — Home"><img width="42" height="42" src="/mark.svg" alt=""/><span>ujjwal9</span></a>
       <nav aria-label="Main">
         {nav.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a>)}
       </nav>
-      <a href={email} class="contact">Contact <Arrow/></a>
+      <a href={email} class="contact">Email <Arrow/></a>
     </header>
     <main id="main"><slot/></main>
     <footer class="colophon wrap">
