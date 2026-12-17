@@ -11,6 +11,26 @@ const domain = 'https://' + read('CNAME').trim();
 const articles = [...files].filter(f => f.startsWith('articles/') && f.endsWith('.html'));
 const talks = [...files].filter(f => f.startsWith('presentations/') && f.endsWith('.html'));
 
+test('homepage portrait variants match their advertised widths and are smaller than the original', async () => {
+  const home = read('index.html');
+  const original = readFileSync('dist/assets/img/ujjwal.webp');
+  assert.ok(home.includes('href="/assets/img/ujjwal.webp"'));
+  const variants = [...home.matchAll(/(\/portrait\/\d+\.webp) (\d+)w/g)];
+  assert.ok(variants.length >= 2);
+  for (const [, url, width] of variants) {
+    const data = readFileSync('dist' + url);
+    assert.equal((await sharp(data).metadata()).width, Number(width), url);
+    assert.ok(data.length < original.length, url);
+  }
+});
+
+test('only pages with rendered math load the KaTeX stylesheet', () => {
+  for (const file of [...articles, ...talks, 'scratchpad.html']) {
+    const html = read(file);
+    assert.equal(/<link [^>]*href="[^"]*katex[^"]*\.css"/i.test(html), html.includes('class="katex"'), file);
+  }
+});
+
 test('published copy and metadata contain no em dashes', () => {
   for (const file of files) {
     if (/\.(?:html|xml|svg|json)$/.test(file)) {

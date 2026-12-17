@@ -51,62 +51,15 @@ A query at the patient level might ask for the total number of studies, series o
 
 The table lists the corresponding [query attributes](https://www.medicalconnections.co.uk/kb/counting-studies-series-and-instances/). Each pair of hexadecimal numbers is a *tag*, a way to identify an attribute independent of the wording a viewer uses for it.
 
-<div class="table-wrapper">
-<table class="booktabs">
-<thead>
-<tr>
-<th>Attribute Name</th>
-<th>Tag</th>
-<th>Attribute Description</th>
-</tr>
-</thead>
-
-<tbody>
-<tr>
-<td>Number of Patient Related Studies</td>
-<td>(0020,1200)</td>
-<td>The number of studies that match the Patient level Query/Retrieve search criteria</td>
-</tr>
-
-<tr>
-<td>Number of Patient Related Series</td>
-<td>(0020,1202)</td>
-<td>The number of series that match the Patient level Query/Retrieve search criteria</td>
-</tr>
-
-<tr>
-<td>Number of Patient Related Instances</td>
-<td>(0020,1204)</td>
-<td>The number of composite object instances that match the Patient level Query/Retrieve search criteria</td>
-</tr>
-
-<tr>
-<td>Number of Study Related Series</td>
-<td>(0020,1206)</td>
-<td>The number of series that match the Study level Query/Retrieve search criteria</td>
-</tr>
-
-<tr>
-<td>Number of Study Related Instances</td>
-<td>(0020,1208)</td>
-<td>The number of composite object instances that match the Study level Query/Retrieve search criteria</td>
-</tr>
-
-<tr>
-<td>Number of Series Related Instances</td>
-<td>(0020,1209)</td>
-<td>The number of composite object instances in a Series that match the Series level Query/Retrieve search criteria</td>
-</tr>
-
-<tr>
-<td>SOP Classes in Study</td>
-<td>(0008,0062)</td>
-<td>The SOP Classes contained in the Study.</td>
-</tr>
-</tbody>
-</table>
-
-</div>
+| Attribute Name | Tag | Attribute Description |
+| --- | --- | --- |
+| Number of Patient Related Studies | (0020,1200) | The number of studies that match the Patient level Query/Retrieve search criteria |
+| Number of Patient Related Series | (0020,1202) | The number of series that match the Patient level Query/Retrieve search criteria |
+| Number of Patient Related Instances | (0020,1204) | The number of composite object instances that match the Patient level Query/Retrieve search criteria |
+| Number of Study Related Series | (0020,1206) | The number of series that match the Study level Query/Retrieve search criteria |
+| Number of Study Related Instances | (0020,1208) | The number of composite object instances that match the Study level Query/Retrieve search criteria |
+| Number of Series Related Instances | (0020,1209) | The number of composite object instances in a Series that match the Series level Query/Retrieve search criteria |
+| SOP Classes in Study | (0008,0062) | The SOP Classes contained in the Study. |
 
 ## Inside one DICOM file
 
@@ -156,38 +109,13 @@ $$
 
 That places water at 0 HU and air at −1000 HU. These [example ranges](https://en.wikipedia.org/wiki/Hounsfield_scale) give a sense of the scale.
 
-<div class="table-wrapper">
-<table class="booktabs">
-<tbody><tr>
-<th colspan="2">Substance</th>
-<th>HU
-</th></tr>
-<tr>
-<td colspan="2"><a href="https://en.wikipedia.org/wiki/Air" class="mw-redirect" title="Air">Air</a>
-</td>
-<td>−1000
-</td></tr>
-<tr>
-<td colspan="2"><a href="https://en.wikipedia.org/wiki/Fat" title="Fat">Fat</a>
-</td>
-<td>−120 to −90
-</td></tr>
-<tr>
-<td colspan="2">Soft tissue on <a href="https://en.wikipedia.org/wiki/Contrast_CT" title="Contrast CT">contrast CT</a>
-</td>
-<td>+100 to +300
-</td></tr>
-<tr>
-<td rowspan="2"><a href="https://en.wikipedia.org/wiki/Bone" title="Bone">Bone</a></td>
-<td>Cancellous</td>
-<td>+300 to +400
-</td></tr>
-<tr>
-<td>Cortical</td>
-<td>+1800 to +1900
-</td></tr>
-</tbody></table>
-</div>
+| Substance | HU |
+| --- | --- |
+| [Air](https://en.wikipedia.org/wiki/Air) | −1000 |
+| [Fat](https://en.wikipedia.org/wiki/Fat) | −120 to −90 |
+| Soft tissue on [contrast CT](https://en.wikipedia.org/wiki/Contrast_CT) | +100 to +300 |
+| Cancellous [bone](https://en.wikipedia.org/wiki/Bone) | +300 to +400 |
+| Cortical bone | +1800 to +1900 |
 
 ### Why the same scan can look different
 
@@ -244,7 +172,6 @@ Multiplanar reconstruction (MPR) uses the spatial relationship between slices to
 </figure>
 
 The report view displays documents such as a PDF alongside the study.
-
 
 Those three questions from the folder now have distinct answers. The hierarchy tells us what belongs together. The geometry tells us how the slices fit. Windowing explains why two views of the same pixels can look so different.
 

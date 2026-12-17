@@ -24,6 +24,7 @@ const pageTitle = title ? title + ' · Ujjwal Upadhyay' : 'Ujjwal Upadhyay · AI
     <link rel="canonical" href={new URL(pathname, Astro.site)}/>
     <link rel="alternate" type="application/rss+xml" title="Ujjwal Upadhyay" href="/feed.xml"/>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+    <slot name="head"/>
     {import.meta.env.PROD && <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-70SVKC0TJP"></script>}
     {import.meta.env.PROD && <script is:inline>
       window.dataLayer = window.dataLayer || [];

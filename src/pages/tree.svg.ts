@@ -5,23 +5,14 @@ export function GET() {
   const pick = (min: number, max: number) => Math.round(min + random() * (max - min));
   const repeat = (n: number, draw: (i: number) => string) => Array.from({ length:n }, (_,i) => draw(i)).join('');
 
-  const tips: [number,number][] = [];
-
-  // Each limb tapers into smaller, slightly crooked forks.
-  function fork(x:number, y:number, angle:number, length:number, depth:number):string {
-    const dx = Math.round(Math.sin(angle)*length);
-    const dy = Math.round(-Math.cos(angle)*length);
-    const bend = (random()-.5)*.38;
-    const twig = `<path d="M${x} ${y}q${Math.round(dx*.56-dy*bend)} ${Math.round(dy*.54+dx*bend)} ${dx} ${dy}" stroke-width="${.6+.12*depth**2}"/>`;
-    if (depth) {
-      return twig + fork(x+dx, y+dy, angle+random()*.76-.45, length*.71, depth-1)
-        + fork(x+Math.round(dx*.82),y+Math.round(dy*.82),angle+(random()>.52?1:-1)*(.5+random()*.86),length*.67,depth-1);
-    }
-    tips.push([x+dx,y+dy]);
-    return twig + repeat(pick(3,6),i => {
-      const a=Math.round(angle*57) + (i%2 ? -1 : 1)*pick(12,104);
-      return `<use href="#leaf" transform="translate(${x+dx} ${y+dy}) rotate(${a}) scale(${pick(47,105)/100})"/>`;
-    });
+  // Bake the leaf rotation into the two curves so the whole spray can share one path.
+  function leaf(x:number, y:number, degrees:number) {
+    // Small steps keep the paths compressible at the tree's display size.
+    const angle = Math.round(degrees / 10) * Math.PI / 18;
+    const scale = pick(5,10) / 10;
+    const c = Math.cos(angle) * scale, s = Math.sin(angle) * scale;
+    const offset = (u:number,v:number) => `${Math.round(u*c-v*s)} ${Math.round(u*s+v*c)}`;
+    return `M${x} ${y}q${offset(-8,-8)} ${offset(3,-19)} ${offset(2,13)} ${offset(-3,19)}Z`;
   }
 
   // x, y, aim in degrees, length and number of forks.
@@ -42,8 +33,25 @@ export function GET() {
   ];
   const fruitLocations: number[][] = [];
   const sprays = boughs.map(([x,y,angle,len,depth],i) => {
-    tips.length = 0;
-    const branch = fork(0,0,angle/57,len,depth);
+    const tips: [number,number][] = [];
+    const twigs = Array<string>(depth+1).fill('');
+    let leaves = '';
+    function fork(x:number, y:number, angle:number, length:number, d:number) {
+      const dx = Math.round(Math.sin(angle)*length);
+      const dy = Math.round(-Math.cos(angle)*length);
+      const bend = (random()-.5)*.38;
+      twigs[d] += `M${x} ${y}q${Math.round(dx*.56-dy*bend)} ${Math.round(dy*.54+dx*bend)} ${dx} ${dy}`;
+      if (d) {
+        fork(x+dx, y+dy, angle+random()*.76-.45, length*.71, d-1);
+        fork(x+Math.round(dx*.82),y+Math.round(dy*.82),angle+(random()>.52?1:-1)*(.5+random()*.86),length*.67,d-1);
+      } else {
+        tips.push([x+dx,y+dy]);
+        leaves += repeat(pick(3,6),j => leaf(x+dx, y+dy, Math.round(angle*57)+(j%2 ? -1 : 1)*pick(12,104)));
+      }
+    }
+    fork(0,0,angle/57,len,depth);
+    const branch = twigs.map((path,d) => `<path d="${path}" stroke-width="${(60+12*d*d)/100}"/>`).join('')
+      + `<path d="${leaves}" stroke="none"/>`;
     // Hang a fruit beneath an actual twig, keeping adjacent sprays apart.
     const tip = tips.find(([a,b]) => x+a > 12 && y+b > 40 &&
       fruitLocations.every(([u,v]) => Math.hypot(x+a-u,y+b-v)>50));
@@ -68,7 +76,6 @@ export function GET() {
       @keyframes rustle { 0%,100%{transform:skewX(-2deg) rotate(-1deg)} 50%{transform:skewX(2deg) rotate(1deg)} }
     </style>
     <defs>
-      <path id="leaf" d="M0 1Q-8 -7 3 -18Q5 -5 0 1" stroke="none"/>
       <g id="orange" stroke="none">
         <path d="M0 1Q2 -7 -2 -16" stroke="#152c2a" fill="none"/>
         <circle r="8.4" fill="#b8461e"/>

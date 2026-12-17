@@ -1,8 +1,7 @@
 ---
 import Site from '../layouts/Site.astro';
 import Arrow from '../components/Arrow.astro';
-import papers from '../data/papers.json';
-import { scholarProfile, scholarRecord, years } from '../research';
+import { scholarProfile, scholarRecord, publications } from '../research';
 ---
 <Site title="Research" description="Ujjwal Upadhyay’s papers, conference abstracts and patent on video understanding, 3D vision and medical imaging.">
   <div class="wrap page">
@@ -12,13 +11,13 @@ import { scholarProfile, scholarRecord, years } from '../research';
     </div>
     <p class="lead">I study how models interpret images and video, from motion hidden in a sequence of frames to small changes on brain scans.</p>
     <nav class="years" aria-label="Research by year">
-      {years.map(year => <a href={`#year-${year ?? 'other'}`}>{year ?? 'Other work'}</a>)}
+      {publications.map(([year]) => <a href={`#year-${year ?? 'other'}`}>{year ?? 'Other work'}</a>)}
     </nav>
-    {years.map(year =>
+    {publications.map(([year, papers]) =>
       <section id={`year-${year ?? 'other'}`}>
         <h2>{year ?? 'Other work'}</h2>
         <div>
-          {papers.filter(p => p.year === year).map(({title, authors, venue, url, abstract, summary, press, scholarId, project, preprint}) =>
+          {papers.map(({title, authors, venue, url, abstract, summary, press, scholarId, project, preprint}) =>
             <article>
               <p class="venue">{venue}</p>
               <h3>{url ? <a href={url}>{title} <Arrow/></a> : title}</h3>

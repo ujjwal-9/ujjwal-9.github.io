@@ -23,8 +23,8 @@ h2 { font-size: clamp(2.55rem,4.2vw,3.7rem) }
 .skip { position: fixed; z-index: 5; left: 1rem; top: -99px; padding: .7rem; background: var(--paper) }
 .skip:focus { top: 1rem }
 .wrap { width: min(88%, 1120px); margin-inline: auto }
-.mast, .mast nav, .brand, .contact, .colophon, .more { display: flex; align-items: center }
-.mast { width: min(88%, 1120px); margin: auto; height: var(--mast); display: grid; grid-template-columns: 1fr auto auto; column-gap: 3.5rem; border-bottom: 1px solid var(--line); font-size: 1rem; font-weight: 480 }
+.mast nav, .brand, .contact, .colophon, .more { display: flex; align-items: center }
+.mast { width: min(88%, 1120px); margin: auto; height: var(--mast); display: grid; align-items: center; grid-template-columns: 1fr auto auto; column-gap: 3.5rem; border-bottom: 1px solid var(--line); font-size: 1rem; font-weight: 480 }
 .brand { justify-self: start; gap: .65rem; font-size: 1.12rem; font-weight: 585; letter-spacing: -.025em }
 .mast nav { gap: clamp(1.5rem, 3.3vw, 4rem) }
 .mast nav a { position: relative; line-height: 40px }
@@ -42,12 +42,11 @@ h2 { font-size: clamp(2.55rem,4.2vw,3.7rem) }
 .dot { color: var(--orange) }
 @media(max-width:780px) {
   :root { --mast: 82px; font-size: 17px }
-  .mast { width: 88%; font-size: .98rem; gap: 1.65rem }
+  .mast { font-size: .98rem; gap: 1.65rem }
   .brand span { display: none }
   .brand img { width: 39px; height: 35px }
   .mast nav { gap: clamp(.75rem, 3.6vw, 1.6rem) }
   .contact { gap: .2rem }
-  .wrap { width: 88% }
   .colophon { flex-wrap: wrap; gap: 1rem; margin-top: 4rem }
   .colophon span { width: 100% }
   .section-title { margin-bottom: 1.5rem; flex-wrap: wrap }
