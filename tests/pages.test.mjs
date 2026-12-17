@@ -219,6 +219,28 @@ test('local links, section anchors and media resolve with exact casing', () => {
   assert.deepEqual(errors, []);
 });
 
+test('each research entry has distinct artwork shared with its homepage feature', async () => {
+  const papers = JSON.parse(readFileSync('src/data/papers.json', 'utf8'));
+  const entries = [...elements(parse(read('research.html')))].filter(node => node.tagName === 'article');
+  assert.equal(entries.length, papers.length);
+  const art = new Map();
+  for (const entry of entries) {
+    const nodes = [...elements(entry)];
+    const title = textContent(nodes.find(node => node.tagName === 'h3')).trim();
+    const paper = papers.find(p => p.title === title);
+    assert.ok(paper?.figure, title);
+    const src = '/figures/' + paper.figure + '.svg';
+    const images = nodes.filter(node => node.tagName === 'img');
+    assert.equal(images.length, 1, title);
+    assert.equal(images[0].attrs.find(a => a.name === 'src')?.value, src, title);
+    const pixels = await sharp('dist' + src).resize(140, 112).raw().toBuffer();
+    const hash = createHash('sha256').update(pixels).digest('hex');
+    assert.ok(!art.has(hash), `${title} repeats the artwork for ${art.get(hash)}`);
+    art.set(hash, title);
+    if (paper.feature) assert.ok(read('index.html').includes(`src="${src}"`), title);
+  }
+});
+
 test('research archive includes every Scholar record once and features the matching projects', () => {
   const papers = JSON.parse(readFileSync('src/data/papers.json', 'utf8'));
   const research = read('research.html');
@@ -229,6 +251,5 @@ test('research archive includes every Scholar record once and features the match
   const home = read('index.html');
   for (const paper of papers.filter(p => p.feature)) {
     assert.ok(home.includes(`href="${paper.project ?? paper.url}"`), paper.title);
-    assert.ok(home.includes(`/figures/${paper.feature.figure}.svg`), paper.title);
   }
 });

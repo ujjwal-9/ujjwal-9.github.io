@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 112" fill="none" stroke="#303430" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="hatch" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M1 0V3.6" stroke-width=".95"/>
+    </pattern>
+  </defs>
+  <g id="orbit">
+    <path d="M9 61C1 17 61 10 66 57Q60 84 36 86Q12 83 9 61Z" fill="url(#hatch)"/>
+    <circle cx="37" cy="56" r="23" fill="#faf9f6"/>
+    <path d="M27 36Q38 34 48 48Q56 55 58 65M35 80Q32 96 22 101L14 101M28 78Q26 89 14 93"/>
+    <ellipse cx="50" cy="41" rx="10" ry="5" transform="rotate(35 50 41)" fill="#303430"/>
+    <path d="M37 15V71" stroke-dasharray="2 4"/>
+    <path d="M37 56L71 10M62 13L71 10L70 20" stroke="#b64b29" stroke-width="2.6"/>
+    <circle cx="37" cy="56" r="3.5" fill="#b64b29" stroke="none"/>
+  </g>
+  <use href="#orbit" x="61"/>
+</svg>

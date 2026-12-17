@@ -3,6 +3,7 @@
     "scholarId": "Zph67rFs4hoC",
     "year": 2026,
     "title": "Time Blindness: Why Video-Language Models Can't See What Humans Can?",
+    "figure": "time",
     "authors": "Ujjwal Upadhyay*, Mukul Ranjan*, Zhiqiang Shen, Mohamed Elhoseiny",
     "venue": "CVPR",
     "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Upadhyay_Time_Blindness_Why_Video-Language_Models_Cant_See_What_Humans_Can_CVPR_2026_paper.html",
@@ -10,7 +11,6 @@
     "summary": "Each frame in SpookyBench looks like noise. Play the frames in sequence and a word or shape appears. People could read these patterns, but the video models we tested missed them.",
     "feature": {
       "title": "Time Blindness",
-      "figure": "time",
       "label": "CVPR 2026",
       "description": "Can a video model see a shape that only appears when the frames play in sequence?"
     }
@@ -19,6 +19,7 @@
     "scholarId": "MXK_kJrjxJIC",
     "year": 2025,
     "title": "3DCoMPaT++: An Improved Large-Scale 3D Vision Dataset for Compositional Recognition",
+    "figure": "chair",
     "authors": "Habib Slim, Xiang Li, Yuchen Li, Mahmoud Ahmed, Mohamed Ayman, Ujjwal Upadhyay, Ahmed Abdelreheem, Arpit Prajapati, Suhail Pothigara, Peter Wonka, Mohamed Elhoseiny",
     "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
     "url": "https://doi.org/10.1109/TPAMI.2025.3597476",
@@ -26,7 +27,6 @@
     "summary": "The dataset pairs rendered images with 3D meshes and point clouds. It lets us test whether a model can identify individual parts of an object and tell which material belongs to each part.",
     "feature": {
       "title": "3DCoMPaT++",
-      "figure": "chair",
       "label": "IEEE TPAMI 2025",
       "description": "A dataset for testing whether models can match materials to the parts of a 3D object."
     }
@@ -35,6 +35,7 @@
     "scholarId": "KlAtU1dfN6UC",
     "year": 2024,
     "title": "Correlating Age and Hematoma Volume with Extent of Midline Shift in Acute Subdural Hematoma Patients: Validation of an Artificial Intelligence Tool for Volumetric Analysis",
+    "figure": "midline",
     "authors": "Manisha Koneru, Umika Paul, Ujjwal Upadhyay, Swetha Tanamala, Satish Golla, Hamza A. Shaikh, Ajith J. Thomas, Corey M. Mossop, Daniel A. Tonetti",
     "venue": "World Neurosurgery",
     "url": "https://doi.org/10.1016/j.wneu.2024.03.064",
@@ -44,6 +45,7 @@
     "scholarId": "UebtZRa9Y70C",
     "year": 2023,
     "title": "Deep-ASPECTS: A Segmentation-Assisted Model for Stroke Severity Measurement",
+    "figure": "brain",
     "url": "https://doi.org/10.1007/978-3-031-25066-8_17",
     "authors": "Ujjwal Upadhyay, Mukul Ranjan, Satish Golla, Swetha Tanamala, Preetham Sreenivas, Sasank Chilamkurthy, Jeyaraj Pandian, Jason Tarpley",
     "venue": "ECCV 2022 Workshops",
@@ -51,7 +53,6 @@
     "preprint": "https://arxiv.org/abs/2203.03622",
     "feature": {
       "title": "Deep-ASPECTS",
-      "figure": "brain",
       "label": "ECCV 2022 Workshops",
       "description": "Measuring the extent of early stroke changes on a head CT using image segmentation."
     }
@@ -60,6 +61,7 @@
     "scholarId": "5nxA0vEk-isC",
     "year": 2023,
     "title": "Mind the Clot: Automated LVO Detection on CTA Using Deep Learning",
+    "figure": "clot",
     "authors": "Shubham Kumar, Arjun Agarwal, Satish Golla, Swetha Tanamala, Ujjwal Upadhyay, Subhankar Chattoraj, Preetham Putha, Sasank Chilamkurthy",
     "venue": "ICCV Workshops",
     "url": "https://openaccess.thecvf.com/content/ICCV2023W/CVAMD/html/Kumar_Mind_the_Clot_Automated_LVO_Detection_on_CTA_Using_Deep_ICCVW_2023_paper.html",
@@ -69,6 +71,7 @@
     "scholarId": "0EnyYjriUFMC",
     "year": 2023,
     "title": "Identification of Hemorrhage and Infarct Lesions on Brain CT Images using Deep Learning",
+    "figure": "lesions",
     "authors": "Arunkumar Govindarajan, Arjun Agarwal, Subhankar Chattoraj, Dennis Robert, Satish Golla, Ujjwal Upadhyay, Swetha Tanamala, Aarthi Govindarajan",
     "venue": "arXiv preprint",
     "url": "https://arxiv.org/abs/2307.04425",
@@ -78,6 +81,7 @@
     "scholarId": "kNdYIx-mwKoC",
     "year": 2023,
     "title": "Using AI to Quantify Gaze Deviation on NCCT Scans to Predict Large Vessel Occlusion in Stroke Patients",
+    "figure": "gaze",
     "authors": "Arjun Agarwal, Ujjwal Upadhyay, Satish Golla, Preetham Putha, Jason Tarpley",
     "venue": "International Journal of Stroke · Abstract, p. 395",
     "url": "https://doi.org/10.1177/17474930231192010"
@@ -86,6 +90,7 @@
     "scholarId": "3fE2CSJIrl8C",
     "year": 2023,
     "title": "Application of AI for Infarct Detection on Non-Contrast CT Scans and Its Efficacy in Predicting Large Vessel Occlusions in Stroke Cases",
+    "figure": "infarct",
     "authors": "Arjun Agarwal, Ujjwal Upadhyay, Satish Golla, Shubham Kumar",
     "venue": "International Journal of Stroke · Abstract, p. 41",
     "url": "https://doi.org/10.1177/17474930231192010"
@@ -94,6 +99,7 @@
     "scholarId": "ufrVoPGSRksC",
     "year": 2022,
     "title": "3DCoMPaT: Composition of Materials on Parts of 3D Things",
+    "figure": "materials",
     "url": "https://3dcompat-dataset.org/v1/",
     "authors": "Yuchen Li*, Ujjwal Upadhyay*, Habib Slim*, Ahmed Abdelreheem, Arpit Prajapati, Suhail Pothigara, Peter Wonka, Mohamed Elhoseiny",
     "venue": "ECCV · Oral",
@@ -103,6 +109,7 @@
     "scholarId": "2osOgNQ5qMEC",
     "year": 2022,
     "title": "3DRefTransformer: Fine-Grained Object Identification in Real-World Scenes Using Natural Language",
+    "figure": "reference",
     "url": "https://openaccess.thecvf.com/content/WACV2022/html/Abdelreheem_3DRefTransformer_Fine-Grained_Object_Identification_in_Real-World_Scenes_Using_Natural_Language_WACV_2022_paper.html",
     "authors": "Ahmed Abdelreheem, Ujjwal Upadhyay, Ivan Skorokhodov, Rawan Al Yahya, Jun Chen, Mohamed Elhoseiny",
     "venue": "WACV",
@@ -112,6 +119,7 @@
     "scholarId": "WF5omc3nYNoC",
     "year": 2022,
     "title": "Monitoring brain CT scan image",
+    "figure": "registration",
     "authors": "Ujjwal Upadhyay, Satish Kumar Golla, Swetha Tanamala, Sasank Chilamkurthy, Preetham Putha",
     "venue": "US Patent 11,501,437 B1",
     "url": "https://patents.google.com/patent/US11501437B1/en",
@@ -121,6 +129,7 @@
     "scholarId": "Tyk-4Ss8FVUC",
     "year": 2022,
     "title": "AI based gaze deviation detection to aid LVO diagnosis in NCCT",
+    "figure": "angle",
     "url": "https://doi.org/10.1136/neurintsurg-2022-snis.64",
     "authors": "Ujjwal Upadhyay, Satish Golla, Shubham Kumar, Kamila Szweda, Reza Shahripour, Jason Tarpley",
     "venue": "Journal of NeuroInterventional Surgery · SNIS podium presentation",
@@ -130,6 +139,7 @@
     "scholarId": "_FxGoFyzp5QC",
     "year": 2022,
     "title": "Deep Learning Based LVO Detection on CT Angiography of Brain",
+    "figure": "angiography",
     "url": "https://doi.org/10.1177/17474930221125973",
     "authors": "Shubham Kumar, Arjun Agarwal, Swetha Tanamala, Satish Golla, Preetham Putha, Ujjwal Upadhyay, Sasank Chilamkurthy, Jeyaraj Pandian",
     "venue": "International Journal of Stroke · Abstract, pp. 19–20"
@@ -138,6 +148,7 @@
     "scholarId": "Y0pCki6q_DkC",
     "year": 2022,
     "title": "Machine Learning Approach to Arterial Input Function Estimation in Cerebral Perfusion Imaging",
+    "figure": "perfusion",
     "url": "https://doi.org/10.1177/17474930221115601",
     "authors": "Ravi Kushawaha, Sasank Chilamkurthy, Satish Golla, Ujjwal Upadhyay, Swetha Tanamala, Preetham Putha, Ken Butcher",
     "venue": "International Journal of Stroke · Abstract, p. 36"
@@ -146,6 +157,7 @@
     "scholarId": "u-x6o8ySG0sC",
     "year": 2021,
     "title": "Generating Out of Distribution Adversarial Attack using Latent Space Poisoning",
+    "figure": "latent",
     "url": "https://doi.org/10.1109/LSP.2021.3061327",
     "authors": "Ujjwal Upadhyay, Prerana Mukherjee",
     "venue": "IEEE Signal Processing Letters",
@@ -156,6 +168,7 @@
     "scholarId": "d1gkVwhDpl0C",
     "year": 2021,
     "title": "AI improves stroke diagnosis and care at a low resource hospital in India",
+    "figure": "hospital",
     "url": "https://doi.org/10.1016/j.jns.2021.119660",
     "authors": "Ujjwal Upadhyay, Jemin Webster, Swetha Tanamala, Sasank Chilamkurthy, Satish Golla, Justy Antony Chiramal",
     "venue": "Journal of the Neurological Sciences",
@@ -165,6 +178,7 @@
     "scholarId": "u5HHmVD_uO8C",
     "year": 2019,
     "title": "Indian EmoSpeech Command Dataset: A dataset for emotion based speech recognition in the wild",
+    "figure": "speech",
     "url": "https://arxiv.org/abs/1910.13801",
     "authors": "Subham Banga*, Ujjwal Upadhyay*, Piyush Agarwal*, Aniket Sharma*, Prerana Mukherjee",
     "venue": "arXiv preprint",
@@ -186,6 +200,7 @@
   },
   {
     "title": "Video-AggNet: Fine-grained aggressive activity recognition in the wild",
+    "figure": "motion",
     "authors": "Ujjwal Upadhyay, Prerana Mukherjee, Anupama Ray, Ritu Garg",
     "venue": "Manuscript",
     "abstract": "In this paper, we propose an end-to-end attention guided fine-grained aggressive activity recognition framework namely Video-AggNet. We make an inherent assumption that criminal activities that are recorded in CCTV cameras are highly influenced by the location of the objects and their movement that might affect other objects in future timestamp. In order to handle this, we provide a keyframe selection strategy which is used to sample out the relevant frames and reduce processing."

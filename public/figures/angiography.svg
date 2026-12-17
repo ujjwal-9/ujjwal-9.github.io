@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 112" fill="none" stroke="#303430" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M11 26V9H28M112 9H129V26M11 85V102H28M112 102H129V85" stroke-width="2"/>
+  <g id="vessels">
+    <path d="M54 101Q61 85 52 74T55 56Q64 45 57 29L54 15M57 53C44 61 34 39 25 39L13 42" stroke-width="3.5"/>
+    <path d="M52 74Q48 61 61 58Q70 57 70 48M55 81L43 69L36 70L25 58L17 57M38 47L33 30L22 23M33 30L32 13M60 35L65 21L62 7M44 51L43 32L38 21M29 62L29 53L17 50M38 70L37 82L28 91"/>
+    <path d="M45 44L53 34M25 39L20 31M54 23L44 12M25 58L19 66M28 91L21 88M52 74L57 70" stroke-width=".85"/>
+  </g>
+  <use href="#vessels" transform="translate(140 0) scale(-1 1)"/>
+  <circle cx="101" cy="47" r="17" stroke="#b64b29" stroke-width="2.4"/>
+  <path d="M101 23V36M101 58V71M77 47H90M112 47H125" stroke="#b64b29" stroke-width="2"/>
+</svg>

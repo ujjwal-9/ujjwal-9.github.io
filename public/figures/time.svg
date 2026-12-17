@@ -8,7 +8,7 @@
       <rect x="4" y="4" width="70" height="52" fill="url(#dots)" stroke="none"/>
     </g>
   </defs>
-  <g transform="translate(10 35) skewY(-15)">
+  <g transform="translate(10 28) skewY(-15)">
     <use href="#frame"/>
     <circle cx="22" cy="19" r="10" fill="#faf9f6" stroke="#b64b29"/>
     <use href="#frame" x="20" y="14"/>

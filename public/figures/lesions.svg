@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 112" fill="none" stroke="#303430" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="hatch" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M1 0V3.6" stroke-width=".95"/>
+    </pattern>
+  </defs>
+  <g transform="translate(4 10)">
+    <g id="film">
+      <rect width="60" height="82" rx="3"/>
+      <path d="M30 6C61 6 69 76 30 76S-1 6 30 6Z" fill="url(#hatch)"/>
+      <path d="M30 10C57 10 63 72 30 72S3 10 30 10Z" fill="#faf9f6"/>
+      <path d="M30 10V27M30 55V72M24 48Q18 25 26 36ZM36 48Q42 25 34 36Z" fill="#303430"/>
+      <path d="M13 32L18 36M21 16Q20 23 26 25M42 21L39 26M11 48L17 45M44 59L38 53M21 68L24 58M38 70V65"/>
+    </g>
+    <use href="#film" x="72"/>
+    <path d="M15 25Q12 16 20 18L22 31Q26 41 17 42Q9 40 15 25Z" fill="#b64b29"/>
+    <path d="M109 47L124 33Q131 55 116 66L113 52Z" stroke="#b64b29" fill="url(#hatch)" stroke-width="2"/>
+    <path d="M10 91H50M82 91H122" stroke-dasharray="2 3"/>
+    <circle cx="30" cy="91" r="4" fill="#303430"/><circle cx="102" cy="91" r="4" fill="#faf9f6"/>
+  </g>
+</svg>

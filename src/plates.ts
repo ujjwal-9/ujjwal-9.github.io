@@ -108,12 +108,29 @@ function chain() {
     <circle cx="155" cy="100" r="15" fill="url(#hatch)"/>`;
 }
 
+// The teacher's dense web of connections distills into a small student.
 function distill() {
-  const nodes = [7,9,5,3,2].map((n,i)=>Array.from({length:n},(_,j)=>[22+i*39,73+(j-(n-1)/2)*14]));
-  const links = nodes.slice(1).map((col,i)=>col.map(([x,y]) =>
-    nodes[i].map(([x0,y0])=>`M${x0} ${y0}L${x} ${y}`).join('')).join('')).join('');
-  return path(links,'stroke-width=".65"') + nodes.map((col,i)=>col.map(([x,y]) =>
-    dot(x,y,5,paper)+dot(x,y,3.8,i>2 ? rust : ink)).join('')).join('');
+  const network = (columns: number[], gap: number, spacing: number) => {
+    const layers = columns.map((n, i) => Array.from({length:n}, (_, j) =>
+      [i*gap, (j-(n-1)/2)*spacing]));
+    const edges = layers.slice(1).map((layer, i) => layer.map(([x,y]) =>
+      layers[i].map(([a,b]) => `M${a} ${b}L${x} ${y}`).join('')).join('')).join('');
+    return path(edges, 'stroke-width=".8"') + layers.flatMap((layer,i) => layer.map(([x,y]) =>
+      dot(x,y,4,paper) + dot(x,y,3.1,i===layers.length-1 ? rust : ink))).join('');
+  };
+  return `<path d="M12 136H188" stroke-width="1"/>
+    <path d="M42 15V49A44 44 0 1 0 66 49V35L156 71V75H163V66L66 27V15Z" stroke-width="2.1"/>
+    <rect x="38" y="9" width="32" height="7" rx="3" fill="url(#hatch)"/>
+    <path d="M46 24V52A39 39 0 0 0 18 77M17 104Q23 123 43 128"/>
+    <g transform="translate(85 39) rotate(22)">
+      <path d="M0 -11H60V11H0Z" fill="${paper}" stroke-width="1.8"/>
+      ${repeat(9,i=>path(`M${4+i*6} 8l5 -16`, `stroke="${rust}" stroke-width="2"`))}
+      <path d="M6 -11V-19H13V-11M47 11V19H54V11"/>
+    </g>
+    <g transform="translate(28 92)">${network([3,5,4,2],17,13)}</g>
+    <path d="M159.5 80Q150 94 159.5 94Q169 94 159.5 80" fill="${rust}" stroke="none"/>
+    <path d="M147 97H172M150 97V105L132 130Q129 136 136 136H183Q190 136 187 130L169 105V97" stroke-width="2"/>
+    <g transform="translate(153 121)">${network([2,2],13,12)}</g>`;
 }
 
 function mirror() {
