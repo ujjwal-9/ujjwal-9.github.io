@@ -32,9 +32,9 @@
 .prose :not(pre) > code { background: var(--surface); padding: .12em .28em; border-radius: 3px }
 .prose pre { border: 1px solid var(--line); padding: 1.2em; overflow: auto; line-height: 1.3; border-radius: 9px; tab-size: 2 }
 @media screen {
-  /* Use Shiki’s dark tokens on black in both themes. Keep the light palette for print. */
-  .prose pre { background-color: #000 !important; color: var(--shiki-dark, #e1e4e8) !important }
-  .prose .astro-code span { color: var(--shiki-dark, inherit) !important }
+  /* Shiki supplies the light palette inline. Override it only on dark screens. */
+  [data-theme="dark"] .prose pre { background-color: #000 !important; color: var(--shiki-dark, #e1e4e8) !important }
+  [data-theme="dark"] .prose .astro-code span { color: var(--shiki-dark, inherit) !important }
 }
 .prose table { display: block; overflow: auto; border-collapse: collapse; font: 1.04rem/1.5 var(--serif) }
 .prose td,.prose th { border-bottom: 1px solid var(--line); padding: .75em .55em; text-align: left; min-width: 7rem; overflow-wrap: normal }
