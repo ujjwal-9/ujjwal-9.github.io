@@ -12,16 +12,18 @@ const domain = 'https://' + read('CNAME').trim();
 const articles = [...files].filter(f => f.startsWith('articles/') && f.endsWith('.html'));
 const talks = [...files].filter(f => f.startsWith('presentations/') && f.endsWith('.html'));
 
-test('site pages expose one accessible theme toggle and code supports both palettes', () => {
+test('site pages default to dark mode, expose one accessible toggle and support both palettes', () => {
   for (const file of files) {
     if (!file.endsWith('.html') || file === 'blog.html') continue;
     const nodes = [...elements(parse(read(file)))];
+    const root = nodes.find(node => node.tagName === 'html');
+    assert.equal(root.attrs.find(a => a.name === 'data-theme')?.value, 'dark', file);
     const controls = nodes.filter(node => node.tagName === 'button' &&
       node.attrs.some(a => a.name === 'id' && a.value === 'theme-toggle'));
     assert.equal(controls.length, 1, file);
     const attrs = Object.fromEntries(controls[0].attrs.map(a => [a.name, a.value]));
     assert.equal(attrs['aria-label'], 'Dark mode', file);
-    assert.equal(attrs['aria-pressed'], 'false', file);
+    assert.equal(attrs['aria-pressed'], 'true', file);
     for (const pre of nodes.filter(node => node.tagName === 'pre')) {
       const style = pre.attrs.find(a => a.name === 'style')?.value;
       if (style?.includes('background-color:')) assert.match(style, /--shiki-dark-bg:/, file);
@@ -219,7 +221,7 @@ test('local links, section anchors and media resolve with exact casing', () => {
   assert.deepEqual(errors, []);
 });
 
-test('each research entry has distinct artwork shared with its homepage feature', async () => {
+test('each research entry has a summary, a dated venue and distinct artwork', async () => {
   const papers = JSON.parse(readFileSync('src/data/papers.json', 'utf8'));
   const entries = [...elements(parse(read('research.html')))].filter(node => node.tagName === 'article');
   assert.equal(entries.length, papers.length);
@@ -229,6 +231,27 @@ test('each research entry has distinct artwork shared with its homepage feature'
     const title = textContent(nodes.find(node => node.tagName === 'h3')).trim();
     const paper = papers.find(p => p.title === title);
     assert.ok(paper?.figure, title);
+    assert.ok(paper.summary?.trim(), title);
+    const details = nodes.filter(node => node.tagName === 'details');
+    assert.equal(details.length, 1, title);
+    const content = [...elements(details[0])];
+    assert.equal(textContent(content.find(node => node.tagName === 'summary')), 'Summary', title);
+    assert.equal(textContent(content.find(node => node.tagName === 'p')), paper.summary, title);
+    const pdfLinks = nodes.filter(node => node.tagName === 'a' && textContent(node).trim() === 'PDF');
+    assert.equal(pdfLinks.length, paper.pdf ? 1 : 0, title);
+    if (paper.pdf) {
+      const link = Object.fromEntries(pdfLinks[0].attrs.map(a => [a.name, a.value]));
+      assert.equal(link.href, paper.pdf, title);
+      assert.equal(new URL(link.href).protocol, 'https:', title);
+      assert.equal(link.type, 'application/pdf', title);
+      assert.ok(link['aria-label'].includes(title), title);
+      assert.equal(link.title, paper.pdfNote, title);
+    }
+    const venue = nodes.find(node => node.attrs.some(a => a.name === 'class' && a.value === 'venue'));
+    assert.ok(venue, title);
+    const label = textContent(venue);
+    assert.match(label, /\b(?:19|20)\d{2}\b/, title);
+    if (paper.year) assert.ok(label.includes(String(paper.year)), title);
     const src = '/figures/' + paper.figure + '.svg';
     const images = nodes.filter(node => node.tagName === 'img');
     assert.equal(images.length, 1, title);

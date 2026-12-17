@@ -11,21 +11,20 @@ const email = 'mailto:ujjwalupadhyay8@gmail.com';
 const pageTitle = title ? title + ' · Ujjwal Upadhyay' : 'Ujjwal Upadhyay · AI Researcher';
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>{pageTitle}</title>
     <meta name="description" content={description}/>
-    <meta name="theme-color" content="#faf9f6"/>
+    <meta name="theme-color" content="#191b19"/>
     <script is:inline>
       // Set the palette before the first paint, including on direct article links.
       (() => {
-        const system = matchMedia('(prefers-color-scheme: dark)');
         const meta = document.querySelector('meta[name="theme-color"]');
         let preference;
         function apply() {
-          const dark = preference === 'dark' || (preference !== 'light' && system.matches);
+          const dark = preference !== 'light';
           document.documentElement.dataset.theme = dark ? 'dark' : 'light';
           meta.content = dark ? '#191b19' : '#faf9f6';
           const button = document.getElementById('theme-toggle');
@@ -39,7 +38,6 @@ const pageTitle = title ? title + ' · Ujjwal Upadhyay' : 'Ujjwal Upadhyay · AI
           apply();
         }
         restore();
-        system.addEventListener('change', apply);
         window.addEventListener('storage', event => {
           if (event.key === 'theme' || event.key === null) restore();
         });
@@ -83,7 +81,7 @@ const pageTitle = title ? title + ' · Ujjwal Upadhyay' : 'Ujjwal Upadhyay · AI
             <rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>
           </svg>
         </a>
-        <button id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+        <button id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="true">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
             <g class="sun">

@@ -57,8 +57,8 @@ h2 { font-size: clamp(2.55rem,4.2vw,3.7rem) }
 .contact { gap: .42rem }
 .contact svg { width: 16px }
 .envelope, #theme-toggle, .sun, [data-theme="dark"] .moon { display: none }
-@media screen {
-  [data-theme] #theme-toggle {
+@media screen and (scripting: enabled) {
+  #theme-toggle {
     display: grid; place-items: center; width: 42px; height: 42px; margin-right: -10px;
     border: 0; padding: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer;
   }

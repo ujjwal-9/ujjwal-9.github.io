@@ -17,21 +17,22 @@ import { scholarProfile, scholarRecord, publications } from '../research';
       <section id={`year-${year ?? 'other'}`}>
         <h2>{year ?? 'Other work'}</h2>
         <div>
-          {papers.map(({title, figure, authors, venue, url, abstract, summary, press, scholarId, project, preprint}) =>
+          {papers.map(({title, figure, authors, venue, url, pdf, pdfNote, summary, press, scholarId, project, preprint}) =>
             <article>
               <img src={`/figures/${figure}.svg`} alt="" width="140" height="112" loading="lazy"/>
               <p class="venue">{venue}</p>
               <h3>{url ? <a href={url}>{title} <Arrow/></a> : title}</h3>
               <p class="authors">{authors.split('Ujjwal Upadhyay').map((part,i) => <>{i>0 && <strong>Ujjwal Upadhyay</strong>}{part}</>)}</p>
               <div class="resources">
-                {(abstract || summary) && <details>
-                  <summary>{abstract ? 'Abstract' : 'Summary'}</summary>
-                  <p>{abstract ?? summary}</p>
+                <details>
+                  <summary>Summary</summary>
+                  <p>{summary}</p>
                   {press && <p>Our work with IIT Delhi, the Marconi Society and Google on safety applications for edge devices was covered by {press.map(({label,url},i) => <>{i>0 && (i===press.length-1 ? ' and ' : ', ')}<a href={url}>{label}</a></>)}.</p>}
-                </details>}
+                </details>
+                {pdf && <a href={pdf} type="application/pdf" title={pdfNote} aria-label={`PDF for ${title}${pdfNote ? `, ${pdfNote}` : ''}`}>PDF <Arrow/></a>}
+                {scholarId && <a href={scholarRecord(scholarId)} aria-label={`Google Scholar record for ${title}`}>Scholar <Arrow/></a>}
                 {project && <a href={project}>Project <Arrow/></a>}
                 {preprint && <a href={preprint}>Preprint <Arrow/></a>}
-                {scholarId && <a href={scholarRecord(scholarId)} aria-label={`Google Scholar record for ${title}`}>Scholar <Arrow/></a>}
               </div>
             </article>
           )}
@@ -58,7 +59,6 @@ import { scholarProfile, scholarRecord, publications } from '../research';
   .authors { margin-top: .7rem; color: var(--muted); font-size: 1rem }
   strong { font-weight: 600; color: var(--ink) }
   .resources { margin-top: 1rem; display: flex; align-items: baseline; flex-wrap: wrap; gap: .8rem 1.25rem; font-size: .86rem }
-  .resources:empty { display: none }
   .resources > a { display: inline-flex; align-items: center; gap: .22rem }
   .resources :global(svg) { width: .8em; height: .8em }
   details[open] { width: 100% }
