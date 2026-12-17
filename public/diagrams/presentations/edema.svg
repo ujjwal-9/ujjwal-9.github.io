@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 254" font-family="Georgia,serif" fill="#282b26" text-anchor="middle">
+  <title>Where does fluid collect?</title>
+  <desc>Blue indicates the location of excess water, within swollen cells in cytotoxic edema and between the cells in vasogenic edema. Schematic adapted from Sorby-Adams et al. (2017), Figure 1, doi:10.3390/ijms18081788, CC BY 4.0.</desc>
+  <defs>
+    <g id="cell">
+      <circle r="15" fill="#faf9f6" stroke="#485f5a" stroke-width="1.4"/>
+      <circle cx="-1" cy="1" r="4" fill="#485f5a"/>
+    </g>
+    <g id="swollen">
+      <circle r="20.3" fill="#c2dedf" stroke="#485f5a" stroke-width="1.4"/>
+      <circle cx="-1" cy="1" r="4" fill="#485f5a"/>
+    </g>
+  </defs>
+  <path d="M240 16V204M480 16V204" stroke="#d8d6cc"/>
+  <g transform="translate(120 80)">
+    <use href="#cell"/><use href="#cell" x="-42"/><use href="#cell" x="42"/>
+    <use href="#cell" x="-21" y="-36.37"/><use href="#cell" x="21" y="-36.37"/>
+    <use href="#cell" x="-21" y="36.37"/><use href="#cell" x="21" y="36.37"/>
+  </g>
+  <g transform="translate(360 80)">
+    <use href="#swollen"/><use href="#swollen" x="-42"/><use href="#swollen" x="42"/>
+    <use href="#swollen" x="-21" y="-36.37"/><use href="#swollen" x="21" y="-36.37"/>
+    <use href="#swollen" x="-21" y="36.37"/><use href="#swollen" x="21" y="36.37"/>
+  </g>
+  <g transform="translate(600 80)">
+    <ellipse rx="82" ry="66" fill="#c2dedf"/>
+    <use href="#cell"/><use href="#cell" x="-51"/><use href="#cell" x="51"/>
+    <use href="#cell" x="-25.5" y="-44.17"/><use href="#cell" x="25.5" y="-44.17"/>
+    <use href="#cell" x="-25.5" y="44.17"/><use href="#cell" x="25.5" y="44.17"/>
+  </g>
+  <g font-size="23">
+    <text x="120" y="172">Normal tissue</text>
+    <text x="360" y="172">Cytotoxic edema</text>
+    <text x="600" y="172">Vasogenic edema</text>
+  </g>
+  <g font-size="16" fill="#30676d">
+    <text x="120" y="198" fill="#5f635c">Resting cell size and spacing</text>
+    <text x="360" y="198">Water enters the cells</text>
+    <text x="600" y="198">Fluid collects between cells</text>
+    <circle cx="256" cy="234" r="6" fill="#c2dedf" stroke="#30676d"/>
+    <text x="370" y="239" font-style="italic">Blue marks excess fluid.</text>
+  </g>
+</svg>

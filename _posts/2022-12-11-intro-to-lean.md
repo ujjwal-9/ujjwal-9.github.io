@@ -41,7 +41,7 @@ constant g': nat → (nat → nat)   -- has the same type as g!
 constant f : nat → nat           -- type the arrow as "\to" or "\r"
 constant F : (nat → nat) → nat   -- a "functional"
 
-#check g m n                     -- ℕ
+#check g                         -- ℕ → ℕ → ℕ
 #check g m                       -- ℕ → ℕ
 #check F f                       -- ℕ
 #check g m n                     -- ℕ
@@ -52,6 +52,17 @@ Compare `#check g m n` with `#check g m`. One gives us a number. The other gives
 That works because Lean reads `nat → nat → nat` as `nat → (nat → nat)`. The arrow groups to the right. Applying the function works in the opposite direction, so `g m n` means `(g m) n`.
 
 Writing a function of several arguments as a chain of single-argument functions is called *currying*. Supplying just the first argument, as in `g m`, is *partial application*.
+
+Try it with addition. What should Lean print for each of these lines?
+
+```lean
+def addThree : nat → nat := nat.add 3
+#check addThree      -- nat → nat
+#eval addThree 4     -- 7
+#eval addThree 10    -- 13
+```
+
+The first argument stays fixed at 3. Each time we call `addThree`, we supply the second one. The distinction between `#check` and `#eval` matters here. One asks what kind of answer we’ll get. The other computes it.
 
 ### Types can be arguments too
 
@@ -122,6 +133,11 @@ The simplest example is `λ x : α, x`, the identity function. Sometimes Lean ca
 
 In [Book IX, Proposition 20](https://mathcs.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html), Euclid illustrates the argument with three primes. Take 2, 3 and 5. Their [least common multiple](https://mathcs.clarku.edu/~djoyce/java/elements/bookIX/propIX14.html) is 30. Add one and you get 31, another prime.
 
+<figure>
+  <img src="/diagrams/essays/remainder.svg" width="600" height="270" loading="lazy" alt="Each row has 31 dots. There are 15 pairs, 10 triples or 6 groups of five, always with one dot left over.">
+  <figcaption>Each of our three primes divides 30 evenly. The extra dot shows why none of them divides 31.</figcaption>
+</figure>
+
 What if we get a composite number instead? That’s the part worth pausing over.
 
 Start with any finite list of primes and let $m$ be their least common multiple. Each prime on the list leaves a remainder of one when we divide $m+1$ by it. If $m+1$ is composite, it still [has a prime divisor](https://mathcs.clarku.edu/~djoyce/java/elements/bookVII/propVII31.html). That divisor has to be new.
@@ -129,6 +145,8 @@ Start with any finite list of primes and let $m$ be their least common multiple.
 ### A small change for Lean
 
 Instead of carrying a list around, we can start with a bound $N$. Every prime up to $N$ divides $N!$. Take the smallest prime factor $p$ of $N!+1$. If $p$ were below the bound, it would divide both $N!$ and $N!+1$, so it would divide their difference, one. That’s impossible for a prime.
+
+Try $N=5$. This time $5!+1=121$, which is $11 \times 11$. The construction gave us a composite number, but its smallest prime factor, 11, is already past our bound. That’s why I want Lean to look for a factor.
 
 Here’s how the pieces show up in the code. The line `use p` supplies a candidate. The next command, `split`, leaves two things to check. Is it big enough? Is it prime?
 
@@ -206,7 +224,7 @@ I like the last line, `exact pp`. We already proved that $p$ is prime on the way
 
 ## References
 
-- [Theorem Proving in Lean — Theorem Proving in Lean 3.23.0 documentation](https://leanprover.github.io/theorem_proving_in_lean/)
+- [Theorem Proving in Lean 3.23.0](https://leanprover.github.io/theorem_proving_in_lean/)
 - [Logical Verification 2020–2021](https://lean-forward.github.io/logical-verification/2020/)
 - [The Natural Number Game](https://www.ma.imperial.ac.uk/~buzzard/xena/natural_number_game/)
 - [Formalizing 100 Theorems, Mario Carneiro](https://www.cs.ru.nl/~freek/100/index.html)

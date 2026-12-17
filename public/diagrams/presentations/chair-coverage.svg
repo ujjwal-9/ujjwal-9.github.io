@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 335" fill="none" stroke-width="2" font-family="Georgia,serif" font-size="22">
+  <title>Coverage and matching distance with and without the disentanglement loss</title>
+  <path d="M100 54H520M100 160H520M100 266H520M310 54V266M520 54V266" stroke="#dedbd0"/>
+  <path d="M100 54V266H520" stroke="#747d70"/>
+  <g fill="#303430">
+    <text x="100" y="33">Matching distance × 100</text>
+    <text x="42" y="61">4.3</text><text x="42" y="167">4.2</text><text x="42" y="273">4.1</text>
+    <g text-anchor="middle">
+      <text x="100" y="296">64.0%</text><text x="310" y="296">64.4%</text><text x="520" y="296">64.8%</text>
+      <text x="310" y="327">Coverage</text>
+    </g>
+    <circle cx="152.5" cy="223.6" r="9"/>
+    <text x="175" y="229">Without disentanglement loss</text>
+  </g>
+  <circle cx="415" cy="75.2" r="9" fill="#b64b29"/>
+  <text x="414" y="118" fill="#994122" text-anchor="middle">Full model</text>
+</svg>

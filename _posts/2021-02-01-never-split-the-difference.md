@@ -27,6 +27,8 @@ Voss follows up with another question. How can he know his son is alive? He uses
 
 Voss calls these **calibrated questions**. They’re open enough to invite a real answer and specific enough to bring a constraint into view. If someone asks me one, I’d like to resist the urge to defend my offer immediately. I could ask which part would be hard for them to make work.
 
+Suppose a colleague asks for the whole report by Friday. I could ask, “What do you need the report for on Friday?” If the answer is a meeting about one figure, I can offer to send that figure on Thursday and finish the rest on Monday.
+
 I’d still go in knowing [my alternative and my walk-away price](/articles/21/banta-zopa). The part I can’t plan in advance is what I’ll learn about theirs.
 
 Roger Fisher and William Ury’s [*Getting to Yes*](https://en.wikipedia.org/wiki/Getting_to_Yes) gives me four useful reminders here.
@@ -89,6 +91,11 @@ That’s **mirroring**. In this version, you repeat one to three key words with 
 ### The two copies
 
 My favorite example is an office conversation. A boss wants two paper copies of everything. An employee asks, “I’m sorry, two copies?”
+
+<figure>
+  <img src="/diagrams/notes/mirror.svg" alt="The employee repeats the words ‘two copies’ and pauses. The boss explains that one copy is for the office and the other for the customer." width="600" height="298" loading="lazy">
+  <figcaption>A simplified version of the exchange. Repeating two words gives the boss room to explain who needs each copy.</figcaption>
+</figure>
 
 One is for the office and one is for the customer, he says. Has the customer asked for a copy? It turns out they haven’t. He’ll check. The employee then asks where to keep the office copy, since the file room is full.
 

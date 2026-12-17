@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 275" font-family="Georgia,serif" fill="#303430">
+  <title>Two possible hands behind the same observation</title>
+  <defs>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 0L10 10M10 0L0 10" stroke="#747d70" stroke-width=".9"/>
+    </pattern>
+    <rect id="card" x="-30" y="-42" width="60" height="84" rx="5" fill="#faf9f6" stroke="#303430" stroke-width="1.6"/>
+    <g id="back">
+      <use href="#card"/>
+      <rect x="-25" y="-37" width="50" height="74" rx="2" fill="url(#hatch)" stroke="#747d70"/>
+    </g>
+    <path id="heart" d="M0 12C-4 6 -17 -1 -11 -8Q-6 -14 0 -7Q6 -14 11 -8C17 -1 4 6 0 12Z" fill="#b64b29"/>
+    <path id="spade" d="M0 -12C-4 -6 -17 1 -11 8Q-7 12 -1 7L-4 13H4L1 7Q7 12 11 8C17 1 4 -6 0 -12Z"/>
+    <g id="pair">
+      <use href="#card" x="-34"/>
+      <use href="#card" x="34"/>
+      <use href="#heart" x="-34" y="9"/>
+      <use href="#spade" x="34" y="9"/>
+    </g>
+  </defs>
+  <g font-size="23" font-style="italic" text-anchor="middle">
+    <text x="115" y="30">Possible hands</text>
+    <text x="480" y="30">What you see</text>
+  </g>
+  <g font-size="21">
+    <use href="#pair" x="115" y="93"/>
+    <text x="57" y="74" fill="#b64b29">A</text><text x="125" y="74">A</text>
+    <use href="#pair" x="115" y="211"/>
+    <text x="57" y="192" fill="#b64b29">7</text><text x="125" y="192">2</text>
+  </g>
+  <g stroke="#747d70" stroke-width="1.6" fill="none">
+    <path d="M193 93C280 93 240 152 322 152H390M193 211C280 211 240 152 322 152"/>
+  </g>
+  <path fill="#747d70" d="M386 147L399 152L386 157Z"/>
+  <circle cx="322" cy="152" r="5" fill="#b64b29"/>
+  <use href="#back" x="446" y="152"/>
+  <use href="#back" x="514" y="152"/>
+</svg>

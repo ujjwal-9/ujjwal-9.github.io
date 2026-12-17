@@ -1,0 +1,157 @@
+{
+  "byol/15": {
+    "file": "public/talk-art/byol/15-1.png",
+    "source": "https://arxiv.org/pdf/2006.07733#page=25"
+  },
+  "byol/16": {
+    "file": "scripts/figures/byol-16.png",
+    "source": "https://arxiv.org/pdf/2006.07733#page=26"
+  },
+  "byol/17": {
+    "file": "scripts/figures/byol-17.png",
+    "source": "https://arxiv.org/pdf/2006.07733#page=16"
+  },
+  "byol/18": {
+    "file": "public/talk-art/byol/18-1.png",
+    "source": "https://arxiv.org/pdf/2006.07733#page=6"
+  },
+  "byol/19": {
+    "file": "scripts/figures/byol-19.png",
+    "source": "https://arxiv.org/pdf/2006.07733#page=6"
+  },
+  "byol/20": {
+    "file": "scripts/figures/byol-20.png",
+    "source": "https://arxiv.org/pdf/2006.07733#page=7"
+  },
+  "byol/21": {
+    "file": "public/talk-art/byol/21-1.png",
+    "source": "https://arxiv.org/pdf/2006.07733#page=7"
+  },
+  "byol/22": {
+    "file": "public/talk-art/byol/22-1.png",
+    "source": "https://arxiv.org/pdf/2006.07733#page=8"
+  },
+  "byol/23": {
+    "file": "public/talk-art/byol/23-1.png",
+    "source": "https://arxiv.org/pdf/2006.07733#page=9"
+  },
+  "simsiam/4": {
+    "file": "public/talk-art/simsiam/4-1.png",
+    "source": "https://arxiv.org/pdf/2011.10566#page=8"
+  },
+  "simsiam/8": {
+    "file": "public/talk-art/simsiam/8-1.png",
+    "source": "https://arxiv.org/pdf/2011.10566#page=3"
+  },
+  "simsiam/12": {
+    "file": "public/talk-art/simsiam/12-1.png",
+    "source": "https://arxiv.org/pdf/2011.10566#page=7"
+  },
+  "deep-meta-handles/2": {
+    "file": "public/talk-art/deep-meta-handles/2-1.png",
+    "source": "https://openaccess.thecvf.com/content/CVPR2021/papers/Liu_DeepMetaHandles_Learning_Deformation_Meta-Handles_of_3D_Meshes_With_Biharmonic_Coordinates_CVPR_2021_paper.pdf#page=3"
+  },
+  "deep-meta-handles/10": {
+    "file": "public/talk-art/deep-meta-handles/10-1.png",
+    "source": "https://openaccess.thecvf.com/content/CVPR2021/papers/Liu_DeepMetaHandles_Learning_Deformation_Meta-Handles_of_3D_Meshes_With_Biharmonic_Coordinates_CVPR_2021_paper.pdf#page=4"
+  },
+  "deep-meta-handles/14": {
+    "file": "public/talk-art/deep-meta-handles/14-1.png",
+    "source": "https://openaccess.thecvf.com/content/CVPR2021/papers/Liu_DeepMetaHandles_Learning_Deformation_Meta-Handles_of_3D_Meshes_With_Biharmonic_Coordinates_CVPR_2021_paper.pdf#page=4"
+  },
+  "deep-meta-handles/26": {
+    "file": "public/talk-art/deep-meta-handles/26-1.png",
+    "source": "https://openaccess.thecvf.com/content/CVPR2021/papers/Liu_DeepMetaHandles_Learning_Deformation_Meta-Handles_of_3D_Meshes_With_Biharmonic_Coordinates_CVPR_2021_paper.pdf#page=5"
+  },
+  "deep-meta-handles/28": {
+    "file": "public/talk-art/deep-meta-handles/28-1.png",
+    "source": "https://openaccess.thecvf.com/content/CVPR2021/papers/Liu_DeepMetaHandles_Learning_Deformation_Meta-Handles_of_3D_Meshes_With_Biharmonic_Coordinates_CVPR_2021_paper.pdf#page=8"
+  },
+  "vmnet/26": {
+    "file": "scripts/figures/vmnet-26.png",
+    "source": "https://arxiv.org/pdf/2107.13824#page=7"
+  },
+  "vmnet/27": {
+    "file": "scripts/figures/vmnet-27.png",
+    "source": "https://arxiv.org/pdf/2107.13824#page=7"
+  },
+  "vmnet/35": {
+    "file": "public/talk-art/vmnet/35-1.png",
+    "source": "https://proceedings.mlr.press/v139/jiang21a/jiang21a.pdf#page=2"
+  },
+  "vmnet/41": {
+    "file": "scripts/figures/vmnet-41.png",
+    "source": "https://proceedings.mlr.press/v139/jiang21a/jiang21a.pdf#page=6"
+  },
+  "vmnet/42": {
+    "file": "scripts/figures/vmnet-42.png",
+    "source": "https://proceedings.mlr.press/v139/jiang21a/jiang21a.pdf#page=6"
+  },
+  "vmnet/43": {
+    "file": "scripts/figures/vmnet-43.png",
+    "source": "https://proceedings.mlr.press/v139/jiang21a/jiang21a.pdf#page=7"
+  },
+  "vmnet/44": {
+    "file": "scripts/figures/vmnet-44.png",
+    "source": "https://proceedings.mlr.press/v139/jiang21a/jiang21a.pdf#page=7"
+  },
+  "vmnet/45": {
+    "file": "public/talk-art/vmnet/45-1.png",
+    "source": "https://proceedings.mlr.press/v139/jiang21a/jiang21a.pdf#page=8"
+  },
+  "vmnet/46": {
+    "file": "public/talk-art/vmnet/46-1.png",
+    "source": "https://proceedings.mlr.press/v139/jiang21a/jiang21a.pdf#page=8"
+  },
+  "vmnet/47": {
+    "file": "public/talk-art/vmnet/47-1.png",
+    "source": "https://proceedings.mlr.press/v139/jiang21a/jiang21a.pdf#page=9"
+  },
+  "byol/3": {
+    "file": "public/talk-art/byol/3-2.png",
+    "source": "https://arxiv.org/pdf/2002.05709#page=4",
+    "companion": "scripts/figures/byol-3-panel.png"
+  },
+  "vmnet/11": {
+    "file": "public/talk-art/vmnet/11-1.png",
+    "source": "https://arxiv.org/pdf/2107.13824v1#page=3"
+  },
+  "vmnet/13": {
+    "file": "public/talk-art/vmnet/13-1.png",
+    "source": "https://arxiv.org/pdf/2107.13824v1#page=3"
+  },
+  "vmnet/18": {
+    "file": "public/talk-art/vmnet/18-1.png",
+    "source": "https://arxiv.org/pdf/2107.13824v1#page=4",
+    "companion": "scripts/figures/vmnet-18-panel.png"
+  },
+  "vmnet/19": {
+    "file": "public/talk-art/vmnet/19-1.png",
+    "source": "https://arxiv.org/pdf/2107.13824v1#page=5",
+    "companion": "scripts/figures/vmnet-19-panel.png"
+  },
+  "byol/2": {
+    "file": "scripts/figures/byol-2.png",
+    "source": "https://arxiv.org/pdf/1911.05722#page=3"
+  },
+  "byol/5": {
+    "file": "scripts/figures/byol-5.png",
+    "source": "https://arxiv.org/pdf/2006.07733#page=1"
+  },
+  "byol/11": {
+    "file": "scripts/figures/byol-11.png",
+    "source": "https://arxiv.org/pdf/2006.07733#page=4"
+  },
+  "vmnet/21": {
+    "file": "scripts/figures/vmnet-21.png",
+    "source": "https://arxiv.org/pdf/2107.13824v1#page=13"
+  },
+  "aspects/5": {
+    "file": "scripts/figures/territories.jpg",
+    "source": "https://www.radiologymasterclass.co.uk/tutorials/ct/ct_brain_anatomy/ct_brain_anatomy_territories"
+  },
+  "aspects/17": {
+    "file": "public/talk-art/aspects/ct-diffusion.png",
+    "source": "https://link.springer.com/book/10.1007/3-540-30810-5"
+  }
+}

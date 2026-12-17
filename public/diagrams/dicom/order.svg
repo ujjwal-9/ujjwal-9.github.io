@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 254" font-family="Georgia,serif" font-size="20" text-anchor="middle" fill="#303430">
+  <title>From file order to spatial order</title>
+  <g font-style="italic"><text x="300" y="23">Files as received</text><text x="300" y="243">Position along the slice normal</text></g>
+  <g fill="#eae7dc" stroke="#747d70">
+    <path d="M38 39h140v43H38ZM230 39h140v43H230ZM422 39h140v43H422Z"/>
+    <path d="M38 169h140v43H38ZM230 169h140v43H230ZM422 169h140v43H422Z"/>
+  </g>
+  <text x="108" y="67">A · 4 mm</text><text x="300" y="67">B · 0 mm</text><text x="492" y="67">C · 2 mm</text>
+  <text x="108" y="197">B · 0 mm</text><text x="300" y="197">C · 2 mm</text><text x="492" y="197">A · 4 mm</text>
+  <g fill="none" stroke="#303430" stroke-width="2">
+    <path d="M300 82C300 125 108 125 108 168M492 82C492 125 300 125 300 168"/>
+    <path stroke="#faf9f6" stroke-width="10" d="M108 85C108 125 492 125 492 166"/>
+    <path stroke="#b64b29" stroke-width="3" d="M108 82C108 125 492 125 492 168"/>
+  </g>
+  <g fill="#b64b29"><circle cx="108" cy="82" r="5"/><circle cx="492" cy="168" r="5"/></g>
+</svg>

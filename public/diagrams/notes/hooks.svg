@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" font-size="20" text-anchor="middle" font-family="Georgia,serif" fill="#303430">
+  <title>A forward hook inspects the hidden features while the model keeps computing</title>
+  <defs>
+    <g id="tensor" fill="#eae7dc" stroke="#303430">
+      <rect width="66" height="54" x="-33" y="-27"/>
+      <path d="M-33 -13.5H33M-33 0H33M-33 13.5H33M0 -27V27"/>
+    </g>
+    <path id="eight" d="M-24.75 -27V27M-16.5 -27V27M-8.25 -27V27M8.25 -27V27M16.5 -27V27M24.75 -27V27" stroke="#303430"/>
+    <path id="arrow" d="M0 0H126M119 -5L126 0L119 5" stroke="#303430" stroke-width="1.4" fill="none"/>
+  </defs>
+  <g transform="translate(0 82)">
+    <use href="#tensor" x="72"/><use href="#tensor" x="300"/><use href="#tensor" x="528"/>
+    <use href="#eight" x="72"/><use href="#eight" x="300"/>
+    <path d="M271.125 -27V27M279.375 -27V27M287.625 -27V27M295.875 -27V27M304.125 -27V27M312.375 -27V27M320.625 -27V27M328.875 -27V27" stroke="#303430"/>
+    <use href="#arrow" x="124"/><use href="#arrow" x="352"/>
+    <text x="72" y="-47">Input</text><text x="300" y="-47">Features</text><text x="528" y="-47">Scores</text>
+    <text x="187" y="-13" font-style="italic">Linear</text>
+    <text x="415" y="-13" font-style="italic">ReLU, linear</text>
+    <text x="72" y="58">4 × 8</text><text x="528" y="58">4 × 2</text>
+    <path d="M300 27V95M295 89L300 95L305 89" stroke="#b64b29" fill="none" stroke-width="1.8"/>
+    <circle cx="300" cy="27" r="4" fill="#b64b29"/>
+    <text x="342" y="68" font-style="italic" fill="#a33f1c">Hook</text>
+    <text x="300" y="129" font-size="24" fill="#a33f1c">Print shape (4, 16)</text>
+    <text x="300" y="159">Four examples, sixteen features each</text>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 274" fill="#303430" text-anchor="middle" font-size="22" font-family="Georgia,serif">
+  <title>One mug, valued at five dollars as a buyer and ten dollars as its owner</title>
+  <defs>
+    <pattern id="shade" width="4.5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(29)">
+      <path d="M0 0V5" stroke="#747d70" stroke-width="2"/>
+    </pattern>
+    <g id="cup" fill="#faf9f6" stroke="#303430" stroke-width="2" stroke-linejoin="round">
+      <ellipse cx="0" cy="88" rx="63" ry="11" fill="url(#shade)" stroke="none"/>
+      <path d="M42 19C96 -3 82 65 40 65L40 55C69 55 82 14 43 30Z" fill="#eae7dc"/>
+      <path d="M-47 0L-42 77C-42 95 42 95 42 77L47 0Z"/>
+      <path d="M-47 0L-42 77Q-41 87 -11 89L-21 12Z" fill="url(#shade)" stroke="none"/>
+      <path d="M-45 29C-42 46 42 46 45 29" stroke="#b64b29" stroke-width="5" fill="none"/>
+      <ellipse rx="47" ry="13" fill="#eae7dc"/>
+      <path d="M-41 1C-35 -10 35 -10 41 1" fill="none" stroke-width="1.2"/>
+    </g>
+  </defs>
+  <text x="151" y="31">What I’d pay</text><text x="449" y="31">What I’d ask</text>
+  <use href="#cup" x="143" y="71"/><use href="#cup" x="441" y="71"/>
+  <g stroke="#747d70" stroke-dasharray="3 6"><path d="M300 16V255"/></g>
+  <g font-size="38" font-style="italic">
+    <text x="151" y="223">$5</text><text x="449" y="223" fill="#a33f1c">$10</text>
+  </g>
+  <g fill="#747d70">
+    <path d="M90 243H212V248H90Z"/>
+    <path d="M327 243H571V248H327Z" fill="#b64b29"/>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 323" font-family="Georgia,serif" fill="#303430" text-anchor="middle" font-size="21">
+  <title>Two isolated skills and a test that asks the robot to combine them</title>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <path d="M1 0V6" stroke="#747d70" stroke-width="1.8"/>
+    </pattern>
+    <g id="barrier">
+      <rect x="-45" y="-11" width="90" height="22" stroke="#303430" stroke-width="1.6" fill="url(#hatch)"/>
+    </g>
+    <g id="cup" stroke="#303430" stroke-width="1.7">
+      <path d="M18 -7C39 -11 39 11 18 7" fill="none" stroke-width="4"/>
+      <circle r="20" fill="#faf9f6"/>
+      <circle r="16" fill="#eae7dc" stroke-width="1"/>
+    </g>
+    <g id="gripper" stroke="#303430" stroke-width="1.7" stroke-linejoin="round" fill="#eae7dc">
+      <path d="M-8 0V26H8V0"/>
+      <path d="M-12 -7V-14L-27 -27V-44H-21V-30L-5 -18V-7ZM12 -7V-14L27 -27V-44H21V-30L5 -18V-7Z"/>
+      <rect x="-18" y="-10" width="36" height="13"/>
+      <path d="M-12 -4H12" stroke="#747d70"/>
+    </g>
+    <g id="detour">
+      <path d="M0 0C-2 -42 -64 -15 -64 -75Q-64 -121 -26 -123" fill="none" stroke="#b64b29" stroke-width="2.6"/>
+      <path d="M-32 -128L-21 -123L-32 -118Z" fill="#b64b29"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#747d70" stroke-width="1.2">
+    <path d="M24 51V41H378V51"/>
+    <path d="M422 51V41H576V51" stroke="#b64b29"/>
+  </g>
+  <g font-size="23" font-style="italic">
+    <text x="201" y="28">Training</text>
+    <text x="499" y="28" fill="#a33f1c">New test</text>
+  </g>
+  <use href="#cup" x="100" y="91"/>
+  <use href="#gripper" x="100" y="246"/>
+  <path d="M100 214V122" stroke="#b64b29" stroke-width="2.6"/>
+  <path d="M95 125L100 113L105 125Z" fill="#b64b29"/>
+  <use href="#gripper" x="300" y="246"/>
+  <use href="#barrier" x="300" y="153"/>
+  <use href="#detour" x="300" y="214"/>
+  <circle cx="300" cy="91" r="7" fill="none" stroke="#b64b29" stroke-width="1.7"/>
+  <use href="#gripper" x="500" y="246"/>
+  <use href="#barrier" x="500" y="153"/>
+  <use href="#cup" x="500" y="91"/>
+  <use href="#detour" x="500" y="214" stroke-dasharray="5 5"/>
+  <text x="100" y="306">Grasp a cup</text>
+  <text x="300" y="306">Reach around</text>
+  <text x="500" y="306">Combine both?</text>
+</svg>

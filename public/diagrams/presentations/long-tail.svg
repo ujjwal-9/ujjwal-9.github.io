@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" fill="none" stroke-width="2" font-family="Georgia,serif" font-size="22">
+  <title>Linear evaluation accuracy by class frequency in CIFAR100-LT</title>
+  <path d="M140 60V220M140 252V272M230 60V149M230 183V272M320 60V272M410 60V220M410 252V272M500 60V80M500 112V149M500 183V272" stroke="#dedbd0"/>
+  <path d="M321.8 96H473.72M280.04 166H422.6M200.48 236H357.8" stroke="#747d70" stroke-width="3"/>
+  <g fill="#303430">
+    <circle cx="160" cy="25" r="8"/><text x="181" y="32">SimCLR</text>
+    <circle cx="321.8" cy="96" r="8"/><circle cx="280.04" cy="166" r="8"/><circle cx="200.48" cy="236" r="8"/>
+    <g text-anchor="end">
+      <text x="305" y="103">50.10</text><text x="264" y="173">47.78</text><text x="184" y="243">43.36</text>
+      <text x="102" y="103">Many</text><text x="102" y="173">Medium</text><text x="102" y="243">Few</text>
+    </g>
+  </g>
+  <g fill="#994122">
+    <circle cx="367" cy="25" r="8"/><text x="388" y="32">SDCLR</text>
+    <circle cx="473.72" cy="96" r="8"/><circle cx="422.6" cy="166" r="8"/><circle cx="357.8" cy="236" r="8"/>
+    <text x="490" y="103">58.54</text><text x="439" y="173">55.70</text><text x="374" y="243">52.10</text>
+  </g>
+  <g fill="#62645f" text-anchor="middle">
+    <text x="140" y="301">40%</text><text x="230" y="301">45%</text><text x="320" y="301">50%</text>
+    <text x="410" y="301">55%</text><text x="500" y="301">60%</text>
+  </g>
+</svg>

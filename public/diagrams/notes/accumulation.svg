@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 304" fill="#303430" text-anchor="middle" font-family="Georgia,serif" font-size="21">
+  <title>Four backward passes contribute to one parameter update</title>
+  <defs>
+    <g id="batch">
+      <path d="M-30 -9H30M-30 -3H30M-30 3H30M-30 9H30" stroke="#747d70" stroke-width="3"/>
+      <path d="M0 19V43" stroke="#303430"/>
+      <path d="M-4 39L0 50L4 39Z"/>
+    </g>
+    <g id="add">
+      <path d="M-30 0H30M0 -6V6" stroke="#303430"/>
+      <circle r="12" fill="#faf9f6" stroke="#747d70"/>
+      <path d="M-5 0H5M0 -5V5" stroke="#303430" stroke-width="1.6"/>
+    </g>
+  </defs>
+  <text x="300" y="26" font-size="23">Four equal batches</text>
+  <g transform="translate(0 62)">
+    <use href="#batch" x="90"/><use href="#batch" x="230"/>
+    <use href="#batch" x="370"/><use href="#batch" x="510"/>
+  </g>
+  <g font-size="25" font-style="italic">
+    <text x="90" y="144">g₁ / 4</text>
+    <text x="230" y="144">g₂ / 4</text>
+    <text x="370" y="144">g₃ / 4</text>
+    <text x="510" y="144">g₄ / 4</text>
+  </g>
+  <use href="#add" x="160" y="136"/><use href="#add" x="300" y="136"/><use href="#add" x="440" y="136"/>
+  <path d="M54 163V174H546V163M300 174V211" fill="none" stroke="#b64b29" stroke-width="1.8"/>
+  <path d="M295 207L300 220L305 207Z" fill="#b64b29"/>
+  <rect x="181" y="233" width="238" height="51" rx="25.5" fill="#eae7dc" stroke="#a33f1c"/>
+  <text x="300" y="266" font-style="italic" font-size="23" fill="#a33f1c">One optimizer step</text>
+</svg>

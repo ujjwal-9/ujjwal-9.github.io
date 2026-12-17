@@ -94,6 +94,13 @@ The next three locations are associated with [hypertensive hemorrhage](https://p
 
 The [extra-axial examples](https://www.radiologymasterclass.co.uk/tutorials/ct/ct_acute_brain/ct_brain_subdural_extradural_subarachnoid) are easier to compare when you know where the dura, arachnoid and pia sit. Start at the skull and work inward.
 
+<figure>
+  <img src="/diagrams/dicom/layers.svg" width="600" height="287" loading="lazy" alt="From the skull inward, the epidural location lies above the dura, the subdural location between dura and arachnoid, and the subarachnoid space between arachnoid and pia.">
+  <figcaption>The layers are pulled apart here to show their order. The gaps are exaggerated.</figcaption>
+</figure>
+
+Cover the three names on the left and start at the skull. Which layer would you cross to get from an epidural collection to a subdural one? The dura. Move past the arachnoid as well and you’re in the subarachnoid space. Keep that sequence in mind as you compare the next three illustrations.
+
 ### Epidural hemorrhage
 
 An epidural or extradural hematoma (EDH) collects between the inner surface of the skull and the dura. The typical acute collection is bright and bulges on both sides, giving it a lens shape.

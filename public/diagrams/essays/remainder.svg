@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 270" fill="#303430" text-anchor="middle" font-family="Georgia,serif" font-size="22">
+  <title>Grouping 31 dots by twos, threes or fives leaves one dot over</title>
+  <defs>
+    <circle id="dot" r="4"/>
+    <g id="five">
+      <use href="#dot"/><use href="#dot" x="14"/><use href="#dot" x="28"/><use href="#dot" x="42"/><use href="#dot" x="56"/>
+    </g>
+    <g id="ten"><use href="#five"/><use href="#five" x="70"/></g>
+    <g id="row">
+      <use href="#ten"/><use href="#ten" x="140"/><use href="#ten" x="280"/>
+      <circle cx="451" r="5.5" fill="#b64b29"/>
+    </g>
+    <pattern id="pairs" width="28" height="34" patternUnits="userSpaceOnUse">
+      <rect x="2" y="1" width="24" height="32" rx="5" fill="#dedfd4"/>
+    </pattern>
+    <pattern id="triples" width="42" height="34" patternUnits="userSpaceOnUse">
+      <rect x="2" y="1" width="38" height="32" rx="5" fill="#dedfd4"/>
+    </pattern>
+    <pattern id="fives" width="70" height="34" patternUnits="userSpaceOnUse">
+      <rect x="2" y="1" width="66" height="32" rx="5" fill="#dedfd4"/>
+    </pattern>
+  </defs>
+  <g fill="none" stroke-width="1.2">
+    <path d="M102 47V37H522V47" stroke="#747d70"/>
+    <path d="M560 37V48" stroke="#b64b29"/>
+    <rect x="542" y="57" width="36" height="183" rx="18" stroke="#b64b29"/>
+  </g>
+  <text x="312" y="25">30</text>
+  <text x="560" y="25" fill="#b64b29">+ 1</text>
+  <g transform="translate(102 66)">
+    <rect width="420" height="34" fill="url(#pairs)"/>
+    <use href="#row" x="7" y="17"/>
+  </g>
+  <g transform="translate(102 132)">
+    <rect width="420" height="34" fill="url(#triples)"/>
+    <use href="#row" x="7" y="17"/>
+  </g>
+  <g transform="translate(102 198)">
+    <rect width="420" height="34" fill="url(#fives)"/>
+    <use href="#row" x="7" y="17"/>
+  </g>
+  <text x="49" y="90">15 × 2</text>
+  <text x="49" y="156">10 × 3</text>
+  <text x="49" y="222">6 × 5</text>
+</svg>

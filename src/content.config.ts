@@ -16,4 +16,8 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+const talks = defineCollection({
+  loader: glob({ base: './src/data/talks', pattern: '*.md' }),
+});
+
+export const collections = { posts, talks };

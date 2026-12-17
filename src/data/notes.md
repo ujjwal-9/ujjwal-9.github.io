@@ -1,449 +1,313 @@
 ## Making training more efficient
 
+When a training run gets slow, I start with a question about one batch. Is the GPU waiting for its inputs, running out of space, or spending its time moving numbers between operations? Each answer suggests a different experiment.
 
-### Bit Representation
-- Different floating-point formats are compared for their efficiency:
-  - **float32**: Standard format with higher precision, but uses more transistors.
-  - **float16**: Reduces precision but increases efficiency (5x).
-  - **bfloat16**: Balances efficiency and precision (10x).
-  - **Float8 E4M3 and E5M2**: Provide even greater efficiency (40x–60x).
-  - **MXFP4 E2M1**: Offers the highest efficiency (180x).
+### How much space does one batch take?
 
-### Algorithms
-- **Key optimizations and methodologies**:
-  - GPT2 with RoPE and no dropout for enhanced reasoning.
-  - Use of **Flash Attention** for improved computational efficiency.
-  - Implementation of **Unsloth techniques** like gradient checkpointing, chunked cross-entropy, and chained matrix multiplication.
-  - Multi-query attention and shared key-value layers in Character AI to optimize inference.
+Take 32 images with three channels and 224 × 224 pixels each. That’s 4,816,896 values. At four bytes per value, the input occupies 18.375 MiB. A 16-bit copy takes half that space. The model still needs room for its weights, intermediate activations, gradients and optimizer state.
 
-### Kernels and Fusing
-- Important fused components include:
-  - RMS Layernorm.
-  - RoPE embeddings for rotational positional encoding.
-  - Fused LoRA for reducing FLOPs during fine-tuning.
-  - SwiGLU activation for stable training.
-  - `torch.compile` to optimize PyTorch models.
+<figure data-memory hidden>
+  <div class="samples" aria-live="polite"></div>
+  <label>Batch size <input type="range" min="8" max="128" step="8" value="32"> <output>32 images</output></label>
+  <figcaption>Try 64 images. The 16-bit batch now takes as much space as 32 images at 32 bits.</figcaption>
+</figure>
 
-### High-Quality Data
-- Emphasis on using better data for model training.
+<figure>
+  <img src="/diagrams/notes/precision.svg" alt="Float16 uses one sign bit, five exponent bits and ten fraction bits. Bfloat16 uses one, eight and seven respectively." width="600" height="268" loading="lazy">
+  <figcaption>Both formats use 16 bits. Giving three more bits to the exponent lets bfloat16 cover a wider range, with less precision between nearby values.</figcaption>
+</figure>
 
-### Future Directions
-- Hypotheses about advancements:
-  - Transition to **float4/float6** may be challenging.
-  - Increased use of sparse weight averaging (SWA).
-  - Deeper models within the same resource budget.
-  - Hardware limitations pushing software optimization boundaries.
+I find it easier to see the tradeoff close to 1. The next larger number in float16 is 1 + 1/1024. In bfloat16 it’s 1 + 1/128. Try adding 0.001 to 1 in each format.
 
-### References to Key Research
-- Physics of Language Models (Zeyuan Allen-Zhu et al.) explores scaling laws and reasoning processes in models.
-- Optimization techniques for sub-billion parameter models for on-device use cases.
+```python
+import torch
 
-### Resources
-- **Unsloth.ai** and **Character AI** blogs offer insights into advanced optimizations.
-- GitHub repositories and research papers for deeper exploration.
+for dtype in (torch.float32, torch.float16, torch.bfloat16):
+    value = torch.tensor(1.0, dtype=dtype)
+    print(dtype, (value + 0.001).item())
+```
 
+The float16 result is 1.0009765625. Bfloat16 rounds back to 1. This is one reason to ask which operations need extra precision. I’d compare validation loss and examples per second on the same hardware before choosing a format.
+
+### Why combine operations?
+
+Suppose I’m rescaling a tensor with `y = 2 * x + 1`. Two separate GPU kernels can leave a temporary tensor `t = 2 * x` in device memory. The next kernel reads it back just to add one.
+
+<figure>
+  <img src="/diagrams/notes/fusion.svg" alt="Two kernels write and then read an intermediate tensor. One fused kernel reads the input, performs both operations and writes the result." width="600" height="260" loading="lazy">
+  <figcaption>Fusion can save one write and one read of the intermediate tensor.</figcaption>
+</figure>
+
+For a 16 MiB tensor that’s 32 MiB of intermediate traffic per call, before accounting for caches. [PyTorch’s performance guide](https://docs.pytorch.org/tutorials/recipes/recipes/tuning_guide.html) explains when `torch.compile` can combine operations like these. I’d warm up the compiled function before timing it so compilation doesn’t dominate the result.
+
+### What else would I measure?
+
+- **A long sequence.** Doubling sequence length quadruples the number of pairwise attention scores. [FlashAttention](https://arxiv.org/abs/2205.14135) processes blocks so the entire score matrix needn’t sit in GPU memory at once.
+- **A deep model.** With [activation checkpointing](https://docs.pytorch.org/docs/stable/checkpoint.html), I can recompute some activations during the backward pass. I’d record both peak memory and time per step to see what the extra computation costs.
+- **An idle GPU.** I’d run a few steps with the same batch already on the device. A big improvement would send me back to the data loader.
 
 ## Loading PyTorch weights with less memory
 
+Suppose a model has 100 million float32 parameters. The weights alone take roughly 381 MiB. If I allocate the model on the GPU and load a second copy of the weights onto the same device, I can briefly need 763 MiB before the first prediction.
+
+<figure>
+  <img src="/diagrams/notes/loading.svg" alt="A checkpoint stays in CPU memory while its third tensor is copied into the model on the GPU. Two tensors have already been copied and two are waiting." width="600" height="298" loading="lazy">
+  <figcaption>In this example, I keep the checkpoint in CPU memory and copy one tensor at a time into the model on the GPU.</figcaption>
+</figure>
+
+### A small checkpoint I can inspect
+
+Here’s the same problem with only 178 parameters. The first layer has 8 × 16 weights and 16 biases. The second has 16 × 2 weights and 2 biases. The raw float32 values should take 712 bytes, even though the saved file also contains metadata.
+
 ```python
-# Step 1: Import necessary libraries
 import torch
-import gc
-import time
-import os
-import psutil
-from threading import Thread
+from torch import nn
 
-# Step 2: Utilities for memory tracking and cleanup
-def start_memory_tracking():
-    """Initialize GPU memory tracking."""
-    if torch.cuda.is_available():
-        torch.cuda.reset_peak_memory_stats()
-    else:
-        print("CUDA is not available. GPU memory tracking will not work.")
+def make_model():
+    return nn.Sequential(nn.Linear(8, 16), nn.ReLU(), nn.Linear(16, 2))
 
-def print_memory_usage():
-    """Print the maximum GPU memory allocated."""
-    max_gpu_memory = torch.cuda.max_memory_allocated() / (1024 ** 3)  # Convert bytes to GB
-    print(f"Maximum GPU memory allocated: {max_gpu_memory:.1f} GB")
-
-def cleanup():
-    """Cleanup unused memory."""
-    gc.collect()
-    torch.cuda.empty_cache()
-    time.sleep(3)  # Allow memory to clear
-    torch.cuda.reset_peak_memory_stats()
-
-def memory_usage_in_gb(func, *args, **kwargs):
-    """Monitor CPU memory usage during the execution of a function."""
-    process = psutil.Process(os.getpid())
-    baseline_mem = process.memory_info().rss / 1024 ** 3  # Convert to GB
-
-    mem_usage = []
-    done = False
-
-    def monitor_memory():
-        while not done:
-            mem_usage.append(process.memory_info().rss / 1024 ** 3)  # Convert to GB
-            time.sleep(0.1)
-
-    t = Thread(target=monitor_memory)
-    t.start()
-
-    # Run the function
-    func(*args, **kwargs)
-
-    done = True
-    t.join()
-    peak_mem_usage_gb = max(mem_usage) - baseline_mem
-    return peak_mem_usage_gb
-
-# Step 3: Define the model setup
-class GPTModel(torch.nn.Module):
-    def __init__(self, config):
-        super().__init__()
-        # Define a simple transformer-like structure for demonstration
-        self.embedding = torch.nn.Embedding(config["vocab_size"], config["emb_dim"])
-        self.layers = torch.nn.ModuleList([
-            torch.nn.TransformerEncoderLayer(
-                d_model=config["emb_dim"],
-                nhead=config["n_heads"],
-                batch_first=True
-            )
-            for _ in range(config["n_layers"])
-        ])
-
-    def forward(self, x):
-        x = self.embedding(x)
-        for layer in self.layers:
-            x = layer(x)
-        return x
-
-BASE_CONFIG = {
-    "vocab_size": 50257,
-    "context_length": 1024,
-    "drop_rate": 0.0,
-    "qkv_bias": True
-}
-
-model_configs = {
-    "gpt2-small (124M)": {"emb_dim": 768, "n_layers": 12, "n_heads": 12},
-    "gpt2-medium (355M)": {"emb_dim": 1024, "n_layers": 24, "n_heads": 16},
-    "gpt2-large (774M)": {"emb_dim": 1280, "n_layers": 36, "n_heads": 20},
-    "gpt2-xl (1558M)": {"emb_dim": 1600, "n_layers": 48, "n_heads": 25},
-}
-
-# Choose model configuration
-CHOOSE_MODEL = "gpt2-large (774M)"
-BASE_CONFIG.update(model_configs[CHOOSE_MODEL])
-
-# Step 4: Memory-efficient weight loading methods
-def load_weights_sequentially():
-    """Load model weights sequentially to save GPU memory."""
-    start_memory_tracking()
-
-    model = GPTModel(BASE_CONFIG).to(device)
-    state_dict = torch.load("model.pth", map_location="cpu")
-
-    # Sequentially copy weights
-    with torch.no_grad():
-        for name, param in model.named_parameters():
-            if name in state_dict:
-                param.copy_(state_dict[name].to(device))
-            else:
-                print(f"Warning: {name} not found in state_dict.")
-
-    print_memory_usage()
-
-def load_with_meta_device():
-    """Load model weights using PyTorch's meta device."""
-    start_memory_tracking()
-
-    with torch.device("meta"):
-        model = GPTModel(BASE_CONFIG)
-
-    model = model.to_empty(device=device)
-    state_dict = torch.load("model.pth", map_location=device)
-
-    # Sequentially copy weights
-    with torch.no_grad():
-        for name, param in model.named_parameters():
-            if name in state_dict:
-                param.copy_(state_dict[name])
-
-    print_memory_usage()
-
-def load_with_mmap():
-    """Load model weights with mmap=True for memory efficiency."""
-    start_memory_tracking()
-
-    with torch.device("meta"):
-        model = GPTModel(BASE_CONFIG)
-
-    model.load_state_dict(
-        torch.load("model.pth", map_location=device, mmap=True)
-    )
-
-    print_memory_usage()
-
-def load_weights_individually():
-    """Save and load each weight tensor separately."""
-    param_dir = "model_parameters"
-
-    # Save individual parameters
-    state_dict = torch.load("model.pth")
-    os.makedirs(param_dir, exist_ok=True)
-    for name, param in state_dict.items():
-        torch.save(param.cpu(), os.path.join(param_dir, f"{name}.pt"))
-
-    # Load individual parameters
-    start_memory_tracking()
-
-    with torch.device("meta"):
-        model = GPTModel(BASE_CONFIG)
-
-    model = model.to_empty(device=device)
-
-    with torch.no_grad():
-        for name, param in model.named_parameters():
-            weight_path = os.path.join(param_dir, f"{name}.pt")
-            if os.path.exists(weight_path):
-                param.copy_(torch.load(weight_path, map_location="cpu").to(device))
-
-    print_memory_usage()
-
-# Example usage
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+reference = make_model().float()
+x = torch.randn(4, 8)
+with torch.no_grad():
+    expected = reference(x)
 
-# Uncomment the desired method to test
-# load_weights_sequentially()
-# load_with_meta_device()
-# load_with_mmap()
-# load_weights_individually()
+print(sum(p.numel() * p.element_size() for p in reference.parameters()))
+torch.save(reference.state_dict(), "example-weights.pt")
+del reference
 ```
 
----
+If there’s enough CPU memory, my first choice is to read the checkpoint with `map_location="cpu"` and call `model.load_state_dict(state)` on an initialized model. This also checks the keys and copies persistent buffers, which a loop over named parameters can miss.
 
-### Explanation of Methods
+### When CPU memory is tight too
 
-1. **Sequential Loading**:
-   - Loads model weights one by one, transferring them from CPU to GPU, minimizing GPU memory overhead.
+I can avoid allocating random weights that I’m about to overwrite. The [PyTorch loading recipe](https://docs.pytorch.org/tutorials/recipes/recipes/module_load_state_dict_tips.html) combines three ideas.
 
-2. **Meta Device**:
-   - Instantiates a "meta" model with no memory allocation initially and directly loads weights into GPU, reducing CPU memory usage.
+1. **Memory mapping** lets the operating system read pieces of the checkpoint as the program accesses them.
+2. **The meta device** lets me build the network with shapes and data types but no storage for the parameter values.
+3. **Assignment** gives the module the tensors from the checkpoint. Copying values into an empty meta tensor would leave it empty.
 
-3. **Memory Mapping (`mmap=True`)**:
-   - Allows direct access to weights from disk instead of loading them fully into memory, ideal for low-memory systems.
+```python
+state = torch.load("example-weights.pt", map_location="cpu",
+                   weights_only=True, mmap=True)
+with torch.device("meta"):
+    model = make_model()
 
-4. **Individual Tensor Loading**:
-   - Saves each tensor as a separate file, loads them one at a time during model setup, and immediately applies the weight, ensuring minimal memory usage.
+model.load_state_dict(state, assign=True)
+del state
+model = model.to(device).eval()
 
-This approach ensures efficient utilization of memory resources while dealing with large models in PyTorch.
+with torch.no_grad():
+    actual = model(x.to(device)).cpu()
+torch.testing.assert_close(actual, expected)
+```
 
-### 1. **The Problem**
-When loading a large model's weights using `torch.load(model.pth)`, you often end up with the model in GPU memory twice (once during model instantiation and again when loading the state_dict). This can be problematic on systems with limited GPU or CPU memory, especially for larger models like GPT-2 (XL).
+I compare the predictions because matching shapes alone won’t tell me whether I loaded the right values. If I’m going to train, I create the optimizer **after** assigning the weights and moving the model. That way it holds references to the parameters I’ll actually update.
 
-### 2. **Sequential Weight Loading**
-A solution to avoid loading the model twice into memory is sequential loading. The idea here is:
-- Load the model's structure into GPU memory.
-- Load the weights (state_dict) into CPU memory.
-- Then, one by one, move each weight from CPU to GPU memory.
+For a checkpoint already split into files, loading one shard at a time is another option. Splitting a giant file by first loading all of it into RAM would bring back the very peak I wanted to avoid.
 
-By doing this, you only hold one parameter tensor in memory at a time during the transfer process. This method significantly reduces peak memory usage compared to the default approach.
+### Measuring the peak
 
-### 3. **Using the `meta` Device**
-The `meta` device in PyTorch allows you to define the model's structure without immediately allocating memory. By using this, you can bypass CPU memory entirely and directly load weights onto the GPU, which is especially useful when CPU memory is constrained.
-- You create the model on the `meta` device.
-- Then, you load weights directly into GPU memory sequentially.
-- This reduces CPU memory usage significantly while still keeping GPU memory requirements manageable.
+To compare two loading methods I run each in a fresh process. On CUDA, I put these counters around the load itself. A measurement taken only after the function returns can miss a temporary copy that has already been freed.
 
-### 4. **Memory Mapping (`mmap=True`)**
-The `mmap=True` option in PyTorch enables memory-mapped file I/O, allowing data to be accessed directly from disk rather than being fully loaded into RAM. This method is effective in environments where both CPU and GPU memory are limited but disk space is sufficient.
+```python
+def peak_extra_mib(load):
+    torch.cuda.synchronize()
+    baseline = torch.cuda.memory_allocated()
+    torch.cuda.reset_peak_memory_stats()
+    model = load()
+    torch.cuda.synchronize()
+    extra = torch.cuda.max_memory_allocated() - baseline
+    return model, extra / 2**20
+```
 
-### 5. **Loading Weights Individually**
-An even more memory-conservative option is to save and load each weight tensor separately:
-- Instead of loading the entire state_dict, you save each weight tensor individually.
-- When loading, you load each tensor one by one, apply it to the corresponding model parameter, and immediately free the memory used by that tensor.
-- This brute-force method further reduces memory usage since you never hold the entire state_dict in memory.
-
-### **Key Takeaways:**
-- **Sequential Loading:** Reduces peak GPU memory usage by avoiding holding the model in memory twice.
-- **Meta Device Loading:** Bypasses CPU memory when CPU is the bottleneck but GPU has sufficient memory.
-- **Memory Mapping:** Allows for efficient memory usage by accessing model weights directly from disk, useful when both CPU and GPU memory are tight.
-- **Individual Tensor Loading:** The most conservative in terms of memory, useful for extreme memory-constrained environments.
-
-This combination of techniques allows you to load models in resource-constrained environments while optimizing memory use for efficient deep learning workflows.
+Here `load` is a function that returns the loaded model on the current GPU. This measures memory allocated by PyTorch for tensors on that device. I track the process’s CPU memory separately when I’m comparing memory mapping with an ordinary file read.
 
 ## PyTorch training snippets
 
-Here's a collection of coding tricks and techniques I've saved for handling tricky cases while training models in PyTorch. These are things I often refer back to when working on projects.
+I use these as separate recipes. The first one runs with the small model from the previous section. The rest show where a change belongs in a training loop.
 
-### 1. Gradient Accumulation (For Large Batch Sizes)
+### 1. Accumulate gradients over smaller batches
 
-When my GPU memory can't handle large batch sizes, I use gradient accumulation over several smaller batches:
+Say I want one update per 32 examples but can only fit eight at a time. I can process four batches before calling the optimizer.
+
+<figure>
+  <img src="/diagrams/notes/accumulation.svg" alt="The gradients from four equal batches each contribute one quarter of their value to a single optimizer step." width="600" height="304" loading="lazy">
+  <figcaption>With equal batches, each mean gradient contributes a quarter of the update.</figcaption>
+</figure>
+
+What happens if the last batch is short? For 43 examples, the second update sees eight examples and then three. I sum the losses and divide the accumulated gradients by 11 for that update. This example uses one class label per example and no class weights.
 
 ```python
-accumulation_steps = 4  # Adjust based on your memory constraints
-optimizer.zero_grad()
+from torch.utils.data import DataLoader, TensorDataset
 
-for i, (inputs, labels) in enumerate(data_loader):
-    outputs = model(inputs)
-    loss = loss_fn(outputs, labels)
-    loss = loss / accumulation_steps  # Normalize loss for accumulation
+dataset = TensorDataset(torch.randn(43, 8), torch.randint(2, (43,)))
+loader = DataLoader(dataset, batch_size=8)
+model.train()
+optimizer = torch.optim.SGD(model.parameters(), lr=0.01)
+loss_fn = nn.CrossEntropyLoss(reduction="sum")
+optimizer.zero_grad(set_to_none=True)
+seen = 0
+
+for step, (inputs, labels) in enumerate(loader, 1):
+    loss = loss_fn(model(inputs.to(device)), labels.to(device))
     loss.backward()
-
-    if (i + 1) % accumulation_steps == 0:
+    seen += len(labels)
+    if step % 4 == 0 or step == len(loader):
+        for p in model.parameters():
+            if p.grad is not None:
+                p.grad.div_(seen)
+        print("Examples in this update", seen)  # 32, then 11
         optimizer.step()
-        optimizer.zero_grad()
-
-# Handle any remaining gradients
-if (i + 1) % accumulation_steps != 0:
-    optimizer.step()
-    optimizer.zero_grad()
+        optimizer.zero_grad(set_to_none=True)
+        seen = 0
 ```
 
-### 2. Mixed Precision Training
+A layer like BatchNorm still sees each small batch separately. Accumulating gradients doesn’t change the statistics it computed on the forward pass.
 
-For faster computation and reduced memory usage, I use `torch.cuda.amp` for mixed precision training:
+### 2. Try mixed precision
+
+For CUDA float16 training, autocast chooses a precision for each operation. Scaling the loss before backpropagation helps small gradients survive rounding. Here I use a fresh mean loss and update on every batch.
 
 ```python
-scaler = torch.cuda.amp.GradScaler()
-
-for inputs, labels in data_loader:
-    optimizer.zero_grad()
-
-    with torch.cuda.amp.autocast():
-        outputs = model(inputs)
-        loss = loss_fn(outputs, labels)
-
+scaler = torch.amp.GradScaler("cuda")
+for inputs, labels in loader:
+    optimizer.zero_grad(set_to_none=True)
+    with torch.autocast("cuda", dtype=torch.float16):
+        scores = model(inputs.cuda())
+        loss = nn.functional.cross_entropy(scores, labels.cuda())
     scaler.scale(loss).backward()
     scaler.step(optimizer)
     scaler.update()
 ```
 
-### 3. Model Checkpointing for Resuming Training
+### 3. Save enough to resume
 
-I always save and load checkpoints to resume training efficiently:
+When I save at the end of an epoch, I store the next epoch number. The optimizer may also hold momentum or running averages that affect the next update.
 
 ```python
-# Save checkpoint
 torch.save({
-    'epoch': epoch,
-    'model_state_dict': model.state_dict(),
-    'optimizer_state_dict': optimizer.state_dict(),
-    'loss': loss,
-}, 'checkpoint.pth')
+    "next_epoch": epoch + 1,
+    "model": model.state_dict(),
+    "optimizer": optimizer.state_dict(),
+}, "resume.pt")
 
-# Load checkpoint
-checkpoint = torch.load('checkpoint.pth')
-model.load_state_dict(checkpoint['model_state_dict'])
-optimizer.load_state_dict(checkpoint['optimizer_state_dict'])
-start_epoch = checkpoint['epoch']
-loss = checkpoint['loss']
+# Recreate the same model and optimizer before restoring.
+checkpoint = torch.load("resume.pt", map_location="cpu", weights_only=True)
+model.load_state_dict(checkpoint["model"])
+optimizer.load_state_dict(checkpoint["optimizer"])
+start_epoch = checkpoint["next_epoch"]
 ```
 
-### 4. Custom Learning Rate Scheduler
+For a closer replay I’d also save any scheduler, loss scaler, sampler position and random number generator states.
 
-For complex requirements, I create my own learning rate scheduler:
+### 4. Check the learning rate at the boundaries
+
+The easiest place to catch an off-by-one error is the last epoch before the change and the first one after it. With zero-based epochs this schedule drops the rate at 10 and 20.
 
 ```python
-def custom_lr_scheduler(epoch):
-    if epoch < 10:
-        return 0.001
-    elif epoch < 20:
-        return 0.0001
-    else:
-        return 0.00001
+def learning_rate(epoch):
+    return 1e-3 if epoch < 10 else 1e-4 if epoch < 20 else 1e-5
+
+for boundary in (9, 10, 19, 20):
+    print(boundary, learning_rate(boundary))
+
+# At the start of each training epoch
+for group in optimizer.param_groups:
+    group["lr"] = learning_rate(epoch)
+```
+
+### 5. Give each GPU its own examples
+
+[DistributedDataParallel](https://docs.pytorch.org/docs/stable/generated/torch.nn.parallel.DistributedDataParallel.html) synchronizes gradients. The sampler decides which examples each process sees. With two processes and 16 examples per process, one synchronized update covers 32 examples.
+
+```python
+# Inside a script launched with torchrun, one process per GPU
+import os
+import torch.distributed as dist
+from torch.nn.parallel import DistributedDataParallel
+from torch.utils.data.distributed import DistributedSampler
+
+rank = int(os.environ["LOCAL_RANK"])
+torch.cuda.set_device(rank)
+dist.init_process_group("nccl")
+model = DistributedDataParallel(make_model().cuda(), device_ids=[rank])
+sampler = DistributedSampler(dataset)
+loader = DataLoader(dataset, batch_size=16, sampler=sampler)
 
 for epoch in range(num_epochs):
-    lr = custom_lr_scheduler(epoch)
-    for param_group in optimizer.param_groups:
-        param_group['lr'] = lr
-    # Training loop
+    sampler.set_epoch(epoch)
+    # Run the training loop for this epoch.
+dist.destroy_process_group()
 ```
 
-### 5. Distributed Data Parallel (DDP) Training
+### 6. Clip a gradient without changing its direction
 
-When I train models on multiple GPUs, I use DDP:
+A gradient with components 3 and 4 has length 5. Limiting its norm to 1 scales both components by the same factor. A shorter gradient can pass through unchanged.
+
+<figure>
+  <img src="/diagrams/notes/clipping.svg" alt="The vector from the origin to (3, 4) is shortened along the same line to (0.6, 0.8), on the circle of radius one." width="600" height="308" loading="lazy">
+  <figcaption>Clipping the norm preserves the ratio between the two components.</figcaption>
+</figure>
 
 ```python
-import torch.distributed as dist
-from torch.nn.parallel import DistributedDataParallel as DDP
-
-dist.init_process_group("nccl", init_method="env://")
-local_rank = int(os.environ["LOCAL_RANK"])
-torch.cuda.set_device(local_rank)
-
-model = model.to(local_rank)
-model = DDP(model, device_ids=[local_rank])
-
-# Usual training loop
+p = nn.Parameter(torch.zeros(2))
+p.grad = torch.tensor([3.0, 4.0])
+before = nn.utils.clip_grad_norm_([p], max_norm=1.0)
+print(before.item(), p.grad)  # 5.0, approximately [0.6, 0.8]
 ```
 
-### 6. Gradient Clipping
+During training, I clip after `backward()` and before the optimizer step. If I use a loss scaler, I [unscale the gradients](https://docs.pytorch.org/docs/stable/notes/amp_examples.html) first with `scaler.unscale_(optimizer)`.
 
-To prevent exploding gradients, I clip them:
+### 7. Give a rare class more weight
+
+Suppose my training set has 90 examples of class zero and 10 of class one. A weight of nine for each rare example gives both groups the same total weight across the dataset. I’d check recall and false positives separately on a held-out set.
 
 ```python
-torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
-
-# Inside training loop
-loss.backward()
-torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
-optimizer.step()
+weights = torch.tensor([1.0, 9.0], device=device)
+loss_fn = nn.CrossEntropyLoss(weight=weights)
 ```
 
-### 7. Handling Imbalanced Datasets
+### 8. Locate a nonfinite gradient
 
-For imbalanced datasets, I use weighted loss functions:
+I run this check immediately after backpropagation. It tells me where to start looking, though the operation that caused the problem may be elsewhere.
 
 ```python
-from torch.nn import CrossEntropyLoss
-
-class_weights = torch.tensor([0.1, 0.9]).to(device)  # Adjust weights
-loss_fn = CrossEntropyLoss(weight=class_weights)
-
-# Training loop
-loss = loss_fn(outputs, labels)
+for name, p in model.named_parameters():
+    if p.grad is not None and not torch.isfinite(p.grad).all():
+        print("Check this parameter", name)
 ```
 
-### 8. Debugging NaNs in Gradients
+### 9. Count prefetched batches
 
-Sometimes I run into NaNs in gradients and debug them like this:
+With four workers and two batches prefetched per worker, the [data loader](https://docs.pytorch.org/docs/stable/data.html) can have eight batches in flight. If one batch occupies 16 MiB, that’s about 128 MiB of batch data when the queue is full. I’d check host memory as well as throughput when increasing either setting.
 
 ```python
-for name, param in model.named_parameters():
-    if param.grad is not None:
-        if torch.isnan(param.grad).any():
-            print(f"NaN detected in gradients of {name}")
+loader = DataLoader(dataset, batch_size=32, shuffle=True,
+                    num_workers=4, prefetch_factor=2, persistent_workers=True)
 ```
 
-### 9. Efficient Data Loading
+### 10. Inspect an intermediate layer
 
-I use `prefetch_factor` and `persistent_workers` to make data loading faster:
+I expect four input examples to become four rows of 16 features before the final classifier. A forward hook lets me check that assumption without changing the model.
+
+<figure>
+  <img src="/diagrams/notes/hooks.svg" alt="Four examples enter with eight features each. A hook sees the first layer’s four by sixteen output while the classifier produces four pairs of scores." width="600" height="260" loading="lazy">
+  <figcaption>The hook observes the first layer. The rest of the model continues with the same features.</figcaption>
+</figure>
 
 ```python
-data_loader = DataLoader(
-    dataset,
-    batch_size=32,
-    shuffle=True,
-    num_workers=4,
-    prefetch_factor=2,
-    persistent_workers=True
-)
+model = make_model()
+
+def show_shape(module, inputs, output):
+    print(tuple(output.shape))
+
+handle = model[0].register_forward_hook(show_shape)
+try:
+    scores = model(torch.randn(4, 8))  # Hook prints (4, 16)
+    print(tuple(scores.shape))          # (4, 2)
+finally:
+    handle.remove()
 ```
 
-### 10. Model Debugging with Hooks
-
-To inspect intermediate layer outputs, I use hooks:
-
-```python
-def hook_fn(module, input, output):
-    print(f"Layer: {module.__class__.__name__}")
-    print(f"Output shape: {output.shape}")
-
-for layer in model.children():
-    layer.register_forward_hook(hook_fn)
-```
-
-These snippets have been lifesavers for me when training models in PyTorch. Let me know if you want to dive deeper into any of these!
+The cleanup matters in a notebook. Registering a new hook every time I rerun a cell can make a single forward pass look like several.

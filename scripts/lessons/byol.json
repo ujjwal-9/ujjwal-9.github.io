@@ -1,0 +1,50 @@
+[
+  {
+    "after": 4,
+    "title": "How many negatives does one crop have?",
+    "intro": "Take two crops from each of four photographs. Pick the dog’s tail as your starting view. Which of the other seven views belongs with it?",
+    "figure": "public/talk-art/byol/3-2.png",
+    "caption": "Crops (b) and (c) come from the same photo. Chen et al., SimCLR, Fig. 4. Photo by Von.grzanka (CC BY).",
+    "steps": [
+      "Crop (c) shows the dog’s face. It is the one positive match for crop (b).",
+      "The other three photos supply six views. SimCLR uses all six as negatives for this crop.",
+      "BYOL predicts (c) from (b), then swaps them. Neither comparison needs the six negatives."
+    ]
+  },
+  {
+    "after": 12,
+    "title": "How quickly does a target catch up?",
+    "intro": "Take one weight that starts at 2. The online weight jumps to 3 and stays there. The target closes 10% of the remaining gap at each step.",
+    "figure": "public/talk-art/byol/target-lag.svg",
+    "caption": "A fixed decay of 0.9 makes the arithmetic easy to follow. The paper uses a schedule during training.",
+    "steps": [
+      "The first update adds 0.1 × (3 − 2). The new target is 2.1.",
+      "The next gap is 0.9, so the target gains only 0.09. It reaches 2.19.",
+      "After ten updates, about 35% of the original gap remains. The target has reached 2.65."
+    ]
+  },
+  {
+    "after": 13,
+    "title": "What counts as a close prediction?",
+    "intro": "Use two coordinates to see what the loss measures. For one direction of the comparison, take a prediction of (3, 4) and a target of (1, 0).",
+    "figure": "public/talk-art/byol/unit-distance.svg",
+    "caption": "Each arrow has length one. Squaring the length of the dashed segment gives the loss for this direction.",
+    "steps": [
+      "The prediction has length 5. Divide each coordinate by 5 to get (0.6, 0.8).",
+      "Subtract the target to get (−0.4, 0.8). Square each difference and add them. The loss is 0.8.",
+      "Double the prediction to (6, 8). Its length doubles too, so the normalized result stays the same."
+    ]
+  },
+  {
+    "after": 23,
+    "title": "Should the target move as slowly as possible?",
+    "intro": "Read the left table as a controlled experiment. Each row changes how the target follows the online network. Higher top-1 accuracy is better.",
+    "figure": "public/talk-art/byol/23-1.png",
+    "caption": "Grill et al., BYOL, Table 5. A linear classifier uses the frozen encoder after 300 epochs of training.",
+    "steps": [
+      "Start at 0.99. The classifier gets the correct class on its first guess for 72.5% of images.",
+      "A slower start at 0.999 scores 69.8%. That costs 2.7 percentage points.",
+      "At 1, the target stays random and accuracy falls to 18.8%. Here, some movement helps."
+    ]
+  }
+]

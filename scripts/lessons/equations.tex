@@ -1,0 +1,74 @@
+% One vector panel per slide. Order is mapped by EQUATIONS in render_presentations.py.
+\documentclass[multi=panel,border=4pt]{standalone}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{282B26}
+\definecolor{rust}{HTML}{AC4524}
+\newenvironment{panel}{\color{ink}}{}
+\newcommand{\sg}{\operatorname{stopgrad}}
+\begin{document}
+% SimSiam, symmetric training
+\begin{panel}
+$\begin{gathered}
+\mathcal L=\tfrac12 D(p_1,\sg(z_2))+\tfrac12 D(p_2,\sg(z_1))\\[12pt]
+\begin{array}{ccc}\toprule
+\text{Symmetric}&\text{Asymmetric}&\text{Asymmetric }(2\times)\\\midrule
+68.1\%&64.8\%&67.3\%\\\bottomrule
+\end{array}
+\end{gathered}$
+\end{panel}
+% SimSiam, hypothesis and alternating updates
+\begin{panel}
+$\mathcal L(\theta,\eta)=\mathbb E_{x,T}\!\left[\left\|F_\theta(T(x))-{\color{rust}\eta_x}\right\|_2^2\right]$
+\end{panel}
+\begin{panel}
+$\begin{gathered}
+\min_{\theta,\eta}\mathcal L(\theta,\eta)\\[8pt]
+\begin{aligned}
+\theta^t &\gets \arg\min_\theta \mathcal L(\theta,{\color{rust}\eta^{t-1}})\\[6pt]
+\eta^t &\gets \arg\min_\eta \mathcal L({\color{rust}\theta^t},\eta)
+\end{aligned}
+\end{gathered}$
+\end{panel}
+\begin{panel}
+$\begin{gathered}
+\min_{\eta_x} \mathbb E_T\!\left[\|F_{\theta^t}(T(x))-\eta_x\|_2^2\right]
+\quad\Longrightarrow\quad \eta_x^t=\mathbb E_T[F_{\theta^t}(T(x))]\\[10pt]
+\theta^{t+1}\gets \arg\min_\theta \mathbb E_{x,T}\!\left[\|F_\theta(T(x))- F_{\theta^t}(T'(x))\|_2^2\right]\\[10pt]
+\begin{array}{cccc}\toprule
+\text{1 step} & \text{10 steps} & \text{100 steps} & \text{1 epoch}\\\midrule
+68.1\%&68.7\%&68.9\%&67.0\%\\\bottomrule\end{array}
+\end{gathered}$
+\end{panel}
+% BYOL, equations 8 and 9
+\begin{panel}
+$\begin{gathered}
+S_\theta(u_1,u_2)=\frac{\langle\phi(u_1),\psi(u_2)\rangle}{\|\phi(u_1)\|_2\,\|\psi(u_2)\|_2}\\[10pt]
+\mathrm{InfoNCE}^{\alpha,\beta}_\theta=\frac{2}{B}\sum_{i=1}^B S_\theta(v_i,v_i')
+-\beta\frac{2\alpha}{B}\sum_{i=1}^B\ln\!\left(\sum_{j\ne i} e^{S_\theta(v_i,v_j)/\alpha}+\sum_j e^{S_\theta(v_i,v_j')/\alpha}\right)
+\end{gathered}$
+\end{panel}
+% DeepMetaHandles
+\begin{panel}
+$g(\mathbf a;\{\mathbf M_i\}_{i=1}^m)=\mathbf W\!\left(\mathbf C_0+{\color{rust}\sum_{i=1}^m a_i\mathbf M_i}\right)$
+\end{panel}
+\begin{panel}
+$\begin{gathered}
+\mathcal L=\mathcal L_{\rm fit}+\mathcal L_{\rm geo}+\mathcal L_{\rm adv}+\mathcal L_{\rm disen}\\[12pt]
+d_{\rm CD}(S_1,S_2)=\sum_{x\in S_1}\min_{y\in S_2}\|x-y\|_2^2+\sum_{y\in S_2}\min_{x\in S_1}\|x-y\|_2^2
+\end{gathered}$
+\end{panel}
+% VMNet, Garland and Heckbert plane quadric
+\begin{panel}
+$K_p=pp^\top=\begin{bmatrix}
+a^2&ab&ac&ad\\ab&b^2&bc&bd\\ac&bc&c^2&cd\\ad&bd&cd&d^2\end{bmatrix}$
+\end{panel}
+% Self-damaging contrastive learning
+\begin{panel}
+$\begin{gathered}
+\mathcal L_{\rm CL}=-\frac{1}{N}\sum_{i=1}^N \log
+\frac{s(v_i,v_i^+,\tau)}
+{s(v_i,v_i^+,\tau)+\sum_{v^-\in V^-} s(v_i,v^-,\tau)}\\[12pt]
+s(u,v,\tau)=\exp(u\!\cdot\!v/\tau)
+\end{gathered}$
+\end{panel}
+\end{document}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 265" fill="none" stroke-width="2" font-family="Georgia,serif" font-size="24">
+  <title>The target point at one matches the edited point at zero</title>
+  <path d="M143 53H537M143 179H537" stroke="#aaa89e"/>
+  <path d="M165 53V179M515 53V179" stroke="#747d70" stroke-dasharray="5 5"/>
+  <path d="M235 179L165 53M165 74V53L183 64" stroke="#b64b29" stroke-width="3"/>
+  <g fill="#303430">
+    <text x="43" y="61">Edited</text><text x="43" y="187">Target</text>
+    <circle cx="165" cy="53" r="9"/><circle cx="515" cy="53" r="9"/>
+    <circle cx="165" cy="179" r="9"/><circle cx="515" cy="179" r="9"/>
+  </g>
+  <circle cx="235" cy="179" r="9" fill="#b64b29"/>
+  <text x="239" y="123" fill="#994122">Nearest match</text>
+  <g text-anchor="middle" fill="#62645f">
+    <text x="165" y="229">0</text><text x="235" y="229">1</text><text x="305" y="229">2</text>
+    <text x="375" y="229">3</text><text x="445" y="229">4</text><text x="515" y="229">5</text>
+  </g>
+</svg>

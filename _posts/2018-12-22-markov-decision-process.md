@@ -52,13 +52,29 @@ $$
 P(s_{t+1} \mid o_t,a_t,\ldots,o_1) \ne P(s_{t+1} \mid o_t,a_t)
 $$
 
+<figure>
+  <img src="/diagrams/essays/hidden-cards.svg" width="600" height="275" loading="lazy" alt="A pair of aces and a seven and a two both appear as the same two face-down cards.">
+  <figcaption>Two possible states, one observation. A betting history could help us tell them apart.</figcaption>
+</figure>
+
 One way to keep track of that uncertainty is a **belief state**. In a partially observable MDP (POMDP), it assigns a probability to each possible state given the observations and actions so far.
 
 $$
 b_t(s) = P(s_t=s \mid o_1,a_1,\ldots,a_{t-1},o_t)
 $$
 
-After a raise, you might put more weight on hands that would explain it. The underlying game can still be Markov even when you can’t see all of it.
+### What does a raise tell us?
+
+Let’s rig the deck for a moment. The dealer flips a fair coin and gives our opponent either two aces or a seven and a two. Before anyone bets, I’d give each hand a 50% chance.
+
+Suppose this player raises three quarters of the time with aces and one quarter of the time with seven and two. How should I change my guess if they raise?
+
+<figure>
+  <img src="/diagrams/essays/belief.svg" width="600" height="238" loading="lazy" alt="Of four deals with aces, three are raises. Of four with seven and two, one is a raise. Three of the four raises come from aces.">
+  <figcaption>Eight equally weighted possibilities in our toy game. Once we see a raise, only the four orange dots count.</figcaption>
+</figure>
+
+I’d now give aces a 75% chance. I can carry that number into the next decision even if the last bet drops off the screen. If the player raised equally often with both hands, I’d still be at 50%. The value of remembering a bet depends on how the opponent plays.
 
 ### Is averaging enough?
 

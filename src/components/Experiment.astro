@@ -1,0 +1,122 @@
+---
+interface Props { topic: string }
+const { topic } = Astro.props;
+const examples: Record<string, { title:string; explanation:string; label:string; min:number; max:number; initial:number; step:number; unit:string; prompt:string }> = {
+  aspects: {
+    title: 'What does a score leave out?',
+    explanation: 'Start with ten regions. In this simplified example each affected region subtracts one point, even if it appears on several adjacent images. Each box represents one region.',
+    label: 'Regions counted', min: 0, max: 10, initial: 2, step: 1, unit: '',
+    prompt: 'Suppose two readers both get eight. Can you tell if they marked the same two regions? The total alone can’t tell you where the changes were.',
+  },
+  'deep-meta-handles': {
+    title: 'Move a row of vertices',
+    explanation: 'Imagine three points along an edge. The left end stays fixed and the right end moves. In this simple interpolation, the point halfway along the edge inherits half the displacement.',
+    label: 'Right end moves up', min: 0, max: 100, initial: 60, step: 10, unit: ' mm',
+    prompt: 'On a mesh, many vertices can share the influence of a few controls. This example uses linear weights. The chair model uses biharmonic coordinates to distribute movement across the surface.',
+  },
+  vmnet: {
+    title: 'Fold a surface',
+    explanation: 'Two strips, each 5 cm long, meet at a hinge. Follow the outline from one tip to the other. Now take a shortcut straight across the gap.',
+    label: 'Opening angle', min: 10, max: 180, initial: 60, step: 5, unit: '°',
+    prompt: 'Open the fold to 180°. The lengths agree. Close it again and the tips approach each other, even as the route along the surface stays 10 cm long.',
+  },
+  simsiam: {
+    title: 'Why a perfect match can be useless',
+    explanation: 'Suppose two views produce identical unit vectors for each image. The two views of a bicycle already agree. So do the two views of a cat. Now change how similar the bicycle and cat vectors are.',
+    label: 'Angle between images', min: 0, max: 180, initial: 70, step: 5, unit: '°',
+    prompt: 'At 0° the two images have the same representation. Both pairs still match perfectly, even though the model can no longer tell a bicycle from a cat. This is the shortcut called collapse.',
+  },
+  byol: {
+    title: 'How quickly does a target catch up?',
+    explanation: 'Take one weight in the target network. It starts at zero. For this example, hold the corresponding online weight at one. At each step the target keeps a fraction of its old value and fills the rest with the online value.',
+    label: 'Fraction kept', min: 0, max: 100, initial: 90, step: 1, unit: '%',
+    prompt: 'At 90%, the first two updates give 0.10 and 0.19. At 100% the target never moves. In training, the online weight changes too.',
+  },
+};
+const example = examples[topic];
+---
+<visual-example data-topic={topic}>
+  <h2>{example.title}</h2>
+  <p>{example.explanation}</p>
+  <div hidden>
+    <svg viewBox="0 0 600 180" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"></svg>
+    <label>{example.label}
+      <input type="range" min={example.min} max={example.max} step={example.step} value={example.initial} data-unit={example.unit}/>
+      <output></output>
+    </label>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <p>{example.prompt}</p>
+  {topic === 'aspects' && <a href="https://pubmed.ncbi.nlm.nih.gov/28277460/">Further reading on the score ↗</a>}
+</visual-example>
+<script>
+  class VisualExample extends HTMLElement {
+    connectedCallback() {
+      const input = this.querySelector('input')!;
+      const graph = this.querySelector('svg')!;
+      const draw = () => {
+        const n = input.valueAsNumber;
+        const value = n + input.dataset.unit!;
+        input.setAttribute('aria-valuetext', value);
+        this.querySelector('output')!.value = value;
+        const accent = '#b64b29';
+        const point = (x:number,y:number) => `<circle cx="${x}" cy="${y}" r="7" fill="${accent}" stroke="none"/>`;
+        const label = (x:number,y:number,text:string) => `<text x="${x}" y="${y}" font-size="21" fill="currentColor" stroke="none" text-anchor="middle">${text}</text>`;
+        const angle = n * Math.PI / 180;
+        let result = '';
+        switch (this.dataset.topic) {
+          case 'aspects':
+            graph.innerHTML = Array.from({length:10},(_,i)=>`<rect x="${26+i*56}" y="44" width="44" height="66" fill="${i<n ? accent : '#eae7dc'}"/>`).join('') +
+              label(300,150,'10 − ' + n + ' = ' + (10-n));
+            result = (10-n) + ' of the ten points remain.';
+            break;
+          case 'deep-meta-handles':
+            graph.innerHTML = `<path d="M70 130H530V${130-n}" stroke-dasharray="5 5"/><path d="M70 130L530 ${130-n}"/>` +
+              [0,.5,1].map(t=>point(70+460*t,130-t*n) + label(70+460*t,162,t*n+' mm')).join('');
+            result = 'The midpoint moves ' + n/2 + ' mm.';
+            break;
+          case 'vmnet': {
+            const x = 120*Math.sin(angle/2), y = 145-120*Math.cos(angle/2);
+            graph.innerHTML = `<path d="M${300-x} ${y}L300 145L${300+x} ${y}" stroke-width="4"/>
+              <path d="M${300-x} ${y}H${300+x}" stroke="${accent}" stroke-dasharray="6 4" stroke-width="3"/>` +
+              point(300-x,y)+point(300+x,y)+label(95,95,'5 cm')+label(505,95,'5 cm');
+            result = 'Across the gap, ' + (10*Math.sin(angle/2)).toFixed(2) + ' cm. Along the surface, 10 cm.';
+            break;
+          }
+          case 'simsiam': {
+            const x = 300+120*Math.cos(angle), y = 150-120*Math.sin(angle);
+            graph.innerHTML = `<path d="M180 150A120 120 0 0 1 420 150" stroke="#b6b6ae" stroke-dasharray="3 6"/>
+              <path d="M300 150H420" stroke-width="5"/><path d="M300 150L${x} ${y}" stroke="${accent}" stroke-width="3"/>` +
+              point(x,y)+label(500,158,'Bicycle')+label(x,y-14,'Cat');
+            result = 'Within each pair, similarity is 1. Between images, it’s ' + Math.cos(angle).toFixed(2) + '.';
+            break;
+          }
+          case 'byol': {
+            const target = (i:number) => 1 - (n/100)**i;
+            const points = Array.from({length:21},(_,i) => (72+i*23)+','+(142-target(i)*118));
+            graph.innerHTML = `<path d="M72 24H532" stroke-dasharray="4 6"/><path d="M72 24V142H532" stroke="#b6b6ae"/>
+              <polyline points="${points.join(' ')}" stroke="${accent}" stroke-width="3"/>`+
+              point(532,142-target(20)*118)+label(48,31,'1')+label(48,148,'0')+label(300,172,'20 updates');
+            result = 'After 20 updates, the target weight is ' + target(20).toFixed(3) + '.';
+          }
+        }
+        this.querySelector('.result')!.textContent = result;
+      };
+      input.oninput = draw;
+      draw();
+      this.querySelector('div')!.hidden = false;
+    }
+  }
+  customElements.define('visual-example', VisualExample);
+</script>
+<style>
+  visual-example { display: block; max-width: 700px; margin: 3rem auto; font-size: 1.14rem }
+  h2 { font-size: clamp(1.9rem,4vw,2.5rem) }
+  p { margin: 1rem 0 }
+  svg { width: 100%; display: block; max-width: 600px; margin: auto }
+  label { display: flex; align-items: center; gap: 1rem; font-size: .96rem; margin: 1rem 0 }
+  output { font-variant-numeric: tabular-nums; min-width: 3.6rem; text-align: right }
+  input { min-width: 0; flex: 1; accent-color: var(--rust); cursor: pointer; height: 34px }
+  .result { text-align: center; color: var(--rust); font-style: italic }
+  a { color: var(--rust); font-size: .95rem }
+</style>

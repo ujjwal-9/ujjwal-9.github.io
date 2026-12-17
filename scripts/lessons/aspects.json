@@ -1,0 +1,50 @@
+[
+  {
+    "after": 3,
+    "title": "Whose left is it?",
+    "intro": "The orange dot sits on the left of the screen. Which side of the patient would you record when comparing two scans?",
+    "figure": "public/diagrams/dicom/orientation.svg",
+    "caption": "An axial view looking from the feet toward the head. The dot marks a location for practice.",
+    "steps": [
+      "Follow the vertical line from front to back. The dot lies to your left.",
+      "Read the side labels. In this view, your left corresponds to the patient’s right.",
+      "Record the patient’s right side. Check the orientation markers again on the next scan."
+    ]
+  },
+  {
+    "after": 8,
+    "title": "Three slices, two regions",
+    "intro": "Suppose the insula (I) shows early ischemic change on three consecutive slices. The middle slice also shows a change in M2. What is the score?",
+    "figure": "public/diagrams/presentations/aspects.svg",
+    "caption": "Each circle represents one region in the middle cerebral artery territory on the same side.",
+    "steps": [
+      "Start at ten. Mark I once, even though it appears on three slices.",
+      "Mark M2 separately. The middle slice contains two distinct affected regions.",
+      "Subtract one point for each marked region. Ten minus two gives an ASPECTS of eight."
+    ]
+  },
+  {
+    "after": 12,
+    "title": "How much contrast can a window hide?",
+    "intro": "Imagine displaying the same CT twice. Two points measure 30 and 40 Hounsfield units (HU). What happens if you double the window width?",
+    "figure": "public/diagrams/dicom/window.svg",
+    "caption": "The center stays at 40 HU. The bar shows the narrower of the two linear windows.",
+    "steps": [
+      "At a width of 80 HU, the 10 HU gap spans roughly one eighth of the gray scale.",
+      "At 160 HU, the same gap spans only about one sixteenth. The shades look more alike.",
+      "Match the window settings before comparing the same location across time."
+    ]
+  },
+  {
+    "after": 22,
+    "title": "Two readers report eight. Do they agree?",
+    "intro": "Use the labels as a map. In a hypothetical comparison on one side, one reader marks I and M2. The other marks I and M5.",
+    "figure": "public/talk-art/aspects/14-1.png",
+    "caption": "Find M2 on the lower section at left and M5 on the higher section at right.",
+    "steps": [
+      "Both readers mark two regions. Each subtracts two from ten, so their scores match.",
+      "Compare the maps. Both mark the insula and leave seven regions unmarked.",
+      "They disagree on M2 and M5. The identical totals hide two differences in location."
+    ]
+  }
+]

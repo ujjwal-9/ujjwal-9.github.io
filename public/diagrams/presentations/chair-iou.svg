@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 290" fill="none" stroke-width="2">
+  <title>Of twelve vertices, four belong to the annotation alone, six to both sets and two to the model alone.</title>
+  <rect x="35" y="58" width="424" height="172" rx="86" fill="#eae7dc" stroke="#303430"/>
+  <rect x="200" y="58" width="365" height="172" rx="86" fill="#b64b29" fill-opacity="0.10" stroke="#b64b29"/>
+  <g fill="#747d70">
+    <circle cx="93" cy="118" r="12"/><circle cx="152" cy="118" r="12"/>
+    <circle cx="93" cy="171" r="12"/><circle cx="152" cy="171" r="12"/>
+  </g>
+  <g fill="#303430">
+    <circle cx="271" cy="118" r="12"/><circle cx="330" cy="118" r="12"/><circle cx="389" cy="118" r="12"/>
+    <circle cx="271" cy="171" r="12"/><circle cx="330" cy="171" r="12"/><circle cx="389" cy="171" r="12"/>
+  </g>
+  <g fill="#b64b29"><circle cx="507" cy="118" r="12"/><circle cx="507" cy="171" r="12"/></g>
+  <g fill="#303430" font-size="24" text-anchor="middle" font-family="Georgia,serif">
+    <text x="138" y="37">Annotator (10)</text><text x="462" y="37" fill="#994122">Model (8)</text>
+    <text x="119" y="266">4 missed</text><text x="330" y="266">6 shared</text><text x="506" y="266">2 extra</text>
+  </g>
+</svg>

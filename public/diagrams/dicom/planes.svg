@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 262" fill="none" stroke="#303430" stroke-width="1.35" stroke-linejoin="round">
+  <title>Three ways to index one array</title>
+  <defs>
+    <g id="box">
+      <path d="M0 55L62 24L124 55V137L62 168L0 137ZM62 168V86L0 55M62 86L124 55"/>
+      <path d="M62 24V106L124 137M62 106L0 137" stroke-dasharray="3 4"/>
+      <path stroke="#747d70" stroke-width=".85" d="M0 75L62 106L124 75M0 96L62 127L124 96M0 117L62 148L124 117"/>
+    </g>
+  </defs>
+  <use href="#box" x="38"/><use href="#box" x="238"/><use href="#box" x="438"/>
+  <g stroke="#b64b29" fill="#c55a2b" fill-opacity=".36" stroke-width="2.2">
+    <path d="M38 96L100 65L162 96L100 127Z"/>
+    <path d="M269 70.5L331 39.5V121.5L269 152.5Z"/>
+    <path d="M469 39.5L531 70.5V152.5L469 121.5Z"/>
+  </g>
+  <g font-family="Georgia,serif" font-size="22" text-anchor="middle" stroke="none" fill="#303430">
+    <text x="100" y="205">Fix a slice</text><text x="300" y="205">Fix a column</text><text x="500" y="205">Fix a row</text>
+    <g font-family="monospace" font-size="18" fill="#a23e1a">
+      <text x="100" y="237">[k, :, :]</text><text x="300" y="237">[:, :, j]</text><text x="500" y="237">[:, i, :]</text>
+    </g>
+  </g>
+</svg>

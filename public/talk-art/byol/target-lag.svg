@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" fill="#282b26" font-family="Georgia,serif" font-size="22">
+  <title>One target catches up over ten updates</title>
+  <desc>The online value stays at three. Starting at two, the target moves a tenth of the way towards three per update.</desc>
+  <g fill="none" stroke="#bcbdb3" stroke-width="1.4">
+    <path d="M65 45V244H555M65 144H555" />
+    <path stroke="#282b26" stroke-width="3" d="M65 44H555"/>
+  </g>
+  <text x="67" y="29">Online weight</text>
+  <g text-anchor="end"><text x="49" y="51">3</text><text x="49" y="151">2.5</text><text x="49" y="251">2</text></g>
+  <g text-anchor="middle"><text x="65" y="274">0</text><text x="163" y="274">2</text><text x="261" y="274">4</text><text x="359" y="274">6</text><text x="457" y="274">8</text><text x="555" y="274">10</text><text x="310" y="315" font-style="italic">Updates</text></g>
+  <g fill="#b64b29">
+    <polyline points="65,244 114,224 163,206 212,189.8 261,175.22 310,162.10 359,150.29 408,139.66 457,130.09 506,121.48 555,113.74" stroke="#b64b29" stroke-width="3" fill="none"/>
+    <circle cx="65" cy="244" r="6"/><circle cx="114" cy="224" r="6"/><circle cx="163" cy="206" r="6"/><circle cx="212" cy="189.8" r="6"/><circle cx="261" cy="175.22" r="6"/><circle cx="310" cy="162.1" r="6"/><circle cx="359" cy="150.29" r="6"/><circle cx="408" cy="139.66" r="6"/><circle cx="457" cy="130.09" r="6"/><circle cx="506" cy="121.48" r="6"/><circle cx="555" cy="113.74" r="6"/>
+    <text x="556" y="88" text-anchor="end">Target weight 2.65</text>
+    <text x="114" y="200" text-anchor="middle">2.1</text>
+  </g>
+</svg>

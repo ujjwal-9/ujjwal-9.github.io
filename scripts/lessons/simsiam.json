@@ -1,0 +1,50 @@
+[
+  {
+    "after": 6,
+    "title": "Which view gets the gradient?",
+    "intro": "Trace one comparison with your finger. The encoder sees two crops of the same photo. Only the top path includes a predictor.",
+    "figure": "public/diagrams/presentations/simsiam.svg",
+    "caption": "The two encoder boxes use one set of weights. The red bars stop the backward pass along the lower path.",
+    "steps": [
+      "First, predict B from A. Detaching B leaves its value unchanged, so the loss is unchanged too.",
+      "Trace the red arrow back through A. This comparison sends zero gradient through B.",
+      "Now predict A from B. Each crop has had one turn as the prediction input and one as the target."
+    ]
+  },
+  {
+    "after": 7,
+    "title": "Score both directions of a match",
+    "intro": "Suppose the predictor returns (3, 4) for view A and its target from view B is (1, 0). SimSiam compares their directions using cosine similarity.",
+    "figure": "public/talk-art/byol/unit-distance.svg",
+    "caption": "The horizontal component of the unit prediction gives the cosine here because the target points along that axis.",
+    "steps": [
+      "Divide (3, 4) by its length, 5. The unit prediction is (0.6, 0.8).",
+      "Its dot product with (1, 0) is 0.6. SimSiam takes the negative, so the first loss is −0.6.",
+      "Suppose the reverse direction matches perfectly. Average −0.6 and −1 to get a loss of −0.8."
+    ]
+  },
+  {
+    "after": 8,
+    "title": "Two perfect scores, one useless encoder",
+    "intro": "Suppose each prediction matches its target exactly. The loss is −1 for both encoders. To tell them apart, compare their answers across images.",
+    "figure": "public/talk-art/simsiam/collapse.svg",
+    "caption": "Each row tracks one photo. The columns show the first coordinate of each encoder’s unit vector.",
+    "steps": [
+      "On the left, the four photos give −1, 0, 0 and 1. The mean is zero.",
+      "The squared deviations sum to 2. Divide by 4 and take the square root. The spread is about 0.71.",
+      "On the right, every vector is (1, 0). Both coordinates have zero spread. No photo stands out."
+    ]
+  },
+  {
+    "after": 11,
+    "title": "What if we could see every crop?",
+    "intro": "Try the authors’ hypothesis with just three equally likely crops and one feature. Keep the encoder fixed. Which target minimizes mean squared error?",
+    "figure": "public/talk-art/simsiam/crop-mean.svg",
+    "caption": "The curve averages the squared gaps from 1, 2 and 6. Its lowest point sits at their mean.",
+    "steps": [
+      "A target of 2 gives squared errors of 1, 0 and 16. The average is about 5.67.",
+      "Try the mean, (1 + 2 + 6) / 3 = 3. The errors become 4, 1 and 9, averaging about 4.67.",
+      "SimSiam samples a second view. The mean is a way to think about what the predictor might learn."
+    ]
+  }
+]

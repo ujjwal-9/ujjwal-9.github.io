@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 274" fill="none" stroke="#303430" stroke-width="1.5" stroke-linejoin="round">
+  <title>The target network follows the online network in BYOL</title>
+  <desc>One view goes through the online network and predictor. The other goes through the target network. Only the online branch gets gradients. The target weights track a moving average of the online network weights.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5 0 10 3 5Z" stroke="none" fill="#303430"/>
+    </marker>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+      <path d="M0 0V5" stroke="#747d70" stroke-width="1.3"/>
+    </pattern>
+  </defs>
+  <path d="M83 57H102M83 185H102M278 57H315" marker-end="url(#arrow)"/>
+  <rect x="104" y="35" width="174" height="44" fill="#eae7dc"/>
+  <rect x="104" y="163" width="174" height="44"/>
+  <rect x="104" y="163" width="174" height="44" fill="url(#hatch)" opacity=".5"/>
+  <rect x="317" y="35" width="116" height="44"/>
+  <path d="M433 57H538V91M278 185H538V151" marker-end="url(#arrow)"/>
+  <rect x="488" y="94" width="100" height="54" rx="27"/>
+  <path d="M480 121H375V89m-6 10 6-10 6 10M317 25H191m10-6-10 6 10 6" stroke="#b64b29" stroke-width="1.8"/>
+  <path d="M191 79V104M191 135V155m-6-10 6 10 6-10" stroke="#b64b29" stroke-width="1.8"/>
+  <g stroke="none" fill="#303430" font-family="Georgia,serif" text-anchor="middle" font-size="20">
+    <text x="46" y="64">View A</text><text x="46" y="192">View B</text>
+    <text x="191" y="64">Online network</text><text x="191" y="192">Target network</text>
+    <text x="375" y="64">Predictor</text><text x="538" y="128">Compare</text>
+    <text x="388" y="172" font-style="italic">No gradient</text>
+    <g fill="#994122" font-style="italic">
+      <text x="191" y="127">Moving average</text>
+      <text x="426" y="109">Gradient</text>
+    </g>
+    <text x="300" y="253">The target tracks the online weights over time.</text>
+  </g>
+</svg>

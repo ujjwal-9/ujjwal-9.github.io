@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 254" font-family="Georgia,serif" font-size="20" fill="#303430" text-anchor="middle">
+  <title>Relating a point on an axial image to the patient</title>
+  <path d="M301 48C376 48 390 207 301 207S224 48 301 48Z" fill="#eae7dc" stroke="#303430" stroke-width="1.8"/>
+  <path d="M300 36V218M166 128H434" stroke="#747d70" stroke-dasharray="4 4"/>
+  <text x="300" y="24">Front</text><text x="300" y="243">Back</text>
+  <text x="89" y="135">Patient’s right</text><text x="509" y="135">Patient’s left</text>
+  <path d="M266 96H195L166 67H97" fill="none" stroke="#b64b29"/>
+  <circle cx="266" cy="96" r="7" fill="#b64b29"/>
+  <text x="127" y="52" font-style="italic" fill="#a23e1a">Test point</text>
+</svg>

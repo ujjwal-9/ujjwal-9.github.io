@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" fill="#282b26" font-family="Georgia,serif" font-size="22">
+  <title>The mean minimizes squared error</title>
+  <desc>For values 1, 2 and 6 the mean squared error is (target minus 3) squared plus 14 over 3. It reaches its minimum at 3.</desc>
+  <text x="64" y="27">Mean squared error</text>
+  <g stroke="#bcbdb3" stroke-width="1.4" fill="none">
+    <path d="M64 44V254H544M64 184H544M64 114H544M64 44H544"/>
+    <path d="M224 254V174.67M304 254V188.67" stroke-dasharray="5 4"/>
+  </g>
+  <g text-anchor="end"><text x="47" y="51">15</text><text x="47" y="121">10</text><text x="47" y="191">5</text><text x="47" y="261">0</text></g>
+  <g text-anchor="middle"><text x="64" y="282">0</text><text x="144" y="282">1</text><text x="224" y="282">2</text><text x="304" y="282">3</text><text x="384" y="282">4</text><text x="464" y="282">5</text><text x="544" y="282">6</text><text x="304" y="317" font-style="italic">Target value</text></g>
+  <path d="M64 62.67Q304 314.67 544 62.67" stroke="#282b26" stroke-width="3" fill="none"/>
+  <circle cx="224" cy="174.67" r="6"/><text x="224" y="148" text-anchor="middle">5.67</text>
+  <circle cx="304" cy="188.67" r="8" fill="#b64b29"/><text x="327" y="222" fill="#b64b29">Minimum 4.67</text>
+</svg>

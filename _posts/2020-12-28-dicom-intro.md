@@ -137,6 +137,15 @@ It’s tempting to sort by Instance Number `(0020,0013)`. That number doesn’t 
 
 For the geometry, look at [Image Position and Image Orientation](https://dicom.nema.org/medical/Dicom/2024c/output/chtml/part03/sect_C.7.6.2.html). Image Position (Patient) `(0020,0032)` locates the center of the first pixel. Image Orientation (Patient) `(0020,0037)` gives the directions of the rows and columns. Together they let us [order parallel slices in space](https://stackoverflow.com/questions/6597843/dicom-slice-ordering).
 
+Here’s a small test for a loader. Suppose three parallel images arrive as A, B and C. Their positions along the axis perpendicular to the slices are 4, 0 and 2 mm. If we stack the files as they arrive, we jump back 4 mm and then forward 2 mm. Sorting by position gives us a consistent step.
+
+<figure>
+  <img src="/diagrams/dicom/order.svg" width="600" height="254" loading="lazy" alt="File A moves from first to last. In spatial order the slices are B at 0 mm, C at 2 mm and A at 4 mm.">
+  <figcaption>Follow file A in orange. The file stays the same. Only its place in the stack changes.</figcaption>
+</figure>
+
+If another file arrives at 2 mm, I’d check the series and acquisition metadata before stacking it. Two images can occupy the same position.
+
 ## What does a gray pixel mean?
 
 CT uses the Hounsfield scale to express how strongly a material attenuates X-rays relative to water and air. If $\mu$ is the [linear attenuation coefficient](https://radiopaedia.org/articles/linear-attenuation-coefficient?lang=us), the definition is
@@ -191,7 +200,15 @@ The *window level* is the center of the range and the *window width* is its span
   <figcaption>Changing the display range leaves the underlying CT values intact.</figcaption>
 </figure>
 
-For the precise mapping, see [DICOM’s windowing definition](https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.11.2.html) and [Keval Nagda’s visual explanation](https://kevalnagda.github.io/ct-windowing).
+Try narrowing the window below. The five samples stay fixed at 20, 30, 40, 50 and 60 HU. At a width of 40 HU, the outer two reach black and white. Narrow it further and the first two samples start to look identical. That’s the trade-off. A narrow window reveals more contrast near the center but can hide differences at the edges.
+
+<figure data-window hidden>
+  <div class="samples"></div>
+  <label>Window width <input type="range" min="20" max="200" step="10" value="80"> <output>80 HU</output></label>
+  <figcaption>A linear display window centered at 40 HU. These are sample values from a calculation.</figcaption>
+</figure>
+
+This example uses the linear exact mapping in [DICOM’s windowing definition](https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.11.2.html). See also [Keval Nagda’s visual explanation](https://kevalnagda.github.io/ct-windowing).
 
 ## A walk through the OHIF viewer
 

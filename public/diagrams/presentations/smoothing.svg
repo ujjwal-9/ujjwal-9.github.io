@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" fill="none" stroke-width="2" font-family="Georgia,serif" font-size="23">
+  <title>The peak of a mesh profile moves halfway from seven toward the average of three</title>
+  <path d="M110 50H490M110 138H490M110 182H490M110 226H490M110 270H190M410 270H490" stroke="#e4e1d7"/>
+  <path d="M110 270L300 50L490 182" stroke="#303430" stroke-dasharray="8 6"/>
+  <path d="M110 270L490 182" stroke="#747d70" stroke-dasharray="3 5"/>
+  <path d="M110 270L300 138L490 182M300 67V116L291 106M300 116L309 106" stroke="#b64b29" stroke-width="3"/>
+  <g fill="#303430">
+    <circle cx="110" cy="270" r="8"/><circle cx="490" cy="182" r="8"/><circle cx="300" cy="50" r="8"/>
+    <text x="322" y="44">Start</text>
+    <g text-anchor="end">
+      <text x="82" y="57">7</text><text x="82" y="145">5</text><text x="82" y="189">4</text>
+      <text x="82" y="233">3</text><text x="82" y="277">2</text>
+    </g>
+  </g>
+  <circle cx="300" cy="138" r="9" fill="#b64b29"/>
+  <text x="316" y="130" fill="#994122">Step 1</text>
+  <circle cx="300" cy="226" r="7" stroke="#747d70" fill="#faf9f6"/>
+  <text x="300" y="272" fill="#62645f" text-anchor="middle">Neighbor average</text>
+</svg>

@@ -6,9 +6,9 @@ import Arrow from '../components/Arrow.astro';
 const { title, description = 'I’m Ujjwal Upadhyay, an AI researcher working on medical imaging, 3D vision and video understanding.', image = '/assets/img/ujjwal.webp' } = Astro.props;
 const nav = [['/', 'Home'], ['/writings', 'Writing'], ['/research', 'Research'], ['/scratchpad', 'Notes']];
 const pathname = Astro.url.pathname.replace(/^\/index\.html$/, '/').replace(/\.html$/, '');
-const here = pathname.startsWith('/articles/') ? '/writings' : pathname;
+const here = pathname.startsWith('/articles/') || pathname.startsWith('/presentations/') ? '/writings' : pathname;
 const email = 'mailto:ujjwalupadhyay8@gmail.com';
-const pageTitle = title ? title + ' — Ujjwal Upadhyay' : 'Ujjwal Upadhyay — AI Researcher';
+const pageTitle = title ? title + ' · Ujjwal Upadhyay' : 'Ujjwal Upadhyay · AI Researcher';
 ---
 <!doctype html>
 <html lang="en">
@@ -35,7 +35,7 @@ const pageTitle = title ? title + ' — Ujjwal Upadhyay' : 'Ujjwal Upadhyay — 
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="mast">
-      <a href="/" class="brand" aria-label="Ujjwal Upadhyay — Home"><img width="50" height="30" src="/mark.svg" alt=""/><span>ujjwal9</span></a>
+      <a href="/" class="brand" aria-label="Ujjwal Upadhyay, home"><img width="50" height="30" src="/mark.svg" alt=""/><span>ujjwal9</span></a>
       <nav aria-label="Main">
         {nav.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a>)}
       </nav>

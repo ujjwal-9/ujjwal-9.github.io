@@ -1,0 +1,36 @@
+---
+import { render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+import Experiment from '../../components/Experiment.astro';
+import { listTalks } from '../../data/presentations';
+
+export async function getStaticPaths() {
+  return (await listTalks()).map(talk => ({ params: { slug: talk.slug }, props: { talk } }));
+}
+interface Props { talk: Awaited<ReturnType<typeof listTalks>>[number] }
+const { talk } = Astro.props;
+const { name, slug, entry, description, plate, topic, minutes } = talk;
+const { Content, headings } = await render(entry);
+const sections = [...headings, { depth: 2, slug: 'example', text: 'Worked example' }];
+---
+<Article title={name + ' · ' + topic} {description} {plate} headings={sections} presentation>
+  <div class="byline" slot="byline">
+    <a href="/">Ujjwal Upadhyay</a><span>{minutes} min read</span>
+    <a class="download" href={`/downloads/${slug}.pdf`} download>Download presentation (PDF) ↓</a>
+  </div>
+  <Content/>
+  <section id="example" slot="after">
+    <Experiment topic={slug}/>
+    <footer>
+      <a href="/writings#presentations">← All presentations</a>
+    </footer>
+  </section>
+</Article>
+<style>
+  .byline, footer { display: flex; flex-wrap: wrap; gap: .5rem 1rem; color: var(--muted); font-size: .93rem }
+  .byline a:first-child { font-weight: 550 }
+  .download { flex-basis: 100%; color: var(--rust); font-weight: 520; width: fit-content }
+  .download:hover { text-decoration: underline; text-underline-offset: .2em }
+  section { scroll-margin-top: 2rem }
+  footer { justify-content: space-between; padding-top: 1.25rem; border-top: 1px solid var(--line) }
+</style>

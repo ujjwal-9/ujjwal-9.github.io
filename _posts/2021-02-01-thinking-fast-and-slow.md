@@ -27,11 +27,18 @@ Sometimes the starting point is a memory. Think about how easily you can call to
 
 Imagine I’d pay \$5 for the mug but want \$10 to part with it. The gap between those two prices is an example of the **endowment effect**. Owning the mug can change how I value it.
 
+<figure>
+  <img src="/diagrams/notes/mug.svg" alt="The same mug has a five-dollar purchase price and a ten-dollar asking price in this example." width="600" height="274" loading="lazy">
+  <figcaption>The mug is identical. The only thing I changed in the example was who owned it.</figcaption>
+</figure>
+
 One way to think about it is **loss aversion**, a central idea in prospect theory. Losing \$50 can sting more than finding \$50 delights me. Once the mug is mine, selling it means giving something up.
 
 ## How sure am I?
 
 A stock market forecast can sound precise enough to inspire confidence. I’d still like to know how often the forecaster’s previous predictions came true. **Overconfidence** is the gap between the certainty we feel and the accuracy we can demonstrate.
+
+Here’s a check I can do with my own estimates. Suppose I mark 20 answers as “90% sure” before looking at the solutions. I’d expect to get about 18 right. If I get 14, my accuracy in that group is 70%. I’d keep a record over several quizzes to see whether the gap persists.
 
 I find the **planning fallacy** especially easy to recognize. Ask how long a construction project will take and you may get a careful account of everything that needs to go right. Ask how long the last five comparable projects took and suddenly the delays and extra costs are part of the estimate.
 

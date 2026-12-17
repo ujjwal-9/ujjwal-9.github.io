@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" fill="#282b26" font-family="Georgia,serif" font-size="22">
+  <title>Variation across images for two hypothetical encoders</title>
+  <desc>One encoder gives the four images first coordinates of minus one, zero, zero and one. The other gives every image a first coordinate of one.</desc>
+  <g stroke="#bcbdb3" stroke-width="1.5">
+    <path d="M110 80H290M110 140H290M110 200H290M110 260H290M380 80H560M380 140H560M380 200H560M380 260H560"/>
+    <path d="M200 60V280M470 60V280" stroke-dasharray="4 5"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="200" y="32">Variable features</text><text x="470" y="32" fill="#b64b29">Collapsed features</text>
+    <text x="48" y="87">Dog</text><text x="48" y="147">Bike</text><text x="48" y="207">Tree</text><text x="48" y="267">Violin</text>
+    <text x="110" y="309">−1</text><text x="200" y="309">0</text><text x="290" y="309">1</text>
+    <text x="380" y="309">−1</text><text x="470" y="309">0</text><text x="560" y="309">1</text>
+  </g>
+  <circle cx="110" cy="80" r="9"/><circle cx="200" cy="140" r="9"/><circle cx="200" cy="200" r="9"/><circle cx="290" cy="260" r="9"/>
+  <g fill="#b64b29"><circle cx="560" cy="80" r="9"/><circle cx="560" cy="140" r="9"/><circle cx="560" cy="200" r="9"/><circle cx="560" cy="260" r="9"/></g>
+</svg>

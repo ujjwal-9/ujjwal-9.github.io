@@ -92,11 +92,20 @@ volume_hu = get_pixels_hu(patient_dicom)
 
 The dimensions are now slices, rows and columns. Keeping the result in floating point preserves fractional values during rescaling.
 
+One quick check is to do a single pixel by hand. If its stored value is 1,064, the slope is 1 and the intercept is −1,024, the array should contain **40 HU** at that location. Finding 1,064 instead would tell me I’d skipped the conversion.
+
 ## Look at the volume from three directions
 
 [Multiplanar reconstruction](https://radiopaedia.org/articles/multiplanar-reformation-mpr?lang=us) lets us take a cross-section through the stack. For the axial view, hold the slice index fixed. For the sagittal and coronal views, hold a column or row fixed instead.
 
-The trick is to get the proportions right. DICOM’s `PixelSpacing` gives the row and column distances in millimeters. When we look across the stack, one of the axes now runs from slice to slice, so we need the spacing we measured earlier.
+<figure>
+  <img src="/diagrams/dicom/planes.svg" width="600" height="262" loading="lazy" alt="Fixing the first array index gives a horizontal plane. Fixing the last or middle index gives two perpendicular vertical planes.">
+  <figcaption>Each colon keeps an entire axis. The index without a colon selects the plane.</figcaption>
+</figure>
+
+Suppose the volume has shape `(60, 512, 512)`. Fixing one slice gives a 512 × 512 image. Fixing one column gives a 60 × 512 image. If the slice centers are 2 mm apart and each pixel in a slice covers 0.5 mm per side, a step down that second image represents **four times** the distance of a step across it.
+
+That’s why I use an aspect ratio of 2 / 0.5 = 4 for this second view. DICOM’s `PixelSpacing` gives the row and column distances in millimeters. The distance between slices comes from the positions we measured earlier.
 
 ```python
 row_spacing, col_spacing = map(float, patient_dicom[0].PixelSpacing)
@@ -149,12 +158,21 @@ plt.show()
   <figcaption>The same slice with a narrower display window.</figcaption>
 </figure>
 
-Try changing only `width`. A narrower window makes small differences near the center easier to see, while more distant values become black or white. The brain and bone windows below illustrate how different ranges bring out different structures.
+Try changing only `width`. A narrower window makes small differences near the center easier to see, while more distant values become black or white. Take two points at 30 and 40 HU. In the brain preset below they span 10/70 of the display range, about 14%. In the bone preset the same gap takes up just 10/2,000, or 0.5%. That helps explain why a small tissue difference can disappear when you switch windows.
 
-<figure>
-  <img src="https://www.stepwards.com/wp-content/uploads/2019/12/Screen-Shot-2019-10-06-at-8.45.17-PM-e1577078248771.jpg" alt="Windows for various scans." loading="lazy">
-  <figcaption>Windows for various scans.</figcaption>
-</figure>
+Here are the [example viewer presets](https://www.stepwards.com/wp-content/uploads/2019/12/Screen-Shot-2019-10-06-at-8.45.17-PM-e1577078248771.jpg) from the original tutorial. The last column uses the same simplified limits as the code above. Actual presets vary by viewer and protocol.
+
+| Preset | Width (HU) | Center (HU) | Display range (HU) |
+| --- | ---: | ---: | ---: |
+| Brain | 70 | 30 | −5 to 65 |
+| Bone | 2,000 | 500 | −500 to 1,500 |
+| Lung | 1,600 | −600 | −1,400 to 200 |
+| Abdomen | 400 | 40 | −160 to 240 |
+| Soft tissue | 350 | 50 | −125 to 225 |
+| Liver | 160 | 60 | −20 to 140 |
+| Mediastinum | 500 | 50 | −200 to 300 |
+| Stroke | 30 | 30 | 15 to 45 |
+| CT angiography | 600 | 170 | −130 to 470 |
 
 If an image looks wrong, I’d start by asking what changed. A stretched side view points to the spacing or aspect ratio. If the shape looks right but the contrast is flat, check the rescaling and window values. Both issues can survive a perfectly successful file read.
 

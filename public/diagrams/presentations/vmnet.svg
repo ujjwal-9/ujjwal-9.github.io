@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 262" fill="none" stroke="#303430" stroke-linejoin="round" stroke-width="1.6">
+  <title>Two distances across a folded mesh</title>
+  <desc>The same two vertices are close on a straight line through space. A path constrained to the mesh has to travel down to the fold and back up.</desc>
+  <defs>
+    <g id="matrix" stroke="#747d70" stroke-width="1" fill="none">
+      <path d="M0 20H120M0 40H120M0 60H120M0 80H120M0 100H120M20 0V120M40 0V120M60 0V120M80 0V120M100 0V120"/>
+      <path d="M0 20L20 0M0 40L40 0M0 60L60 0M0 80L80 0M0 100L100 0M0 120L120 0M20 120L120 20M40 120L120 40M60 120L120 60M80 120L120 80M100 120L120 100"/>
+    </g>
+    <g id="fold">
+      <path d="M16 68l84-48 42 120-84 48Z" fill="#eae7dc"/>
+      <use href="#matrix" transform="matrix(.7 -.4 .35 1 16 68)"/>
+      <path d="M58 188l84-48 44-120-84 48Z" fill="#faf9f6"/>
+      <use href="#matrix" transform="matrix(.7 -.4 -.366667 1 102 68)"/>
+    </g>
+    <g id="points" fill="#303430" stroke="#faf9f6">
+      <circle cx="16" cy="68" r="6"/><circle cx="102" cy="68" r="6"/>
+    </g>
+  </defs>
+  <g transform="translate(49 0)">
+    <use href="#fold"/>
+    <path d="M16 68H102" stroke="#b64b29" stroke-width="3.4" stroke-dasharray="7 4"/>
+    <use href="#points"/>
+  </g>
+  <g transform="translate(349 0)">
+    <use href="#fold"/>
+    <path d="M16 68L58 188 102 68" stroke="#b64b29" stroke-width="3.4"/>
+    <use href="#points"/>
+  </g>
+  <g stroke="none" fill="#303430" font-family="Georgia,serif" text-anchor="middle" font-size="21">
+    <text x="150" y="220">Through space</text>
+    <text x="450" y="220">Along the surface</text>
+    <g fill="#994122" font-size="19" font-style="italic">
+      <text x="150" y="245">Euclidean distance</text>
+      <text x="450" y="245">Geodesic distance</text>
+    </g>
+  </g>
+</svg>

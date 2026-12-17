@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 298" font-size="21" font-family="Georgia,serif" text-anchor="middle" fill="#303430">
+  <title>Sequential loading, midway through a transfer from CPU to GPU</title>
+  <defs>
+    <pattern id="data" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path stroke="#747d70" stroke-width="2" d="M0 0V6"/>
+    </pattern>
+    <g id="filled" stroke="#303430"><rect width="140" height="30" fill="url(#data)"/></g>
+    <rect id="active" width="140" height="30" fill="#b64b29"/>
+    <rect id="space" width="140" height="30" fill="none" stroke="#747d70" stroke-dasharray="4 4"/>
+  </defs>
+  <text x="114" y="32" font-size="23">CPU</text>
+  <text x="486" y="32" font-size="23">GPU</text>
+  <g transform="translate(44 57)">
+    <use href="#filled"/>
+    <use href="#filled" y="38"/>
+    <use href="#active" y="76"/>
+    <use href="#filled" y="114"/>
+    <use href="#filled" y="152"/>
+  </g>
+  <g transform="translate(416 57)">
+    <use href="#filled"/>
+    <use href="#filled" y="38"/>
+    <use href="#active" y="76"/>
+    <use href="#space" y="114"/>
+    <use href="#space" y="152"/>
+  </g>
+  <path d="M198 148H389" stroke="#b64b29" stroke-width="2"/>
+  <path d="M384 141L402 148L384 155Z" fill="#b64b29"/>
+  <text x="300" y="126" font-style="italic" fill="#a33f1c">Copy one tensor</text>
+  <path d="M198 72H402M198 110H402" fill="none" stroke="#747d70" stroke-dasharray="2 7"/>
+  <text x="114" y="272">Full checkpoint</text><text x="486" y="272">Model parameters</text>
+</svg>

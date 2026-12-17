@@ -1,0 +1,50 @@
+[
+  {
+    "after": 3,
+    "title": "How far does the middle slat move?",
+    "intro": "Imagine a chair with two controls at the top of its backrest. Raise both by 4 cm and keep the seat fixed. Follow one vertex on a slat.",
+    "figure": "public/diagrams/presentations/deep-meta-handles.svg",
+    "caption": "The dashed line marks the old height. The triangles stretch while their connections stay intact.",
+    "steps": [
+      "Give the vertex a weight of 0.25 for each upper control. Put the remaining 0.5 on the seat.",
+      "Each upper control contributes 0.25 × 4 cm = 1 cm. The fixed seat contributes zero.",
+      "The vertex rises 2 cm. Another row of the weight matrix can give the next slat a different rise."
+    ]
+  },
+  {
+    "after": 17,
+    "title": "Why measure the fit in both directions?",
+    "intro": "Consider two tiny point clouds on a line. The edited shape has points at 0 and 5. The target has one extra point at 1.",
+    "figure": "public/diagrams/presentations/chamfer.svg",
+    "caption": "The rows separate the sets for clarity. Only horizontal distance counts in this example.",
+    "steps": [
+      "Each edited point has an exact match in the target. Their squared distances sum to zero.",
+      "Reverse the search. The target point at 1 is closest to 0, so it contributes (1 − 0)² = 1.",
+      "Adding both sums gives a Chamfer loss of 1. A one-way check would miss the gap."
+    ]
+  },
+  {
+    "after": 23,
+    "title": "One smoothing step by hand",
+    "intro": "Look at three equally spaced vertices in profile. Keep the outer two fixed and move the center halfway toward their average position.",
+    "figure": "public/diagrams/presentations/smoothing.svg",
+    "caption": "The dashed profile shows the old peak. The solid profile shows the result after a single update.",
+    "steps": [
+      "The neighbors sit at heights 2 and 4. With equal weights their average height is 3.",
+      "The center sits at 7, so the change toward that average is 3 − 7 = −4.",
+      "A half step brings the peak to 5. Another brings it to 4. Repeated smoothing can erase a ridge."
+    ]
+  },
+  {
+    "after": 29,
+    "title": "Which chair model would you choose?",
+    "intro": "Compare the full model with a version trained without the disentanglement loss. The answer depends on which measure you care about.",
+    "figure": "public/diagrams/presentations/chair-coverage.svg",
+    "caption": "Chair results from Liu et al., Table 3. Moving right improves coverage. Moving down reduces matching distance.",
+    "steps": [
+      "Coverage rises from 64.1% to 64.6% when the authors include the loss, a gain of 0.5 points.",
+      "Minimum matching distance also rises, from 4.14 to 4.28 on the plotted scale. Lower is better.",
+      "The full model covers more shapes. The model without the loss gives a closer average match."
+    ]
+  }
+]

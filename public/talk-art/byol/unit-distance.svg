@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" fill="#282b26" font-family="Georgia,serif" font-size="22">
+  <title>Two unit vectors and the distance between them</title>
+  <desc>The prediction points to (0.6, 0.8) and the target points to (1, 0). Their squared distance is 0.8, and their cosine similarity is 0.6.</desc>
+  <g stroke="#bcbdb3" stroke-width="1.5" fill="none">
+    <path d="M103 25V275H386M103 25A250 250 0 0 1 353 275"/>
+    <path d="M103 75H253V275" stroke-dasharray="6 5"/>
+  </g>
+  <path d="M253 75L353 275" stroke="#62645f" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <path d="M103 275H340" stroke="#282b26" stroke-width="4"/>
+  <path d="M353 275L335 268V282Z"/>
+  <path d="M103 275L246 84" stroke="#b64b29" stroke-width="4"/>
+  <path d="M253 75L237 85L248 94Z" fill="#b64b29"/>
+  <text x="90" y="282" text-anchor="end">0</text>
+  <text x="90" y="82" text-anchor="end">0.8</text>
+  <text x="253" y="306" text-anchor="middle">0.6</text>
+  <text x="308" y="71" fill="#b64b29">Prediction (0.6, 0.8)</text>
+  <text x="394" y="282">Target (1, 0)</text>
+  <text x="366" y="176" font-style="italic">Distance</text>
+</svg>

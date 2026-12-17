@@ -1,0 +1,50 @@
+[
+  {
+    "after": 5,
+    "title": "How close are the two edges of a fold?",
+    "intro": "Fold a 20 cm strip of paper in half. Hold the two ends 2 cm apart and choose a point in the middle of each end.",
+    "figure": "public/diagrams/presentations/vmnet.svg",
+    "caption": "The dashed line crosses the gap. The solid line follows the paper down to the crease and back.",
+    "steps": [
+      "A ruler measures 2 cm between the points. That is the Euclidean distance.",
+      "Unfold the strip. The shortest route along the paper still measures 10 + 10 = 20 cm.",
+      "A 3 cm search radius links the points in space. On the surface, it falls 17 cm short."
+    ]
+  },
+  {
+    "after": 17,
+    "title": "What value reaches a mesh vertex?",
+    "intro": "Try interpolation on one face of a cube. The four corners store values for one feature. The vertex sits a quarter of the way across.",
+    "figure": "public/diagrams/presentations/interpolation.svg",
+    "caption": "The vertex lies halfway down the square. The shorter the distance to a side, the more that side contributes.",
+    "steps": [
+      "On the top edge, take 75% of 2 and 25% of 6. The result is 3.",
+      "Repeat on the bottom edge to get 5. Halfway between the edges, the vertex takes (3 + 5) / 2 = 4.",
+      "For a vertex inside the cube, repeat on the opposite face and blend the two results by depth."
+    ]
+  },
+  {
+    "after": 24,
+    "title": "What counts as a correct chair label?",
+    "intro": "Suppose an annotator labels 10 vertices as chair. The model labels 8. To score the prediction, we need to know which vertices they share.",
+    "figure": "public/diagrams/presentations/chair-iou.svg",
+    "caption": "Each dot marks a vertex that the annotator, the model or both labeled as chair.",
+    "steps": [
+      "Six vertices appear in both sets. This is the intersection.",
+      "Count each shared vertex once. The union contains 10 + 8 − 6 = 12 vertices.",
+      "Chair IoU is 6 / 12 = 50%. Repeat for each class and average the scores to get mean IoU."
+    ]
+  },
+  {
+    "after": 44,
+    "title": "Did the rare classes benefit?",
+    "intro": "The CIFAR100-LT experiment groups classes by how often they appear during pretraining. Compare the two models within each group.",
+    "figure": "public/diagrams/presentations/long-tail.svg",
+    "caption": "Linear evaluation accuracy on CIFAR100-LT. Each dot shows a reported mean from Jiang et al., Table 4.",
+    "steps": [
+      "Start with Few. SimCLR reaches 43.36% accuracy and SDCLR reaches 52.10%.",
+      "Subtract the two scores. The gain is 8.74 percentage points for the rarest group.",
+      "The most frequent group gains 8.44 points. SDCLR still has a gap of 6.44 points."
+    ]
+  }
+]

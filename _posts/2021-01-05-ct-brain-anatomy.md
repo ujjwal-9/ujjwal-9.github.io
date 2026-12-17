@@ -20,8 +20,18 @@ For a standard axial slice, imagine looking up from the patient’s feet. Their 
 
 <figure>
 <img alt="Axial orientation with the patient’s right on the viewer’s left" src="/assets/img/brain-anatomy-ct/sides.png" width=400>
-<figcaption>CT Scan Orientation</figcaption>
+<figcaption>Find the right and left markers before comparing the two sides.</figcaption>
 </figure>
+
+<figure>
+  <img src="/diagrams/dicom/orientation.svg" width="600" height="254" loading="lazy" alt="The point in the upper left of this conventional axial view is toward the front of the patient’s right side.">
+  <figcaption>Where is the orange point from the patient’s perspective?</figcaption>
+</figure>
+
+<details>
+  <summary>Check your answer</summary>
+  <p>The point is above the horizontal line, toward the front. It’s on our left, so it’s on the patient’s right in this view. Try the same exercise with a point in the opposite corner.</p>
+</details>
 
 ## Start at the skull
 
@@ -72,10 +82,15 @@ The paranasal sinuses are air-filled cavities around the nose. Compare their pos
 
 After trauma, fluid in the sphenoid sinus can be a clue to a [fracture at the skull base](https://www.emdocs.net/basilar-skull-fracture-basics-beyond/). It’s one reason to pay attention to spaces that would usually contain air.
 
-<div class="comparison">
-  <figure><img src="/assets/img/brain-anatomy-ct/basilar-skull.png" alt="CT example of a fracture at the skull base"><figcaption>Skull base on CT</figcaption></figure>
-  <figure><img src="/assets/img/brain-anatomy-ct/skull-fracture-signs.png" alt="Illustrated signs associated with a skull base fracture"><figcaption>Associated clinical signs</figcaption></figure>
-</div>
+<figure>
+  <img src="/assets/img/brain-anatomy-ct/sphenoid-fluid.jpg" loading="lazy" width="680" alt="A lateral skull radiograph beside an annotated copy. Red shading marks fluid in the sphenoid sinus and other sinuses.">
+  <figcaption>Look for a horizontal boundary between air and fluid on the left. The overlay on the right identifies the sinuses on this lateral X-ray. <a href="https://www.radiologymasterclass.co.uk/tutorials/musculoskeletal/x-ray_trauma_spinal/x-ray_skull_fracture">Radiology Masterclass</a>.</figcaption>
+</figure>
+
+<figure>
+  <img src="/assets/img/brain-anatomy-ct/basilar-skull.png" width="460" loading="lazy" alt="Axial bone-window CT with a yellow arrow near the mastoid air cells.">
+  <figcaption>A separate example on CT. Start at the yellow arrow and follow the outer edge of the skull. Compare the same area on the other side.</figcaption>
+</figure>
 
 ## What sits between the skull and the brain?
 
@@ -102,8 +117,8 @@ The **arachnoid mater** bridges grooves on the brain’s surface. Underneath it,
 The *tentorium cerebelli* is a fold of dura that separates the cerebellum from the cerebral hemispheres above it.
 
 <figure>
-<img alt="Tentorium above the cerebellum" src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Illu_tentorium.jpg">
-<figcaption>The tentorium cerebelli.</figcaption>
+<img alt="Coronal CT with the falx marked down the midline and the tentorium traced above the cerebellum." src="/assets/img/brain-anatomy-ct/tentorium-coronal.jpg" width="680" loading="lazy">
+<figcaption>Follow the green line down the midline. Where it branches, the tentorium forms a roof over the cerebellum. <a href="https://www.radiologymasterclass.co.uk/tutorials/ct/ct_brain_anatomy/ct_brain_anatomy_meninges">Radiology Masterclass</a>.</figcaption>
 </figure>
 
 The next image, from Sinai EM’s *Tentorial Subdural Hemorrhage*, shows why the fold matters. Blood tracking along the tentorium can look as if it’s [inside the brain tissue](https://en.wikipedia.org/wiki/Intraparenchymal_hemorrhage) on an individual slice.
@@ -123,7 +138,7 @@ The *falx cerebri* runs between the cerebral hemispheres. It gives us a referenc
 Now compare that midline with the position of the deeper structures below. Swelling or a collection of blood can push them to one side, an example of [mass effect](https://www.radiologymasterclass.co.uk/tutorials/ct/ct_acute_brain/ct_brain_mass_effect).
 
 <figure>
-<img alt="Displacement of midline brain structures" src="https://prod-images-static.radiopaedia.org/images/13472872/cb1f533317efe6888fc9620f217ffe_gallery.jpg" width=400>
+<img alt="Displacement of midline brain structures" src="/assets/img/read-ct/midline.jpg" width=400>
 <figcaption>Midline shift on CT.</figcaption>
 </figure>
 

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 308" font-size="21" font-family="Georgia,serif" fill="#303430">
+  <title>Clipping the gradient (3, 4) to a norm of one</title>
+  <g transform="translate(99 236)">
+    <circle r="50" stroke="#b64b29" stroke-width="1.4" stroke-dasharray="5 3" fill="#b64b29" fill-opacity=".06"/>
+    <path d="M-70 0H225M0 63V-225" stroke="#747d70"/>
+    <path d="M0 -200H150V0" stroke="#747d70" stroke-dasharray="3 5" fill="none"/>
+    <path d="M0 0L150 -200" stroke="#303430" stroke-width="2.4"/>
+    <path d="M0 0L30 -40" stroke="#b64b29" stroke-width="5"/>
+    <circle cx="30" cy="-40" r="6" fill="#b64b29"/>
+    <circle cx="150" cy="-200" r="5"/>
+    <text x="-25" y="-193">4</text><text x="144" y="25">3</text>
+    <path d="M162 -200H233M41 -40H233" stroke="#747d70" stroke-width="1.1"/>
+    <g transform="translate(254 -195)">
+      <text font-size="24">(3, 4)</text>
+      <text y="31" font-style="italic">Length 5</text>
+      <path d="M8 53V119M3 113L8 119L13 113" stroke="#303430" fill="none"/>
+      <text x="25" y="93">Divide both by 5</text>
+      <g fill="#a33f1c">
+        <text y="160" font-size="24">(0.6, 0.8)</text>
+        <text y="191" font-style="italic">Length 1</text>
+      </g>
+    </g>
+  </g>
+</svg>

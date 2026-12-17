@@ -36,6 +36,17 @@ $$
 
 Each $g_i$ picks out a feature. The function $f$ combines the evidence into a decision. Even this little sketch raises a problem. A sum ignores order. If all I keep is a count of the shapes, how will I tell a cup *behind* an obstacle from a cup *in front of* it?
 
+Suppose the gripper, cup and barrier all lie along a straight line. I’ll measure distance from the gripper along that line.
+
+| Cup | Barrier | What the robot needs to do |
+| --- | --- | --- |
+| 10 cm | 30 cm | Reach straight ahead |
+| 30 cm | 10 cm | Go around the barrier |
+
+Both scenes give me a count of one cup and one barrier. Even adding up the distances gives me 40 cm twice. But if one feature records the distance to the cup and another records the *negative* distance to the barrier, their sum changes from $-20$ to $+20$ cm. The sign alone tells me which object comes first.
+
+I like this example because we kept the sum. What changed was the information we gave it. Move the barrier off to one side and we’d need another feature to tell us whether it still blocks the path.
+
 That’s why the choice of abstractions matters. Say we have a collection
 
 $$
@@ -66,6 +77,13 @@ One way to record that chain is a directed acyclic graph, with observations link
 ## The experiment I’d start with
 
 I’d go back to the cup. Keep the objects and individual skills familiar. Hold out particular arrangements during training, then measure success on those arrangements before and after giving the robot feedback. Compare a learned model with one that also has explicit rules for combining skills.
+
+<figure>
+  <img src="/diagrams/essays/reaching.svg" width="600" height="323" loading="lazy" alt="A robot learns to grasp an exposed cup and to reach around a barrier separately. The test puts the cup behind the barrier.">
+  <figcaption>Viewed from above, the dashed path is one way the robot could solve the new task.</figcaption>
+</figure>
+
+I’d run the test in pairs. Keep the cup fixed and slide the barrier out of the way. Does the robot take the shorter path? Then fix the barrier and move the cup. Does the gripper follow the cup? I’d record whether the robot cleared the barrier, reached the cup and lifted it on each attempt. A single success rate would hide where the plan broke down.
 
 The most interesting result might be a failure. If the robot reaches around the obstacle and then closes its gripper where the cup *used* to be, we know a little more about which parts of the problem it managed to put together.
 

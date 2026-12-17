@@ -32,7 +32,14 @@ To see which rhythms stand out, take a **Fourier transform** of each trace.
 
 A Fourier transform breaks a [function of time](https://en.wikipedia.org/wiki/Function_(mathematics)) into frequencies. Each frequency gets a [complex number](https://en.wikipedia.org/wiki/Complex_number). Its magnitude tells us how strong that component is, and its [argument](https://en.wikipedia.org/wiki/Complex_argument) gives the [phase offset](https://en.wikipedia.org/wiki/Phase_offset).
 
-For this experiment, I’m interested in peaks in the magnitude. A peak at 1.2 Hz means the signal repeats 1.2 times per second, or 72 times a minute. That gives us a candidate pulse rate to compare with the reference.
+What would the peak in Figure 2 look like back in the video? At 30 frames per second, 300 frames give us ten seconds to watch. A 0.9 Hz signal completes nine cycles in that time. Multiply by six to get 54 cycles per minute. At 1.2 Hz we’d count twelve cycles in the same clip, or 72 per minute.
+
+<figure>
+  <img src="/diagrams/examples/cycles.svg" width="600" height="234" loading="lazy" alt="Two synthetic waves over ten seconds. The 0.9 Hz wave has nine peaks and the 1.2 Hz wave has twelve.">
+  <figcaption>Two idealized signals. Each dot marks a peak. The time window stays the same.</figcaption>
+</figure>
+
+This gives me a quick check on the units. If I played those same 300 frames at half speed, I’d still count nine cycles in the first trace. Dividing by the twenty seconds of playback would halve my estimate. I need the time stamps from the camera to compare the result with the reference.
 
 <iframe title="Related video" loading="lazy" src="https://www.youtube-nocookie.com/embed/spUNpyF58BY" allowfullscreen></iframe>
 

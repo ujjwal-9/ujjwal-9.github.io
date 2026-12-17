@@ -1,0 +1,56 @@
+<dialog aria-label="Enlarged figure">
+  <div class="controls">
+    <button type="button" data-zoom>Zoom in</button>
+    <form method="dialog"><button autofocus>Close ×</button></form>
+  </div>
+  <div class="viewport" tabindex="0" role="region" aria-label="Image"></div>
+  <p></p>
+</dialog>
+<style>
+  dialog { margin: auto; width: min(96vw, 1440px); max-width: none; max-height: 96dvh; padding: 1rem; border: 0; background: var(--paper); color: var(--ink) }
+  dialog::backdrop { background: #191a17be }
+  :global(html:has(dialog[open])) { overflow: hidden }
+  .controls { display: flex; justify-content: end; gap: 1.5rem; padding-bottom: .5rem }
+  button { background: none; color: var(--rust); font: inherit; border: none; cursor: pointer; padding: .35rem }
+  .viewport { overflow: auto; max-height: 72dvh; overscroll-behavior: contain }
+  .viewport :global(img) { display: block; width: 100%; height: auto; max-height: 72dvh; margin: auto; object-fit: contain }
+  .viewport.zoom :global(img) { width: max(185%, 960px); max-height: none; max-width: none }
+  p { margin: .9rem auto 0; max-width: 46rem; color: var(--muted); font: italic 1rem/1.35 var(--serif); text-align: center }
+  p:empty { display: none }
+  :global(.prose .expand-figure) { display: block; width: fit-content; max-width: 100%; padding: 0; margin: auto; border: none; background: none; cursor: zoom-in }
+</style>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('dialog[aria-label="Enlarged figure"]')!;
+  const viewport = dialog.querySelector<HTMLElement>('.viewport')!;
+  const zoom = dialog.querySelector<HTMLButtonElement>('[data-zoom]')!;
+  zoom.onclick = () => {
+    zoom.textContent = viewport.classList.toggle('zoom') ? 'Fit image' : 'Zoom in';
+    viewport.focus();
+  };
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  for (const image of document.querySelectorAll<HTMLImageElement>('.prose img[alt]')) {
+    if (image.closest('a, button') || !image.alt) continue;
+    const open = document.createElement('button');
+    open.type = 'button';
+    open.className = 'expand-figure';
+    open.setAttribute('aria-label', 'Enlarge figure. ' + image.alt);
+    open.setAttribute('aria-haspopup', 'dialog');
+    open.title = 'Enlarge figure';
+    image.replaceWith(open);
+    open.append(image);
+    open.onclick = () => {
+      const enlarged = new Image();
+      enlarged.src = image.currentSrc || image.src;
+      enlarged.alt = image.alt;
+      viewport.replaceChildren(enlarged);
+      viewport.classList.remove('zoom');
+      zoom.textContent = 'Zoom in';
+      dialog.querySelector('p')!.textContent = image.closest('figure')?.querySelector('figcaption')?.textContent ?? '';
+      dialog.showModal();
+      viewport.scrollTo(0, 0);
+    };
+  }
+</script>

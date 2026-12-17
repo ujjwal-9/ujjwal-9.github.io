@@ -9,6 +9,52 @@ const files = new Set(readdirSync('dist', { recursive: true }));
 const read = file => readFileSync('dist/' + file, 'utf8');
 const domain = 'https://' + read('CNAME').trim();
 const articles = [...files].filter(f => f.startsWith('articles/') && f.endsWith('.html'));
+const talks = [...files].filter(f => f.startsWith('presentations/') && f.endsWith('.html'));
+
+test('published copy and metadata contain no em dashes', () => {
+  for (const file of files) {
+    if (/\.(?:html|xml|svg|json)$/.test(file)) {
+      assert.doesNotMatch(read(file), /\u2014|&(?:mdash|#0*8212|#x0*2014);/i, file);
+    }
+  }
+});
+
+test('illustrated posts and notes sections include an explanatory figure in the body', () => {
+  const notes = read('scratchpad.html').split('<h2').slice(1);
+  assert.ok(notes.length >= 3);
+  const illustrated = articles.map(read).filter(html => html.includes('src="/plates/'));
+  assert.ok(illustrated.length);
+  for (const body of [...illustrated, ...notes]) {
+    assert.match(body, /<figure[\s>][\s\S]*?<img [^>]*alt="[^"]+"[\s\S]*?<figcaption>/);
+  }
+});
+
+test('each presentation is an illustrated article with one complete PDF download', () => {
+  const pdfs = [...files].filter(file => file.startsWith('assets/pdf/') && file.endsWith('.pdf'));
+  assert.ok(talks.length);
+  assert.equal(talks.length, pdfs.length);
+  for (const pdf of pdfs) {
+    const slug = pdf.split('/').pop().slice(0,-4).toLowerCase();
+    const page = read('presentations/' + slug + '.html');
+    assert.ok(read('writings.html').includes(`href="/presentations/${slug}"`));
+    assert.doesNotMatch(page, /href="\/assets\/pdf\//);
+    assert.ok(page.match(/<figure[\s>]/g)?.length >= 3, slug);
+    assert.ok(page.match(/<h2[\s>]/g)?.length >= 4, slug);
+    assert.match(page, /type="range"/);
+    assert.doesNotMatch(page, /katex-error|\$\$|\{%/);
+    for (const figure of page.matchAll(/<figure[\s>][\s\S]*?<\/figure>/g)) {
+      assert.match(figure[0], /<img [^>]*alt="[^"]+"[\s\S]*?<figcaption>/, slug);
+    }
+    const downloads = [...elements(parse(page))].filter(el =>
+      el.tagName === 'a' && el.attrs.some(attr => attr.name === 'download'));
+    const path = `downloads/${slug}.pdf`;
+    assert.equal(downloads.length, 1);
+    assert.equal(downloads[0].attrs.find(attr => attr.name === 'href').value, '/' + path);
+    const data = readFileSync('dist/' + path);
+    assert.equal(data.subarray(0, 5).toString(), '%PDF-');
+    assert.match(data.subarray(-32).toString(), /%%EOF/);
+  }
+});
 
 test('illustrations load as SVGs and each plate has a wide sharing image', async () => {
   for (const file of files) {
@@ -43,7 +89,7 @@ function* elements(node) {
 }
 
 test('navigation and canonical links use clean URLs in production', () => {
-  for (const file of ['index', 'writings', 'research', 'scratchpad', ...articles.map(f => f.slice(0, -5))]) {
+  for (const file of ['index', 'writings', 'research', 'scratchpad', ...[...articles,...talks].map(f => f.slice(0, -5))]) {
     const url = file === 'index' ? '/' : '/' + file;
     const page = read(file + '.html');
     assert.ok(page.includes('rel="canonical" href="' + domain + url + '"'), url);

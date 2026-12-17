@@ -63,6 +63,8 @@ $$
 
 As $\tau$ approaches zero, a single highest-scoring class takes nearly all the probability. Raising the temperature spreads the mass across more classes. In the limit the distribution becomes uniform, so we want a middle ground where the alternatives matter and the teacher can still tell them apart.
 
+Take the car photo again. Suppose the logits for car, truck and cat are 6, 3 and 0. At $\tau=1$, the teacher gives the truck about 4.7% of the probability and the cat just 0.2%. At $\tau=3$, the logits going into softmax are 2, 1 and 0. Now the truck gets 24.5% and the cat gets 9.0%. The car still wins, but the gap between the two runners-up has grown from about 4.5 to 15.5 percentage points.
+
 We can also train the student to minimize the squared difference between its logits and the teacher’s. The paper shows how this falls out of distillation at high temperatures when we center each model’s logits for each example.
 
 ### Two losses, one set of scores

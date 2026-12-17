@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 234" stroke="#303430" fill="none">
+  <title>Nine cycles and twelve cycles in ten seconds</title>
+  <desc>Compare the same ten seconds of two idealized signals. The slower wave completes nine cycles, while the faster one completes twelve.</desc>
+  <style>
+    .cursor { visibility: hidden }
+    @media (prefers-reduced-motion: no-preference) {
+      .cursor { visibility: visible; animation: track 10s linear infinite }
+      @keyframes track { to { transform: translateX(432px) } }
+    }
+  </style>
+  <defs>
+    <g id="cycle">
+      <path d="M0 0C4-13 8-24 12-24S20-13 24 0 32 24 36 24 44 13 48 0" stroke-width="1.85"/>
+    </g>
+    <g id="three">
+      <use href="#cycle"/><use href="#cycle" x="48"/><use href="#cycle" x="96"/>
+    </g>
+    <g id="slow" fill="#b64b29" stroke="none">
+      <circle cx="12" r="3.8"/><circle cx="60" r="3.8"/><circle cx="108" r="3.8"/>
+    </g>
+    <g id="fast" fill="#b64b29" stroke="none">
+      <circle cx="9" r="3.8"/><circle cx="45" r="3.8"/><circle cx="81" r="3.8"/>
+    </g>
+  </defs>
+  <g stroke="#747d70" opacity=".5">
+    <path d="M144 19V186H576V19M360 19V186M144 62H576M144 142H576"/>
+    <path d="M187.2 19V186M230.4 19V186M273.6 19V186M316.8 19V186M403.2 19V186M446.4 19V186M489.6 19V186M532.8 19V186" stroke-dasharray="2 5"/>
+  </g>
+  <g transform="translate(144 62)">
+    <use href="#three"/><use href="#three" x="144"/><use href="#three" x="288"/>
+    <use href="#slow" y="-24"/><use href="#slow" x="144" y="-24"/><use href="#slow" x="288" y="-24"/>
+  </g>
+  <g transform="translate(144 142)">
+    <g transform="scale(.75 1)">
+      <use href="#three"/><use href="#three" x="144"/><use href="#three" x="288"/><use href="#three" x="432"/>
+    </g>
+    <use href="#fast" y="-24"/><use href="#fast" x="108" y="-24"/><use href="#fast" x="216" y="-24"/><use href="#fast" x="324" y="-24"/>
+  </g>
+  <g class="cursor" stroke="#b64b29">
+    <path d="M144 19V186" stroke-width="1.6"/>
+    <path d="M139 13H149L144 19Z" fill="#b64b29"/>
+  </g>
+  <g font-family="Georgia,serif" font-size="20" fill="#303430" stroke="none" text-anchor="middle">
+    <text x="68" y="56">0.9 Hz</text><text x="68" y="136">1.2 Hz</text>
+    <g fill="#994122" font-style="italic">
+      <text x="68" y="81">9 cycles</text><text x="68" y="161">12 cycles</text>
+    </g>
+    <text x="144" y="215">0 s</text><text x="360" y="215">5 s</text><text x="576" y="215">10 s</text>
+  </g>
+</svg>

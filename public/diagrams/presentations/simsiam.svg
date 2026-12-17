@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 274" fill="none" stroke="#303430" stroke-width="1.5" stroke-linejoin="round">
+  <title>One direction of the SimSiam loss</title>
+  <desc>Two views pass through the same encoder. A predictor maps the first representation toward the second, where gradients stop. The views swap roles for the second loss term.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5 0 10 3 5Z" stroke="none" fill="#303430"/>
+    </marker>
+    <g id="branch">
+      <path d="M83 0H118" marker-end="url(#arrow)"/>
+      <rect x="120" y="-22" width="132" height="44" fill="#eae7dc"/>
+      <path d="M252 0H306" marker-end="url(#arrow)"/>
+    </g>
+  </defs>
+  <use href="#branch" y="57"/>
+  <use href="#branch" y="185"/>
+  <path d="M186 79V105M186 136V163" stroke="#747d70" stroke-dasharray="4 3"/>
+  <rect x="308" y="35" width="116" height="44"/>
+  <path d="M424 57H538V91M316 185H538V151" marker-end="url(#arrow)"/>
+  <path d="M308 168V202M315 168V202" stroke="#b64b29" stroke-width="3.2"/>
+  <rect x="488" y="94" width="100" height="54" rx="27"/>
+  <path d="M480 121H367V89m-6 10 6-10 6 10M308 25H186m10-6-10 6 10 6" stroke="#b64b29" stroke-width="1.8"/>
+  <g stroke="none" fill="#303430" font-family="Georgia,serif" text-anchor="middle" font-size="20">
+    <text x="46" y="64">View A</text><text x="46" y="192">View B</text>
+    <text x="186" y="64">Encoder</text><text x="186" y="192">Encoder</text>
+    <text x="186" y="127" font-style="italic">Shared weights</text>
+    <text x="366" y="64">Predictor</text><text x="538" y="128">Compare</text>
+    <g fill="#994122" font-style="italic">
+      <text x="421" y="109">Gradient</text><text x="388" y="220">Stop gradient</text>
+    </g>
+    <text x="300" y="258">Swap the views for the second loss term.</text>
+  </g>
+</svg>

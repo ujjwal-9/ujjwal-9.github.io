@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" fill="none" stroke="#303430" stroke-width="2">
+  <title>Interpolation one quarter across and halfway down a square</title>
+  <path d="M198 56H406V264H198Z" fill="#eae7dc"/>
+  <path d="M250 56V264" stroke="#b64b29" stroke-width="3"/>
+  <path d="M198 160H406M262 153L351 120" stroke="#747d70" stroke-dasharray="5 4"/>
+  <g fill="#303430">
+    <circle cx="198" cy="56" r="6"/><circle cx="406" cy="56" r="6"/>
+    <circle cx="198" cy="264" r="6"/><circle cx="406" cy="264" r="6"/>
+  </g>
+  <g fill="#b64b29" stroke="#faf9f6">
+    <circle cx="250" cy="56" r="7"/><circle cx="250" cy="264" r="7"/><circle cx="250" cy="160" r="10"/>
+  </g>
+  <g fill="#303430" font-size="27" text-anchor="middle" stroke="none" font-family="Georgia,serif">
+    <text x="198" y="38">2</text><text x="406" y="38">6</text>
+    <text x="198" y="299">4</text><text x="406" y="299">8</text>
+    <g fill="#994122">
+      <text x="250" y="38">3</text><text x="250" y="299">5</text>
+      <text x="338" y="111">Value 4</text>
+    </g>
+    <text x="132" y="167" font-size="21">Halfway</text>
+    <text x="325" y="222" font-size="21">25% across</text>
+  </g>
+  <path d="M259 215H269M264 210L259 215L264 220" stroke="#994122"/>
+</svg>

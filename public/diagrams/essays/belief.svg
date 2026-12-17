@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 238" font-family="Georgia,serif" font-size="21" fill="#303430">
+  <title>With equally likely aces and seven-two, three of four raises come from aces in this example</title>
+  <defs>
+    <g id="raise">
+      <circle r="13" fill="#b64b29"/>
+      <path d="M0 7V-6M-5 -1L0 -6L5 -1" fill="none" stroke="#faf9f6" stroke-width="2"/>
+    </g>
+    <g id="pass">
+      <circle r="13" fill="#eae7dc" stroke="#747d70"/>
+      <path d="M-6 0H6" stroke="#747d70" stroke-width="1.5"/>
+    </g>
+  </defs>
+  <g text-anchor="middle" font-size="23" font-style="italic">
+    <text x="199" y="29">All eight deals</text>
+    <text x="470" y="29">Only raises</text>
+  </g>
+  <path d="M12 47H296M353 47H582" stroke="#747d70" stroke-width="1.2"/>
+  <text x="16" y="90">Aces</text>
+  <text x="16" y="150">7 and 2</text>
+  <use href="#raise" x="124" y="83"/><use href="#raise" x="174" y="83"/>
+  <use href="#raise" x="224" y="83"/><use href="#pass" x="274" y="83"/>
+  <use href="#raise" x="124" y="143"/><use href="#pass" x="174" y="143"/>
+  <use href="#pass" x="224" y="143"/><use href="#pass" x="274" y="143"/>
+  <path d="M305 113H343" stroke="#747d70" stroke-width="1.6"/>
+  <path d="M340 108L352 113L340 118Z" fill="#747d70"/>
+  <use href="#raise" x="384" y="83"/><use href="#raise" x="434" y="83"/>
+  <use href="#raise" x="484" y="83"/><use href="#raise" x="384" y="143"/>
+  <text x="520" y="90" fill="#a33f1c">75%</text><text x="520" y="150">25%</text>
+  <use href="#raise" x="187" y="207"/><text x="213" y="214">Raise</text>
+  <use href="#pass" x="313" y="207"/><text x="339" y="214">No raise</text>
+</svg>

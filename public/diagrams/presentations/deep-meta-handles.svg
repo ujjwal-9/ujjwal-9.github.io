@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 274" fill="none" stroke="#303430" stroke-linejoin="round" stroke-width="1.5">
+  <title>One control moves several mesh vertices</title>
+  <desc>Two control points rise together to extend the chair back. The intervening triangles stretch while the legs and seat stay in place.</desc>
+  <defs>
+    <g id="leg">
+      <path d="M0 0h10v76l-5 2-5-2Z" fill="#eae7dc"/>
+      <path d="M5 0v78M0 19l10-3M0 38l10-3M0 57l10-3M0 76l10-22L0 38l10-22L0 0" stroke-width=".85" stroke="#747d70"/>
+    </g>
+    <g id="base">
+      <use href="#leg" x="0" y="120"/><use href="#leg" x="111" y="120"/>
+      <use href="#leg" x="40" y="144"/><use href="#leg" x="151" y="144"/>
+      <path d="M0 116h121l40 28v9H40L0 125Z" fill="#eae7dc"/>
+      <path d="M0 116h121l40 28H40Z" fill="#faf9f6"/>
+      <path d="M40 144v9M10 123h121M20 130h121M30 137h121M30 116l40 28M60 116l40 28M90 116l40 28M10 123l20-7M20 130l40-14M30 137l60-21M40 144l80-28M70 144l60-21M100 144l40-14M130 144l20-7" stroke-width=".9" stroke="#747d70"/>
+    </g>
+    <g id="back" fill="#faf9f6">
+      <path d="M0 0H121V64H0Z" vector-effect="non-scaling-stroke"/>
+      <path d="M0 16h121M0 32h121M0 48h121M20 0v64M40 0v64M60 0v64M80 0v64M100 0v64M0 16 20 0 40 16 60 0 80 16 100 0 121 16 100 32 80 16 60 32 40 16 20 32 0 16M0 48 20 32 40 48 60 32 80 48 100 32 121 48 100 64 80 48 60 64 40 48 20 64 0 48" fill="none" stroke="#747d70" stroke-width=".95" vector-effect="non-scaling-stroke"/>
+    </g>
+    <g id="handles" fill="#b64b29" stroke="#faf9f6">
+      <circle r="6"/><circle cx="121" r="6"/>
+    </g>
+  </defs>
+  <g transform="translate(68 0)">
+    <use href="#base"/>
+    <use href="#back" y="52"/>
+    <use href="#handles" y="52"/>
+  </g>
+  <path d="M264 125h72m-12-6 12 6-12 6" stroke="#b64b29" stroke-width="2"/>
+  <g transform="translate(371 0)">
+    <use href="#base"/>
+    <use href="#back" transform="translate(0 12) scale(1 1.625)"/>
+    <use href="#handles" y="12"/>
+    <path d="M0 52h121" stroke="#b64b29" stroke-dasharray="4 4"/>
+    <path d="M-13 52V14l-5 9m5-9 5 9M134 52V14l-5 9m5-9 5 9" stroke="#b64b29" stroke-width="2"/>
+  </g>
+  <g font-family="Georgia,serif" font-size="21" text-anchor="middle" stroke="none" fill="#303430">
+    <text x="149" y="255">Original mesh</text>
+    <text x="451" y="255">Taller backrest</text>
+  </g>
+</svg>
