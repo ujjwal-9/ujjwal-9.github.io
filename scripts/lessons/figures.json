@@ -1,7 +1,11 @@
 {
   "byol/15": {
-    "file": "public/talk-art/byol/15-1.png",
-    "source": "https://arxiv.org/pdf/2006.07733#page=25"
+    "file": "scripts/figures/byol-15.png",
+    "source": "https://arxiv.org/pdf/2006.07733#page=25",
+    "webPanels": [
+      [108, 0, 640, 553],
+      [1024, 98, 640, 396]
+    ]
   },
   "byol/16": {
     "file": "scripts/figures/byol-16.png",
@@ -12,8 +16,11 @@
     "source": "https://arxiv.org/pdf/2006.07733#page=16"
   },
   "byol/18": {
-    "file": "public/talk-art/byol/18-1.png",
-    "source": "https://arxiv.org/pdf/2006.07733#page=6"
+    "file": "scripts/figures/byol-18.png",
+    "source": "https://arxiv.org/pdf/2006.07733#page=6",
+    "webPanels": [
+      [0, 0, 1851, 474]
+    ]
   },
   "byol/19": {
     "file": "scripts/figures/byol-19.png",
@@ -24,16 +31,26 @@
     "source": "https://arxiv.org/pdf/2006.07733#page=7"
   },
   "byol/21": {
-    "file": "public/talk-art/byol/21-1.png",
-    "source": "https://arxiv.org/pdf/2006.07733#page=7"
+    "file": "scripts/figures/byol-21.png",
+    "source": "https://arxiv.org/pdf/2006.07733#page=7",
+    "webPanels": [
+      [0, 0, 1851, 295]
+    ]
   },
   "byol/22": {
-    "file": "public/talk-art/byol/22-1.png",
-    "source": "https://arxiv.org/pdf/2006.07733#page=8"
+    "file": "scripts/figures/byol-22.png",
+    "source": "https://arxiv.org/pdf/2006.07733#page=8",
+    "webPanels": [
+      [0, 0, 1851, 744]
+    ]
   },
   "byol/23": {
-    "file": "public/talk-art/byol/23-1.png",
-    "source": "https://arxiv.org/pdf/2006.07733#page=9"
+    "file": "scripts/figures/byol-23.png",
+    "source": "https://arxiv.org/pdf/2006.07733#page=9",
+    "webPanels": [
+      [75, 35, 780, 321],
+      [960, 0, 864, 438]
+    ]
   },
   "simsiam/4": {
     "file": "public/talk-art/simsiam/4-1.png",
@@ -44,16 +61,23 @@
     "source": "https://arxiv.org/pdf/2011.10566#page=3"
   },
   "simsiam/12": {
-    "file": "public/talk-art/simsiam/12-1.png",
-    "source": "https://arxiv.org/pdf/2011.10566#page=7"
+    "file": "scripts/figures/simsiam-12.png",
+    "source": "https://arxiv.org/pdf/2011.10566#page=7",
+    "webPanels": [
+      [316, 0, 1210, 293],
+      [140, 395, 1560, 423]
+    ]
   },
   "deep-meta-handles/2": {
     "file": "public/talk-art/deep-meta-handles/2-1.png",
     "source": "https://openaccess.thecvf.com/content/CVPR2021/papers/Liu_DeepMetaHandles_Learning_Deformation_Meta-Handles_of_3D_Meshes_With_Biharmonic_Coordinates_CVPR_2021_paper.pdf#page=3"
   },
   "deep-meta-handles/10": {
-    "file": "public/talk-art/deep-meta-handles/10-1.png",
-    "source": "https://openaccess.thecvf.com/content/CVPR2021/papers/Liu_DeepMetaHandles_Learning_Deformation_Meta-Handles_of_3D_Meshes_With_Biharmonic_Coordinates_CVPR_2021_paper.pdf#page=4"
+    "file": "scripts/figures/deep-meta-handles-10.png",
+    "source": "https://openaccess.thecvf.com/content/CVPR2021/papers/Liu_DeepMetaHandles_Learning_Deformation_Meta-Handles_of_3D_Meshes_With_Biharmonic_Coordinates_CVPR_2021_paper.pdf#page=4",
+    "webPanels": [
+      [0, 0, 1851, 382]
+    ]
   },
   "deep-meta-handles/14": {
     "file": "public/talk-art/deep-meta-handles/14-1.png",
@@ -64,8 +88,11 @@
     "source": "https://openaccess.thecvf.com/content/CVPR2021/papers/Liu_DeepMetaHandles_Learning_Deformation_Meta-Handles_of_3D_Meshes_With_Biharmonic_Coordinates_CVPR_2021_paper.pdf#page=5"
   },
   "deep-meta-handles/28": {
-    "file": "public/talk-art/deep-meta-handles/28-1.png",
-    "source": "https://openaccess.thecvf.com/content/CVPR2021/papers/Liu_DeepMetaHandles_Learning_Deformation_Meta-Handles_of_3D_Meshes_With_Biharmonic_Coordinates_CVPR_2021_paper.pdf#page=8"
+    "file": "scripts/figures/deep-meta-handles-28.png",
+    "source": "https://openaccess.thecvf.com/content/CVPR2021/papers/Liu_DeepMetaHandles_Learning_Deformation_Meta-Handles_of_3D_Meshes_With_Biharmonic_Coordinates_CVPR_2021_paper.pdf#page=8",
+    "webPanels": [
+      [0, 281, 1851, 488]
+    ]
   },
   "vmnet/26": {
     "file": "scripts/figures/vmnet-26.png",
@@ -96,16 +123,25 @@
     "source": "https://proceedings.mlr.press/v139/jiang21a/jiang21a.pdf#page=7"
   },
   "vmnet/45": {
-    "file": "public/talk-art/vmnet/45-1.png",
-    "source": "https://proceedings.mlr.press/v139/jiang21a/jiang21a.pdf#page=8"
+    "file": "scripts/figures/vmnet-45.png",
+    "source": "https://proceedings.mlr.press/v139/jiang21a/jiang21a.pdf#page=8",
+    "webPanels": [
+      [0, 103, 1851, 429]
+    ]
   },
   "vmnet/46": {
-    "file": "public/talk-art/vmnet/46-1.png",
-    "source": "https://proceedings.mlr.press/v139/jiang21a/jiang21a.pdf#page=8"
+    "file": "scripts/figures/vmnet-46.png",
+    "source": "https://proceedings.mlr.press/v139/jiang21a/jiang21a.pdf#page=8",
+    "webPanels": [
+      [0, 0, 1851, 1012]
+    ]
   },
   "vmnet/47": {
-    "file": "public/talk-art/vmnet/47-1.png",
-    "source": "https://proceedings.mlr.press/v139/jiang21a/jiang21a.pdf#page=9"
+    "file": "scripts/figures/vmnet-47.png",
+    "source": "https://proceedings.mlr.press/v139/jiang21a/jiang21a.pdf#page=9",
+    "webPanels": [
+      [0, 28, 1851, 1020]
+    ]
   },
   "byol/3": {
     "file": "public/talk-art/byol/3-2.png",
@@ -113,8 +149,11 @@
     "companion": "scripts/figures/byol-3-panel.png"
   },
   "vmnet/11": {
-    "file": "public/talk-art/vmnet/11-1.png",
-    "source": "https://arxiv.org/pdf/2107.13824v1#page=3"
+    "file": "scripts/figures/vmnet-11.png",
+    "source": "https://arxiv.org/pdf/2107.13824v1#page=3",
+    "webPanels": [
+      [0, 0, 1851, 487]
+    ]
   },
   "vmnet/13": {
     "file": "public/talk-art/vmnet/13-1.png",

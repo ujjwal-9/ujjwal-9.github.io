@@ -66,15 +66,19 @@ test('illustrated posts and notes sections include an explanatory figure in the 
   }
 });
 
-test('article and note figures have readable alternatives and correctly sized local images', async () => {
-  for (const file of [...articles, 'scratchpad.html']) {
+test('figures have descriptive captions, readable alternatives and correctly sized local images', async () => {
+  for (const file of [...articles, ...talks, 'scratchpad.html']) {
     for (const figure of elements(parse(read(file)))) {
       if (figure.tagName !== 'figure') continue;
       const nodes = [...elements(figure)];
+      const caption = nodes.find(node => node.tagName === 'figcaption');
+      assert.ok(caption, file);
+      const text = textContent(caption).trim();
+      assert.ok(text, file);
+      assert.doesNotMatch(text, /^(?:fig(?:ure)?\.?|table)\s*\d/i, file);
       for (const media of nodes.filter(node => ['img', 'video'].includes(node.tagName))) {
         const attrs = Object.fromEntries(media.attrs.map(a => [a.name, a.value]));
         const label = file + ' ' + attrs.src;
-        assert.ok(nodes.some(node => node.tagName === 'figcaption'), label);
         if (media.tagName === 'video') {
           assert.ok(attrs['aria-label']?.trim() && 'controls' in attrs, label);
           if (attrs.poster?.startsWith('/')) assert.ok(files.has(attrs.poster.slice(1)), label);
@@ -149,6 +153,10 @@ test('archive and RSS link to every article at the original domain', () => {
 function* elements(node) {
   if (node.tagName) yield node;
   for (const child of node.childNodes ?? []) yield* elements(child);
+}
+
+function textContent(node) {
+  return node.value ?? node.childNodes?.map(textContent).join('') ?? '';
 }
 
 test('navigation and canonical links use clean URLs in production', () => {

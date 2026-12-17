@@ -71,8 +71,8 @@ The authors allow up to **15 coefficients**. The model can give an unneeded cont
 The model has to discover which controls belong together. The same control index could land on a leg in one chair and the seat of another. To understand the network, follow a sample from the seat and a control on the backrest.
 
 <figure>
-  <img src="/talk-art/deep-meta-handles/10-1.png" width="690" loading="lazy" alt="PointNet features, control positions and biharmonic weights enter a shared network. Pooling over surface points produces a feature for each control and the network predicts movements and ranges.">
-  <figcaption>The central block stores one description for every pair of a surface point and a control. <a href="https://openaccess.thecvf.com/content/CVPR2021/papers/Liu_DeepMetaHandles_Learning_Deformation_Meta-Handles_of_3D_Meshes_With_Biharmonic_Coordinates_CVPR_2021_paper.pdf#page=4">Liu et al., Figure 3</a>.</figcaption>
+  <img src="/talk-art/deep-meta-handles/10-1.png" width="690" height="142" loading="lazy" alt="PointNet features, control positions and biharmonic weights enter a shared network. Pooling over surface points produces a feature for each control and the network predicts movements and ranges.">
+  <figcaption>The central block pairs each surface point with each control. The network uses those pairs to predict how the controls can move and how far each edit can go. <a href="https://openaccess.thecvf.com/content/CVPR2021/papers/Liu_DeepMetaHandles_Learning_Deformation_Meta-Handles_of_3D_Meshes_With_Biharmonic_Coordinates_CVPR_2021_paper.pdf#page=4">Liu et al., Figure 3</a>.</figcaption>
 </figure>
 
 1. Sample 4,096 points uniformly on the surface. For a sample inside a triangle, interpolate the three corner rows of $W$ using barycentric coordinates. The sample now has a weight for every control.
@@ -164,8 +164,8 @@ None of those terms tells the model what a leg is. A pair of orthogonal motions 
 The [experiments](https://openaccess.thecvf.com/content/CVPR2021/papers/Liu_DeepMetaHandles_Learning_Deformation_Meta-Handles_of_3D_Meshes_With_Biharmonic_Coordinates_CVPR_2021_paper.pdf#page=5) cover 15,522 chairs, tables and cars from ShapeNet. The authors train a separate model for each category, hold out 10% of the shapes for testing and evaluate 3,000 source-target pairs per category.
 
 <figure>
-  <img src="/talk-art/deep-meta-handles/28-1.png" width="570" loading="lazy" alt="With the adversarial term enabled, the chair model with 15 meta-handles scores 6.28 for scaled Chamfer distance and 5.75 for scaled Laplacian distortion. Independent controls score 7.98 and 7.69.">
-  <figcaption>Compare rows with the same adversarial setting first. Smaller values indicate a closer fit or less distortion. <a href="https://openaccess.thecvf.com/content/CVPR2021/papers/Liu_DeepMetaHandles_Learning_Deformation_Meta-Handles_of_3D_Meshes_With_Biharmonic_Coordinates_CVPR_2021_paper.pdf#page=8">Liu et al., Table 2</a>.</figcaption>
+  <img src="/talk-art/deep-meta-handles/28-1.png" width="570" height="150" loading="lazy" alt="With the adversarial term enabled, the chair model with 15 meta-handles scores 6.28 for scaled Chamfer distance and 5.75 for scaled Laplacian distortion. Independent controls score 7.98 and 7.69.">
+  <figcaption>Compare rows with the same adversarial setting. Lower scores mean a closer fit (CD, scaled by 100) or less distortion (CotLap, scaled by 10). DoF counts degrees of freedom. <a href="https://openaccess.thecvf.com/content/CVPR2021/papers/Liu_DeepMetaHandles_Learning_Deformation_Meta-Handles_of_3D_Meshes_With_Biharmonic_Coordinates_CVPR_2021_paper.pdf#page=8">Liu et al., Table 2</a>.</figcaption>
 </figure>
 
 The bottom two rows favor the 15 learned patterns. The top two rows, with the adversarial term removed, favor independent handles on both reported measures. The answer depends on how the model was trained and which properties we measure.

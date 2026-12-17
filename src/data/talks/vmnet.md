@@ -26,8 +26,8 @@ A **voxel** is a cell in a 3D grid. Put a grid over the room and average the col
 Why take that risk? A grid gives the network a consistent way to ask what lies above, beside or behind a point. And a sparse convolution works with occupied locations, saving the cost of storing a dense block of empty air above the chair.
 
 <figure>
-  <img src="/talk-art/vmnet/11-1.png" width="690" loading="lazy" alt="The upper branch coarsens and restores a voxel grid. Downward arrows send spatial features to a mesh decoder at several scales.">
-  <figcaption>Follow the upper path first. Each downward arrow marks a place where the mesh gets a new view of the room. <a href="https://arxiv.org/pdf/2107.13824v1#page=3">Hu et al., Figure 3</a>.</figcaption>
+  <img src="/talk-art/vmnet/11-1.png" width="690" height="182" loading="lazy" alt="The upper branch coarsens and restores a voxel grid. Downward arrows send spatial features to a mesh decoder at several scales.">
+  <figcaption>Follow the voxel grid across the top. At each downward arrow, features from the grid pass to the mesh vertices below. This simplified view omits skip connections. <a href="https://arxiv.org/pdf/2107.13824v1#page=3">Hu et al., Figure 3</a>.</figcaption>
 </figure>
 
 The **voxel branch** follows a U-Net layout. Downsampling lets a feature gather information from a wider area. Upsampling brings the features back to finer locations. Skip connections let the decoder reuse details from the encoder at the same scale. A feature here is a list of numbers that might eventually help distinguish a broad flat wall from a thin chair back.
@@ -172,8 +172,8 @@ To check the learned features, freeze the encoder and train a linear classifier 
 With the full labeled dataset, the least frequent group gains **8.74 percentage points**. The most frequent group gains 8.44 points too. The gap between the two groups only shrinks from 6.74 to 6.44 points. A useful improvement in rare-class accuracy and a more balanced representation are different claims.
 
 <figure>
-  <img src="/talk-art/vmnet/45-1.png" width="680" loading="lazy" alt="Few-shot results comparing SimCLR and SDCLR on CIFAR-10, CIFAR-100 and ImageNet-100-LT. On CIFAR-100, Few improves while Many drops by one point.">
-  <figcaption>Read the CIFAR-100 rows across. The Std column measures the spread among the three group accuracies. <a href="https://proceedings.mlr.press/v139/jiang21a/jiang21a.pdf#page=8">Jiang et al., Table 5</a>.</figcaption>
+  <img src="/talk-art/vmnet/45-1.png" width="680" height="158" loading="lazy" alt="Few-shot results comparing SimCLR and SDCLR on CIFAR-10, CIFAR-100 and ImageNet-100-LT. On CIFAR-100, Few improves while Many drops by one point.">
+  <figcaption>Compare the two CIFAR-100 rows with only 1% of labels available. Higher accuracy is better. A lower Std means the three groups scored more evenly. <a href="https://proceedings.mlr.press/v139/jiang21a/jiang21a.pdf#page=8">Jiang et al., Table 5</a>.</figcaption>
 </figure>
 
 With 1% of the labels, CIFAR-100 accuracy in Few rises from 15.99% to 20.55%, while Many drops from 30.72% to 29.72%. The reported spread across groups falls from 6.27 to 3.98 points. On CIFAR-10, both groups improve, but Few gains 8.58 points while Many gains just 0.50. I’d want both columns before deciding whether this trade is worthwhile.
@@ -183,14 +183,14 @@ The data distribution matters too. In [the ImageNet experiments](https://proceed
 ## Are these the images pruning actually finds?
 
 <figure>
-  <img src="/talk-art/vmnet/46-1.png" width="520" loading="lazy" alt="Across training epochs, the frequency groups contribute different shares of the one percent of CIFAR-100 test images most affected by pruning.">
-  <figcaption>Pick one epoch. The three percentages describe the composition of a selected set of images. <a href="https://proceedings.mlr.press/v139/jiang21a/jiang21a.pdf#page=8">Jiang et al., Figure 2</a>.</figcaption>
+  <img src="/talk-art/vmnet/46-1.png" width="520" height="284" loading="lazy" alt="Across training epochs, the frequency groups contribute different shares of the one percent of CIFAR-100 test images most affected by pruning.">
+  <figcaption>Pick one epoch. Each color shows one group’s share of the 1% of CIFAR-100 images most affected by pruning. <a href="https://proceedings.mlr.press/v139/jiang21a/jiang21a.pdf#page=8">Jiang et al., Figure 2</a>.</figcaption>
 </figure>
 
 The authors compare features before and after pruning and select the 1% of test images whose features change most by cosine similarity. The medium and rare groups often account for more of that set than the frequent group. These percentages measure **who gets selected**. The earlier tables measure **who gets classified correctly**.
 
 <figure>
-  <img src="/talk-art/vmnet/47-1.png" width="510" loading="lazy" alt="Paired Grad-CAM heatmaps for four rare-class photographs, with SimCLR above and SDCLR below.">
+  <img src="/talk-art/vmnet/47-1.png" width="510" height="281" loading="lazy" alt="Paired Grad-CAM heatmaps for four rare-class photographs, with SimCLR above and SDCLR below.">
   <figcaption>Compare each column vertically. The highlighted areas show where the activation maps differ for one example. <a href="https://proceedings.mlr.press/v139/jiang21a/jiang21a.pdf#page=9">Jiang et al., Figure 5</a>.</figcaption>
 </figure>
 

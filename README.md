@@ -45,6 +45,8 @@ Write each illustrated article in `src/data/talks/<slug>.md` and register it in 
 
 Each article links to one complete deck at `public/downloads/<slug>.pdf`. The archived PDFs stay in `public/assets/pdf/` for the original figures and existing inbound links. To revise the downloads, run `npm ci` and then `uv run scripts/render_presentations.py` locally. Commit the resulting PDFs with the source changes. GitHub Pages serves them directly.
 
+For a paper image with a printed caption, keep the original in `scripts/figures/`. Add a `webPanels` array to its entry in `scripts/lessons/figures.json`, with one `[left, top, width, height]` rectangle in pixels per panel. Astro serves each panel as `/talk-art/<slug>/<slide>-<panel>.png`, counting from 1. Put the explanation in the article’s `<figcaption>` and end with a linked source such as “Jiang et al., Figure 5.”
+
 - In `scripts/lessons/<slug>.txt`, each line corresponds to one source page. Separate the title, paragraphs and optional final source URL with `|`. BYOL reuses the SimSiam notes for its second talk.
 - In `scripts/lessons/<slug>.json`, set `after` to the one-based source page number for each new worked example. The renderer inserts that example and its figure before the next source page.
 - The renderer uses verified paper figures listed in `scripts/lessons/figures.json` and preserves the other figure layers from the five existing Google Slides exports. Each paper entry maps a deck and original page number to a local figure and a link to the paper page. A companion file supplies a second panel when needed. Check clipping, annotations and readability visually when replacing an export. New PDFs with other layouts may require different extraction logic.

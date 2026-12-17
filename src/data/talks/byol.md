@@ -54,7 +54,7 @@ Start with two views, A and B. The [training recipe](https://arxiv.org/pdf/2006.
 
 <figure>
   <img src="/diagrams/presentations/byol.svg" width="600" alt="Gradients update the online branch. A moving average of its weights updates the target network." loading="lazy">
-  <figcaption>Follow the online branch one step farther than the target branch. Only the online network makes a prediction.</figcaption>
+  <figcaption>Only the online branch makes a prediction. The target network follows a moving average of the online weights.</figcaption>
 </figure>
 
 The **online encoder** turns A into 2,048 features in the standard ResNet-50 setup. A projector takes those features through a hidden layer of width 4,096 and returns 256 numbers. A predictor takes the 256 numbers through another hidden layer and produces a prediction of the same size.
@@ -122,13 +122,18 @@ Why give the predictor a slower target? Imagine trying to predict the dog’s ap
 That argument relies on the predictor keeping up. We can check the idea by making its job easier or harder.
 
 <figure>
-  <img src="/talk-art/byol/23-1.png" width="680" alt="On ImageNet the moving average starting at 0.99 scored 72.5 percent. A fixed random target scored 18.8 percent." loading="lazy">
-  <figcaption>Read the left table for target speed. On the right, the authors also change the predictor and the contribution of negative examples. <a href="https://arxiv.org/pdf/2006.07733#page=9">Grill et al., Table 5</a>.</figcaption>
+  <img src="/talk-art/byol/23-1.png" width="390" height="161" alt="On ImageNet the moving average starting at 0.99 scored 72.5 percent. A fixed random target scored 18.8 percent." loading="lazy">
+  <figcaption>Compare ImageNet accuracy as the target changes speed. In the last row (†), the target copies the online weights at every step. <a href="https://arxiv.org/pdf/2006.07733#page=9">Grill et al., Table 5a</a>.</figcaption>
 </figure>
 
 The authors pretrained for 300 epochs, froze the encoder and fitted a linear classifier to its features. Starting the moving average at 0.99 gave 72.5% top-1 accuracy on ImageNet. A slower start at 0.999 cost 2.7 percentage points. A permanently random target scored just 18.8%. At the other extreme, copying the online weights at each step gave 0.3%.
 
-Look back at the InfoNCE denominator. On the right, $\beta$ controls how much its log contributes. With $\beta=0$ the comparison with other candidates disappears. Only the configuration with both a predictor and a moving target worked well among those runs. Adding negatives back changed the result again, and the choice of temperature mattered.
+<figure>
+  <img src="/talk-art/byol/23-2.png" width="432" height="219" loading="lazy" alt="BYOL reaches 72.5% top-1 accuracy. With β set to zero, removing the predictor or the target network drops accuracy below 1%.">
+  <figcaption>Compare the rows with β set to zero. Accuracy drops below 1% when the predictor or the moving target is missing. <a href="https://arxiv.org/pdf/2006.07733#page=9">Grill et al., Table 5b</a>.</figcaption>
+</figure>
+
+Look back at the InfoNCE denominator. Here, $\beta$ controls how much its log contributes. With $\beta=0$ the comparison with other candidates disappears. Only the configuration with both a predictor and a moving target worked well among those runs. Adding negatives back changed the result again, and the choice of temperature mattered.
 
 There’s one more result tucked away in [Appendix I](https://arxiv.org/pdf/2006.07733#page=31). Even with immediate copying, giving the predictor ten times the usual learning rate produced 66.6% in a separate run. The speed of the target is only half the story. How quickly the predictor can follow matters too.
 
@@ -138,10 +143,16 @@ The paper uses two schedules that are easy to mix up. Its main ImageNet run last
 
 ### Depth, width and regularization
 
-<figure>
-  <img src="/talk-art/byol/15-1.png" width="650" loading="lazy" alt="Two layers in each head give 72.5 percent top-1 accuracy. Increasing the projection size from 256 to 512 changes accuracy by one tenth of a percentage point.">
-  <figcaption>Hold the predictor depth fixed at two and compare the three projector depths. <a href="https://arxiv.org/pdf/2006.07733#page=25">Grill et al., Table 14</a>.</figcaption>
-</figure>
+<div class="comparison">
+  <figure>
+    <img src="/talk-art/byol/15-1.png" width="320" height="277" loading="lazy" alt="With a two-layer predictor, increasing projector depth from one layer to two raises top-1 accuracy from 65.0% to 72.5%.">
+    <figcaption>Hold the predictor at two layers and compare the three projector depths. <a href="https://arxiv.org/pdf/2006.07733#page=25">Grill et al., Table 14a</a>.</figcaption>
+  </figure>
+  <figure>
+    <img src="/talk-art/byol/15-2.png" width="320" height="198" loading="lazy" alt="Doubling the projection dimension from 256 to 512 changes top-1 accuracy from 72.5% to 72.6%.">
+    <figcaption>Follow top-1 accuracy as the projection gets wider. The gains taper off around 128 dimensions. <a href="https://arxiv.org/pdf/2006.07733#page=25">Grill et al., Table 14b</a>.</figcaption>
+  </figure>
+</div>
 
 With a two-layer predictor, a single linear projection scored 65.0%. Giving the projector a hidden layer brought the score to 72.5%. Doubling the output dimension from 256 to 512 bought only another tenth of a point in the width experiment. Where the model adds a nonlinearity seems more interesting here than how many coordinates we save.
 
@@ -150,8 +161,8 @@ The [optimizer experiments](https://arxiv.org/pdf/2006.07733#page=26) tell a sim
 ### Batch size and image transformations
 
 <figure>
-  <img src="/talk-art/byol/22-1.png" width="680" alt="BYOL loses less accuracy than the SimCLR reproduction as batch size shrinks. Both lose accuracy as transformations are removed." loading="lazy">
-  <figcaption>Each curve starts from its own baseline. <a href="https://arxiv.org/pdf/2006.07733#page=8">Grill et al., Figure 3</a>.</figcaption>
+  <img src="/talk-art/byol/22-1.png" width="680" height="273" alt="BYOL loses less accuracy than the SimCLR reproduction as batch size shrinks. Both lose accuracy as transformations are removed." loading="lazy">
+  <figcaption>Read from left to right as batches shrink in the first plot and transformations disappear in the second. Each curve starts from its own baseline. <a href="https://arxiv.org/pdf/2006.07733#page=8">Grill et al., Figure 3</a>.</figcaption>
 </figure>
 
 Reducing the batch from 4,096 to 256 cost BYOL 0.7 points and the SimCLR reproduction 3.6 points. There’s an important detail in [Appendix F](https://arxiv.org/pdf/2006.07733#page=25). With smaller batches the authors accumulated gradients across steps and updated the target less often. The result describes that particular experiment. At 64, even BYOL fell to 59.7%.
@@ -171,8 +182,8 @@ Unit-length and layer normalization both gave 72.5% top-1 accuracy. Batch normal
 Freeze the pretrained encoder. Fit a linear layer with labels and count how often the correct class is its first guess, *top-1*, or appears among its five best guesses, *top-5*. Freezing matters because we want to know how much information the encoder already makes accessible.
 
 <figure>
-  <img src="/talk-art/byol/18-1.png" width="680" loading="lazy" alt="With standard ResNet-50, BYOL reaches 74.3 percent top-1 and 91.6 percent top-5 accuracy. Larger encoders appear in a separate comparison.">
-  <figcaption>Use the left table for a common backbone. On the right, match the parameter counts first. <a href="https://arxiv.org/pdf/2006.07733#page=6">Grill et al., Table 1</a>.</figcaption>
+  <img src="/talk-art/byol/18-1.png" width="680" height="174" loading="lazy" alt="With standard ResNet-50, BYOL reaches 74.3 percent top-1 and 91.6 percent top-5 accuracy. Larger encoders appear in a separate comparison.">
+  <figcaption>Compare ImageNet accuracy with the same ResNet-50 encoder on the left. For the larger encoders on the right, match the parameter counts first. <a href="https://arxiv.org/pdf/2006.07733#page=6">Grill et al., Table 1</a>.</figcaption>
 </figure>
 
 On the standard ResNet-50, BYOL scored 74.3% top-1, compared with 69.3% for SimCLR and 71.1% for MoCo v2. With a double-width ResNet-50, both BYOL and SimCLR used about 94 million encoder parameters. They scored 77.4% and 74.2% respectively. Comparing the widest BYOL model against the smallest SimCLR model would mix up two effects.
@@ -186,8 +197,8 @@ Now let the encoder change during supervised training. With just 1% of ImageNet 
 Take the pretrained features to a new dataset. On the Cars dataset, frozen BYOL features gave 67.8% compared with 49.3% for the authors’ SimCLR reproduction. After fine-tuning, the two scored 91.6% and 91.4%. On the DTD texture dataset their frozen scores were already close, 75.5% and 75.7%. I’d want to know whether I could afford fine-tuning before choosing an encoder from [that table](https://arxiv.org/pdf/2006.07733#page=7).
 
 <figure>
-  <img src="/talk-art/byol/21-1.png" width="680" loading="lazy" alt="Object detection and segmentation results on VOC alongside depth estimation scores on NYU v2. Lower errors indicate better depth estimates.">
-  <figcaption>The direction of improvement changes across the depth table. Larger fractions of accurate pixels are better, while smaller errors are better. <a href="https://arxiv.org/pdf/2006.07733#page=7">Grill et al., Table 4</a>.</figcaption>
+  <img src="/talk-art/byol/21-1.png" width="680" height="108" loading="lazy" alt="Object detection and segmentation results on VOC alongside depth estimation scores on NYU v2. Lower errors indicate better depth estimates.">
+  <figcaption>The left table compares detection and segmentation. For depth estimation on the right, look for higher fractions of accurate pixels and lower errors. <a href="https://arxiv.org/pdf/2006.07733#page=7">Grill et al., Table 4</a>.</figcaption>
 </figure>
 
 For detection we want a box around the dog. For semantic segmentation we want the pixels that belong to it. On VOC, BYOL reached 77.5 average precision at a 50% overlap threshold for detection and 76.3% mean intersection over union for segmentation. The two metrics reward different kinds of localization.

@@ -20,19 +20,19 @@ For each frame, average the red, green and blue values across the forehead patch
 
 <figure>
   <img src="/diagrams/pulse/trace.svg" width="600" height="308" loading="lazy" alt="Both synthetic traces repeat nine times in ten seconds. The dashed red trace has 40% of the amplitude of the solid green one.">
-  <figcaption>Figure 1. A synthetic example in arbitrary units. Subtracting each channel’s mean lets us compare how much its intensity changes over ten seconds.</figcaption>
+  <figcaption>A synthetic example in arbitrary units. Subtracting each channel’s mean lets us compare how much its intensity changes over ten seconds.</figcaption>
 </figure>
 
 To see which rhythms stand out, take a **Fourier transform** of each trace.
 
 <figure>
   <img src="/diagrams/pulse/spectrum.svg" width="600" height="308" loading="lazy" alt="The green signal has amplitude 1 at 0.9 Hz and 0.2 at 1.8 Hz.">
-  <figcaption>Figure 2. The green trace repeats at 0.9 Hz, or 54 cycles a minute. The smaller peak at twice that frequency helps give each cycle its asymmetric shape.</figcaption>
+  <figcaption>The green trace repeats at 0.9 Hz, or 54 cycles a minute. The smaller peak at twice that frequency helps give each cycle its asymmetric shape.</figcaption>
 </figure>
 
 A Fourier transform breaks a [function of time](https://en.wikipedia.org/wiki/Function_(mathematics)) into frequencies. Each frequency gets a [complex number](https://en.wikipedia.org/wiki/Complex_number). Its magnitude tells us how strong that component is, and its [argument](https://en.wikipedia.org/wiki/Complex_argument) gives the [phase offset](https://en.wikipedia.org/wiki/Phase_offset).
 
-What would the peak in Figure 2 look like back in the video? At 30 frames per second, 300 frames give us ten seconds to watch. A 0.9 Hz signal completes nine cycles in that time. Multiply by six to get 54 cycles per minute. At 1.2 Hz we’d count twelve cycles in the same clip, or 72 per minute.
+What would that 0.9 Hz peak look like in the video? At 30 frames per second, 300 frames give us ten seconds to watch. A 0.9 Hz signal completes nine cycles in that time. Multiply by six to get 54 cycles per minute. At 1.2 Hz we’d count twelve cycles in the same clip, or 72 per minute.
 
 <figure>
   <img src="/diagrams/examples/cycles.svg" width="600" height="234" loading="lazy" alt="Two synthetic waves over ten seconds. The 0.9 Hz wave has nine peaks and the 1.2 Hz wave has twelve.">
@@ -76,7 +76,7 @@ The [original paper by Wu and colleagues](https://people.csail.mit.edu/mrub/pape
 
 <figure>
   <img src="/diagrams/pulse/magnification.svg" width="600" height="325" loading="lazy" alt="At each spatial scale, the signal splits into two paths. The filtered and amplified signal rejoins the original before reconstruction.">
-  <figcaption>Figure 3. Each scale has its own gain, α. Adapted from <a href="https://people.csail.mit.edu/mrub/papers/vidmag.pdf">Wu and colleagues</a>.</figcaption>
+  <figcaption>Each scale has its own gain, α. Adapted from <a href="https://people.csail.mit.edu/mrub/papers/vidmag.pdf">Wu and colleagues</a>.</figcaption>
 </figure>
 
 ### Choose a spatial scale
@@ -87,14 +87,14 @@ Start with a **Gaussian pyramid**. Blur the frame with a Gaussian kernel and dow
 
 <figure>
   <img src="/diagrams/pulse/gaussian.svg" width="600" height="226" loading="lazy" alt="A pattern of concentric circles at three resolutions, from 16 by 16 pixels down to 4 by 4.">
-  <figcaption>Figure 4. Each step of the Gaussian pyramid blurs the image and halves its width and height.</figcaption>
+  <figcaption>Each step of the Gaussian pyramid blurs the image and halves its width and height.</figcaption>
 </figure>
 
 To build a **Laplacian pyramid**, expand the next coarser image back to the current size and subtract it. The difference captures the band of detail lost in that step. Keep these differences and the coarsest image so you can reconstruct the frame later.
 
 <figure>
   <img src="/diagrams/pulse/laplacian.svg" width="600" height="221" loading="lazy" alt="Subtracting a blurred copy of a pattern of circles from the original reveals the edges of the rings.">
-  <figcaption>Figure 5. A Laplacian layer captures the detail lost between two Gaussian levels.</figcaption>
+  <figcaption>A Laplacian layer captures the detail lost between two Gaussian levels.</figcaption>
 </figure>
 
 ### Choose a time scale
@@ -135,7 +135,7 @@ Add $\alpha B(x,t)$ to the original frame and the displacement term grows by a f
 
 <figure>
   <img src="/diagrams/pulse/filters.svg" width="600" height="438" loading="lazy" alt="Two ideal filters with rectangular passbands, a Butterworth response and a second-order IIR response with a broad tail.">
-  <figcaption>Figure 6. Approximate filter responses from <a href="https://people.csail.mit.edu/mrub/papers/vidmag.pdf">Wu and colleagues</a> for a face (a), a guitar (b), a subway (c) and pulse detection (d). The horizontal scale changes between panels. The first panel zooms in on the narrow band around 0.9 Hz.</figcaption>
+  <figcaption>Check the frequency scale in each panel. The filters isolate changes in a face (a), a guitar (b), a subway (c) and a pulse signal (d). Approximate responses adapted from <a href="https://people.csail.mit.edu/mrub/papers/vidmag.pdf">Wu and colleagues</a>.</figcaption>
 </figure>
 
 The two ideal filters use a discrete cosine transform and have sharp cutoffs. For real-time processing, we used a second-order Butterworth infinite impulse response (IIR) filter, whose response is broader.

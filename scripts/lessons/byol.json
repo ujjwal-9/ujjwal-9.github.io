@@ -39,7 +39,7 @@
     "after": 23,
     "title": "Should the target move as slowly as possible?",
     "intro": "Read the left table as a controlled experiment. Each row changes how the target follows the online network. Higher top-1 accuracy is better.",
-    "figure": "public/talk-art/byol/23-1.png",
+    "figure": "scripts/figures/byol-23.png",
     "caption": "Grill et al., BYOL, Table 5. A linear classifier uses the frozen encoder after 300 epochs of training.",
     "steps": [
       "Start at 0.99. The classifier gets the correct class on its first guess for 72.5% of images.",

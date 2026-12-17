@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 274" fill="none" stroke="#303430" stroke-width="1.5" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 236" fill="none" stroke="#303430" stroke-width="1.5" stroke-linejoin="round">
   <title>One direction of the SimSiam loss</title>
   <desc>Two views pass through the same encoder. A predictor maps the first representation toward the second, where gradients stop. The views swap roles for the second loss term.</desc>
   <defs>
@@ -27,6 +27,5 @@
     <g fill="#994122" font-style="italic">
       <text x="421" y="109">Gradient</text><text x="388" y="220">Stop gradient</text>
     </g>
-    <text x="300" y="258">Swap the views for the second loss term.</text>
   </g>
 </svg>

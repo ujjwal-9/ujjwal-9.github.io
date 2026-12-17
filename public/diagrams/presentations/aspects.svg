@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 235" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#303430">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 201" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#303430">
   <title>Counting regions for ASPECTS</title>
   <desc>In this example two of the ten regions, I and M2, show early ischemic changes. Subtracting two points from ten gives eight.</desc>
   <defs>
@@ -27,5 +27,4 @@
     <text x="216" y="140">−1</text><text x="328" y="140">−1</text>
   </g>
   <text x="300" y="184" font-size="29">10 <tspan fill="#994122">− 2</tspan> = 8</text>
-  <text x="300" y="217" font-style="italic">One point off for each affected region</text>
 </svg>

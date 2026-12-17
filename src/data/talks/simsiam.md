@@ -27,7 +27,7 @@ A small predictor takes $z_1$, compresses it to 512 numbers and expands it back 
 
 <figure>
   <img src="/diagrams/presentations/simsiam.svg" width="600" alt="A predictor learns from view A using view B as a fixed target. The same network swaps the two views for the other half of the loss." loading="lazy">
-  <figcaption>Here the handlebars supply the prediction and the wheel supplies the target. Trace the backward path until it stops.</figcaption>
+  <figcaption>The handlebars supply the prediction and the wheel supplies the target. Trace the backward path until it stops, then swap the views for the second half of the loss.</figcaption>
 </figure>
 
 We measure agreement with cosine similarity. Dividing each vector by its length leaves just its direction. Their dot product equals one for identical directions and zero for perpendicular ones. Negating that number gives us a loss to minimize.
@@ -135,12 +135,17 @@ Those results make the alternating procedure plausible. The constant-vector solu
 ## How far do the features travel?
 
 <figure>
-  <img src="/talk-art/simsiam/12-1.png" width="680" loading="lazy" alt="ImageNet linear classification over four training durations, followed by detection and instance segmentation scores on VOC and COCO.">
-  <figcaption>Read down one training duration in the upper table. The lower table asks what transfers after 200 epochs. <a href="https://arxiv.org/pdf/2011.10566#page=7">Chen and He, Tables 4 and 5</a>.</figcaption>
+  <img src="/talk-art/simsiam/12-1.png" width="555" height="134" loading="lazy" alt="ImageNet top-1 accuracy after 100 to 800 epochs. SimSiam leads at 100 epochs and BYOL leads at 800.">
+  <figcaption>Read down one column to compare ImageNet accuracy after the same number of epochs. Each method uses a ResNet-50 encoder. A plus sign marks an improved reproduction. <a href="https://arxiv.org/pdf/2011.10566#page=7">Chen and He, Table 4</a>.</figcaption>
 </figure>
 
 I’d start with the 100-epoch column. Across these ResNet-50 runs, SimSiam scored 68.1% and the authors’ reproduction of BYOL scored 66.5%. At 800 epochs the order reversed. BYOL reached 74.3% and SimSiam reached 71.3%. Even with the same backbone and two views per image, the methods used different batch sizes and training recipes. Matching the number of epochs answers only part of the comparison.
 
-Now move down to object detection. Recognizing a bicycle is useful, but can a detector draw a box around it? The authors fine-tuned a detector on VOC 2007 using features pretrained for 200 epochs. The base SimSiam run reached 47.0 average precision, compared with 42.4 from supervised ImageNet pretraining. On COCO instance segmentation, where each object needs a pixel mask, those same initializations gave almost identical mask scores, 33.2 and 33.3.
+<figure>
+  <img src="/talk-art/simsiam/12-2.png" width="680" height="184" loading="lazy" alt="Detection and instance segmentation scores on VOC and COCO. The base SimSiam run improves on supervised pretraining for VOC detection but scores similarly on COCO masks.">
+  <figcaption>Compare the detection and mask scores after 200 epochs of self-supervised pretraining on ImageNet. Bold scores fall within 0.5 points of the best in each column. <a href="https://arxiv.org/pdf/2011.10566#page=7">Chen and He, Table 5</a>.</figcaption>
+</figure>
+
+Now look at object detection. Recognizing a bicycle is useful, but can a detector draw a box around it? The authors fine-tuned a detector on VOC 2007 using features pretrained for 200 epochs. The base SimSiam run reached 47.0 average precision, compared with 42.4 from supervised ImageNet pretraining. On COCO instance segmentation, where each object needs a pixel mask, those same initializations gave almost identical mask scores, 33.2 and 33.3.
 
 If I had one afternoon to debug a new run, I’d log the spread of the normalized projections, save the nearest neighbors of a few familiar photos and watch the training loss alongside them. The wheel and handlebars should come closer together. I’d also like to know what happened to the violin.

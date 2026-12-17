@@ -168,8 +168,8 @@ Now go back to the arterial map. Does the area you described lie entirely within
 Start with ten points for one hemisphere. Subtract one for each distinct region showing early ischemic change. Suppose you see a change in the insula on three consecutive slices. The middle slice also shows a change in M2.
 
 <figure>
-  <img src="/diagrams/presentations/aspects.svg" width="600" height="235" alt="The insula and M2 are highlighted. Two affected regions leave eight points." loading="lazy">
-  <figcaption>Three sightings of the insula cost one point. M2 costs another. The score is eight.</figcaption>
+  <img src="/diagrams/presentations/aspects.svg" width="600" height="201" alt="The insula and M2 are highlighted. Two affected regions leave eight points." loading="lazy">
+  <figcaption>Subtract one point per affected region. Even if the insula appears on three slices, it counts once. With M2 also affected, the score is eight.</figcaption>
 </figure>
 
 We’ve counted regions. Have we measured how much tissue was affected? The internal capsule and a large cortical region each cost one point, despite their very different sizes. A [review of the score’s limitations](https://pmc.ncbi.nlm.nih.gov/articles/PMC5226934/) describes how the relationship between score and lesion volume depends on location. An eight doesn’t mean that 20% of the territory was injured.
