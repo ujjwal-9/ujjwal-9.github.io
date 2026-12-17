@@ -145,7 +145,116 @@ function scanner() {
     <path d="M38 26V122M13 74H163" stroke-dasharray="2 5"/>`;
 }
 
+// Two readers mark two regions each, with just one in common.
+function regions() {
+  const half = 'M0 -47C-22 -48 -35 -23 -36 3S-22 50 0 47Z';
+  return repeat(2, i => `<g transform="translate(${55 + 90*i} 72)">
+    <path d="M0 -54C-25 -55 -40 -26 -41 3S-25 57 0 54C25 57 42 32 41 3S25 -55 0 -54Z" fill="url(#hatch)"/>
+    ${path(half, `fill="${paper}"`)}
+    ${path(half, `transform="scale(-1 1)" fill="${paper}"`)}
+    <path d="M-32 -18Q-19 -13 -15 -3L-18 12L-32 25Q-40 5 -32 -18Z" fill="${rust}"/>
+    ${path(i ? 'M-32 25L-18 12L-7 27L-13 45Q-25 41 -32 25Z'
+      : 'M-32 -18Q-27 -35 -15 -42L-7 -22L-15 -3Q-19 -13 -32 -18Z', `fill="${rust}"`)}
+    ${repeat(2, j => `<g transform="scale(${j ? -1 : 1} 1)">
+      <path d="M-15 -42L-7 -22L-15 -3L-18 12L-7 27L-13 45M-32 -18Q-19 -13 -15 -3M-32 25L-18 12M-7 -22H0M-7 27H0" stroke-width="1"/>
+      <path d="M-4 -6Q-15 -16 -9 -1L-6 12Q-2 18 -4 -6Z" fill="${ink}"/>
+    </g>`)}
+  </g>`);
+}
+
+// A ruled seat and backrest, with the two raised control points in rust.
+function chair() {
+  return `<g stroke-width="2.3">
+    <path d="M78 59L72 108M136 75L148 122M48 75L39 122M108 91L112 136"/>
+  </g>
+  <path d="M45 78L105 94.8c0 -11 26 -12 34 -20l-60 -16.8c-8 8 -34 9 -34 20" fill="${paper}"/>
+  ${repeat(13, i => {
+    const x = i*5, y = i*1.4;
+    return path(`M${70+x} ${11+y}c0 19 17 39 9 47s-34 9-34 20`, i%12 ? 'stroke-width="1"' : 'stroke-width="2"');
+  })}
+  <path stroke-width="1" d="M70.7 18.1l60 16.8M72.5 25.2l60 16.8M75 32.1l60 16.8M77.5 38.6l60 16.8
+    M79.7 44.6l60 16.8M81 50l60 16.8M80.9 54.5l60 16.8M79 58l60 16.8M75.2 60.7l60 16.8M70.3 63l60 16.8
+    M64.7 64.9l60 16.8M59 66.9l60 16.8M53.6 68.9l60 16.8M49.2 71.4l60 16.8M46.1 74.3l60 16.8"/>
+  <path d="M45 78L105 94.8M70 11L130 27.8" stroke-width="2"/>
+  <path d="M56 50V12l-5 7m5 -7 5 7M148 66V28l-5 7m5 -7 5 7" stroke="${rust}" stroke-width="2"/>
+  ${dot(70,11,4.5,rust)}${dot(130,27.8,4.5,rust)}`;
+}
+
+// A straight chord and a path over the same triangulated, folded sheet.
+function geodesic() {
+  const section = [92, 74, 65, 69, 86, 109, 125, 132, 124, 106, 86, 68, 62, 70, 87];
+  const vertex = (i: number, j: number) => [15 + i*11 + j*2, section[i] - j*6];
+  const surface = repeat(9, j => path(line(section.length, i => vertex(i,j)))) +
+    repeat(section.length, i => path(line(9, j => vertex(i,j)))) +
+    repeat(8, j => repeat(section.length-1, i =>
+      path(line(2, k => vertex(i+k, j+k)), 'stroke-width=".65"')));
+  const route = line(11, i => vertex(2+i,4));
+  return `<g stroke-width="1">${surface}</g>
+    <path d="M45 41L155 38" stroke-dasharray="4 4" stroke-width="2"/>
+    ${path(route, `stroke="${paper}" stroke-width="5.5"`)}
+    ${path(route, `stroke="${rust}" stroke-width="3.6"`)}
+    ${dot(45,41,5.5,rust)}${dot(155,38,5.5,rust)}`;
+}
+
+function bicycle() {
+  const wheel = repeat(2, i => `<g transform="translate(${49+99*i} 93)">
+    <circle r="35" stroke-width="3"/><circle r="31" stroke-width="1"/>
+    ${repeat(12, j => path('M0 -31V31', `transform="rotate(${j*15})" stroke-width=".7"`))}
+    ${dot(0,0,4)}
+  </g>`);
+  return wheel + `<g stroke-width="3">
+    <path d="M49 93L78 50H129L91 95L49 93M91 95L74 37M148 93L125 32H141Q155 32 151 43Q149 49 142 49"/>
+    <path d="M64 36Q68 40 85 36" stroke-width="5"/>
+    <circle cx="91" cy="95" r="9" fill="${paper}" stroke-width="2"/>
+    <path d="M91 95L99 107h8" stroke-width="2"/>
+  </g>
+  <path d="M127 20H114V33M151 20H164V33M114 47V60H127M164 47V60H151
+           M124 68H111V81M172 68H185V81M111 120V133H124M185 120V133H172"
+    stroke="${rust}" stroke-width="3"/>
+  ${dot(148,93,5,rust)}`;
+}
+
+function target() {
+  return `<path d="M13 75C45 148 93 127 140 59" stroke-dasharray="3 5"/>
+    ${repeat(4, i => `<circle cx="${[24,47,75,105][i]}" cy="${[92,114,118,100][i]}" r="${5+i*5}"
+      fill="${paper}" stroke="${rust}" stroke-width="1.75"/>`)}
+    <circle cx="140" cy="59" r="48" fill="${paper}"/>
+    <circle cx="140" cy="59" r="40" fill="url(#hatch)"/>
+    <circle cx="140" cy="59" r="31" fill="${paper}"/>
+    <circle cx="140" cy="59" r="21" stroke-width="2"/>
+    ${dot(140,59,11,rust)}
+    <path d="M140 59L75 118" stroke="${rust}" stroke-width="2" stroke-dasharray="3 4"/>
+    ${dot(75,118,6,rust)}`;
+}
+
+function notebook() {
+  return `<g transform="translate(100 73) rotate(-13) scale(.94)">
+    <rect x="-60" y="-48" width="125" height="108" rx="5" fill="url(#hatch)"/>
+    <rect x="-65" y="-54" width="125" height="108" rx="4" fill="${paper}"/>
+    ${repeat(9, i => `<circle cx="${i*13-55}" cy="-43" r="2.4" fill="${ink}"/>
+      <path d="M${i*13-55} -43q-6 -20 2 -17" stroke-width="2"/>`)}
+    ${repeat(7, i => path(`M-56 ${i*11-25}H51`, `stroke="${sage}" stroke-width=".7"`))}
+    <path d="M-43 -33V33H46"/>
+    <path d="M-39 -20L-30 4L-22 -6L-13 13L-4 6L6 20L17 14L27 23L40 21" stroke-width="2.5" stroke="${rust}"/>
+    ${dot(40,21,4,rust)}
+  </g>`;
+}
+
+// A new Markdown post without custom artwork gets its own stable contour drawing.
+function study(name: string) {
+  let seed = 0;
+  for (const char of name) seed = (Math.imul(31, seed) + char.charCodeAt(0)) >>> 0;
+  const lobes = 3 + seed % 5, phase = tau * (seed % 997) / 997;
+  const twist = (seed % 311) / 311 - .5;
+  return repeat(14, i => path(line(121, j => {
+    const t = j * tau / 120;
+    const r = 12 + i * 3.25 + (i + 3) * .62 * sin(lobes*t + phase + i*twist);
+    return [100 + 1.27*r*cos(t), 73 + r*sin(t)];
+  }), i === 4 + seed % 9 ? `stroke="${rust}" stroke-width="3"` : ''));
+}
+
 export const plates: Record<string, () => string> = {
+  regions, chair, geodesic, bicycle, target, notebook,
   anatomy, scanner,
   knot, diffusion, primes, overlap, slices, planes, containers, pulse, chain, distill, mirror, pendulum,
 };
@@ -156,6 +265,6 @@ export function drawPlate(name: string) {
     <defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
       <path d="M1 0V4" stroke-width="1"/>
     </pattern></defs>
-    ${plates[name]()}
+    ${name.startsWith('study-') ? study(name) : plates[name]()}
   </svg>`;
 }

@@ -1,9 +1,11 @@
 import type { APIContext } from 'astro';
 import sharp from 'sharp';
 import { drawPlate, plates } from '../../plates';
+import { listPosts } from '../../posts';
 
-export function getStaticPaths() {
-  return Object.keys(plates).flatMap(name => ['svg', 'png'].map(format => ({
+export async function getStaticPaths() {
+  const studies = (await listPosts()).filter(post => !post.entry.data.plate).map(post => post.plate);
+  return [...Object.keys(plates), ...studies].flatMap(name => ['svg', 'png'].map(format => ({
     params: { file: name + '.' + format },
     props: { name, format },
   })));

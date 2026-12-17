@@ -2,6 +2,6 @@
 import Article from '../layouts/Article.astro';
 import { Content, getHeadings } from '../data/notes.md';
 ---
-<Article title="Notes" description="My scratchpad for training models, fitting them into memory, and debugging PyTorch." headings={getHeadings()} notes>
+<Article title="Notes" description="My scratchpad for training models, fitting them into memory, and debugging PyTorch." plate="notebook" headings={getHeadings()} notes>
   <Content/>
 </Article>

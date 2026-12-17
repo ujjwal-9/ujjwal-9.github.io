@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 import { parse } from 'parse5';
@@ -59,7 +60,8 @@ test('published copy and metadata contain no em dashes', () => {
 test('illustrated posts and notes sections include an explanatory figure in the body', () => {
   const notes = read('scratchpad.html').split('<h2').slice(1);
   assert.ok(notes.length >= 3);
-  const illustrated = articles.map(read).filter(html => html.includes('src="/plates/'));
+  // A generated cover also appears on plain text posts without custom illustrations.
+  const illustrated = articles.map(read).filter(html => /src="\/plates\/(?!study-)/.test(html));
   assert.ok(illustrated.length);
   for (const body of [...illustrated, ...notes]) {
     assert.match(body, /<figure[\s>][\s\S]*?<img [^>]*alt="[^"]+"[\s\S]*?<figcaption>/);
@@ -120,6 +122,32 @@ test('each presentation is an illustrated article with one complete PDF download
     const data = readFileSync('dist/' + path);
     assert.equal(data.subarray(0, 5).toString(), '%PDF-');
     assert.match(data.subarray(-32).toString(), /%%EOF/);
+  }
+});
+
+test('each post, presentation and notes page has distinct poster art and a unique preview', async () => {
+  const posters = new Map();
+  const previews = new Map();
+  const archive = [...elements(parse(read('writings.html')))];
+  const attr = (node, name) => node?.attrs.find(a => a.name === name)?.value;
+  for (const file of [...articles, ...talks, 'scratchpad.html']) {
+    const nodes = [...elements(parse(read(file)))];
+    const poster = nodes.find(node => node.tagName === 'img' && attr(node, 'src')?.startsWith('/plates/'));
+    const src = attr(poster, 'src');
+    assert.ok(src, file);
+    const pixels = await sharp('dist' + src).raw().toBuffer();
+    const hash = createHash('sha256').update(pixels).digest('hex');
+    assert.ok(!posters.has(hash), `${file} repeats the poster from ${posters.get(hash)}`);
+    posters.set(hash, file);
+
+    const preview = attr(nodes.find(node => attr(node, 'property') === 'og:image'), 'content');
+    assert.ok(preview, file);
+    assert.ok(!previews.has(preview), `${file} repeats the preview from ${previews.get(preview)}`);
+    previews.set(preview, file);
+    if (file === 'scratchpad.html') continue;
+    const link = archive.find(node => node.tagName === 'a' && attr(node, 'href') === '/' + file.slice(0, -5));
+    assert.ok(link, file);
+    assert.equal(attr([...elements(link)].find(node => node.tagName === 'img'), 'src'), src, file);
   }
 });
 

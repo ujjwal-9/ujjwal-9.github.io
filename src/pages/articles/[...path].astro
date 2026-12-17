@@ -10,11 +10,11 @@ export async function getStaticPaths() {
   }));
 }
 interface Props { post: Post; next: Post }
-const { post: {entry, minutes}, next } = Astro.props;
+const { post: {entry, minutes, plate}, next } = Astro.props;
 const { data } = entry;
 const { Content, headings } = await render(entry);
 ---
-<Article title={data.title} description={data.description} image={data.image_url} plate={data.plate} headings={headings}>
+<Article title={data.title} description={data.description} image={data.image_url} {plate} headings={headings}>
   <div class="byline" slot="byline">
     <a href="/">Ujjwal Upadhyay</a><span>·</span>
     <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
