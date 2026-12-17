@@ -19,7 +19,14 @@ Kahneman calls the quick, automatic mode **System 1** and the slower, more delib
 
 ## Where did that number come from?
 
-In one experiment, people watched a wheel of fortune land on a number before estimating what percentage of UN members were African countries. People who saw a higher number tended to give higher estimates. The wheel had nothing to tell them about the UN, yet its number gave them a starting point. That’s **anchoring**.
+In one experiment, people watched a wheel of fortune land on a number. Was the percentage of UN members that were African countries higher or lower than that number? After making the comparison, each person gave their best estimate.
+
+<figure>
+  <img src="/diagrams/notes/anchoring.svg" width="600" height="302" alt="The group that saw 10 gave a median estimate of 25%. The group that saw 65 gave a median estimate of 45%." loading="lazy">
+  <figcaption>The groups’ median estimates differed by 20 percentage points. Data from <a href="https://doi.org/10.1126/science.185.4157.1124">Tversky and Kahneman’s 1974 study</a>.</figcaption>
+</figure>
+
+The wheel had nothing to tell them about the UN, yet its number gave them a starting point. That’s **anchoring**.
 
 Sometimes the starting point is a memory. Think about how easily you can call to mind footage of a plane crash. If you use ease of recall to estimate how often something happens, a vivid news story can carry an awful lot of weight. Kahneman calls that shortcut the **availability heuristic**.
 

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 346" font-family="Georgia,serif" font-size="21" fill="#303430">
+  <title>From the outer skull to the folded surface of the brain</title>
+  <defs>
+    <pattern id="bone" width="22" height="17" patternUnits="userSpaceOnUse">
+      <path d="M0 2L8 0M8 0L4 10L12 15L20 8L16 2L8 0M4 10L0 9M20 8L22 9M12 15L8 17M16 2H22" stroke="#747d70" fill="none"/>
+    </pattern>
+  </defs>
+  <g stroke="#303430" stroke-width="1.4">
+    <path d="M15 29H257V127H15Z" fill="#e7e2d6"/>
+    <path d="M15 53H257V103H15Z" fill="url(#bone)"/>
+    <path d="M15 127H257V136H15Z" fill="#555b52"/>
+    <path d="M15 137H257V306H15Z" fill="#dee8e4" stroke="none"/>
+    <path d="M15 138H257" stroke="#303430" stroke-width="3"/>
+    <path d="M15 218C17 132 110 132 109 213C108 285 152 285 151 213C150 131 255 131 257 218V306H15Z" fill="#e7e2d6" stroke="none"/>
+    <path d="M15 218C17 132 110 132 109 213C108 285 152 285 151 213C150 131 255 131 257 218" stroke="#a33f1c" stroke-width="4" fill="none"/>
+  </g>
+  <g fill="none" stroke="#53594e" stroke-width="1.3">
+    <path d="M244 41H272L310 19H326M244 78H272L310 57H326M244 114H272L310 95H326"/>
+    <path d="M256 131H326M256 139H272L310 169H326M252 166H260L310 206H326M256 216H266L310 244H326M238 282H326"/>
+  </g>
+  <text x="336" y="26">Outer table</text>
+  <text x="336" y="64">Diploë</text>
+  <text x="336" y="102">Inner table</text>
+  <text x="336" y="138">Dura</text>
+  <text x="336" y="176">Arachnoid</text>
+  <text x="336" y="213">CSF</text>
+  <text x="336" y="251" fill="#a33f1c">Pia</text>
+  <text x="336" y="289">Brain tissue</text>
+  <g font-style="italic" text-anchor="middle">
+    <text x="63" y="215">Gyrus</text>
+    <text x="130" y="333">Sulcus</text>
+    <path d="M130 309V268" stroke="#303430" stroke-dasharray="3 3"/>
+  </g>
+</svg>

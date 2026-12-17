@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 282" font-family="Georgia,serif" font-size="22" fill="#303430">
+  <title>Each rare example receives nine times the weight, giving both classes equal total weight</title>
+  <defs>
+    <pattern id="minority" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M0 0V6" stroke="#a33f1c" stroke-width="3"/>
+    </pattern>
+    <path id="nine" stroke="#faf9f6" stroke-width="2.5" d="M20 0v30M40 0v30M60 0v30M80 0v30M100 0v30M120 0v30M140 0v30M160 0v30"/>
+    <g id="common">
+      <rect width="180" height="30" fill="#747d70"/><use href="#nine"/>
+    </g>
+  </defs>
+  <text x="125" y="32" font-style="italic">Examples</text><text x="377" y="32" font-style="italic">Total weight</text>
+  <text x="18" y="91">Class 0</text><text x="18" y="165">Class 1</text>
+  <use href="#common" x="125" y="68"/><use href="#common" x="377" y="68"/>
+  <g fill="url(#minority)" stroke="#a33f1c">
+    <rect x="125" y="142" width="20" height="30"/><rect x="377" y="142" width="180" height="30"/>
+  </g>
+  <use href="#nine" x="377" y="142"/>
+  <text x="321" y="91">×1</text><text x="321" y="165" fill="#a33f1c">×9</text>
+  <text x="157" y="165" fill="#a33f1c">10</text>
+  <path d="M125 198H325M377 198H577M125 193v10M325 193v10M377 193v10M577 193v10" stroke="#747d70" stroke-width="1.5"/>
+  <g text-anchor="middle">
+    <text x="125" y="228">0</text><text x="325" y="228">100</text>
+    <text x="377" y="228">0</text><text x="577" y="228">100</text>
+    <text x="300" y="270" fill="#a33f1c" font-style="italic">90 × 1 = 10 × 9</text>
+  </g>
+</svg>

@@ -59,7 +59,7 @@ Shrink the picture to a single pixel that’s equally likely to be $-1$ or $+1$.
 
 <figure>
   <img src="/diagrams/essays/noise-level.svg" width="600" height="414" loading="lazy" alt="At a pixel value of 0.5, the density slopes up to the right with noise level 0.4. With noise level 1.25 it slopes up to the left.">
-  <figcaption>Height shows probability density. Each orange arrow marks the direction of the score at the same pixel value.</figcaption>
+  <figcaption>Height shows probability density. The dots mark the same pixel value, 0.5. Follow each curve uphill from its dot. The arrows show direction only.</figcaption>
 </figure>
 
 With a little noise, the right peak is close by. With more noise, the peaks merge and the uphill direction flips. If we gave the network just the noisy pixel, we’d be asking it for two different answers to the same question. We give it the noise level too.

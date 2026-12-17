@@ -44,9 +44,12 @@ A lot depends on whether the other person feels comfortable enough to tell me wh
 
 Would you take a bet on a fair coin if you stood to win \$10 on heads and lose \$10 on tails? What if you could play many times and win \$20 each time it came up heads, while still losing \$10 on tails?
 
-<iframe title="Related video" loading="lazy" src="https://www.youtube-nocookie.com/embed/vBX-KulgJ1o" allowfullscreen></iframe>
+<figure>
+  <img src="/diagrams/notes/fair-coin.svg" width="600" height="255" alt="Both bets lose $10 on tails. Winning $10 on heads gives an average of zero, while winning $20 gives an average gain of $5 per toss." loading="lazy">
+  <figcaption>A fair coin gives each outcome equal weight, so the mean sits halfway between them. See Veritasium’s <a href="https://www.youtube.com/watch?v=vBX-KulgJ1o">Would You Take This Bet?</a></figcaption>
+</figure>
 
-For a fair coin, $P(\text{heads}) = P(\text{tails}) = 0.5$. The first bet has an expected payoff of zero. The second has an expected gain of five dollars per toss.
+For a fair coin, $P(\text{heads}) = P(\text{tails}) = 0.5$. The first bet has an expected payoff of zero. In the second, the extra \$10 on heads adds \$5 to the average payoff per toss. I can still lose \$10 on any single toss.
 
 I have to be careful about what I take away from this example. I changed both the payoff and the number of trials. To isolate the **framing effect**, I’d need to keep the underlying choice the same and change how I describe it, perhaps in terms of gains or losses.
 

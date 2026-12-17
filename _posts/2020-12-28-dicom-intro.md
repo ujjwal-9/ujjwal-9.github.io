@@ -212,33 +212,36 @@ This example uses the linear exact mapping in [DICOM’s windowing definition](h
 
 ## A walk through the OHIF viewer
 
-Here’s how these pieces fit together in the version of OHIF I used. The study list is our starting point.
+In the version of OHIF I used, the **+** button in the study list opens a choice between files and a folder. Once the study appears, open it and select a series. The controls vary across installations, but the hierarchy should look familiar.
 
-![OHIF study list](/assets/img/dicom-intro/ohif-home.png)
+<figure>
+  <img src="/diagrams/dicom/study-list.svg" width="600" height="338" loading="lazy" alt="Select the plus sign to import files or a folder. Open the study, then choose one of its two series.">
+  <figcaption>A simplified view of the upload workflow. Opening the first series gives us 75 slices to scroll through. The other 34 belong to a separate stack.</figcaption>
+</figure>
 
-The plus button on the right opens the study upload.
-
-![Importing a study into OHIF](/assets/img/dicom-intro/ohif-home.gif)
-
-Open a study to see the available series and the images within them.
-
-![A CT study open in the viewer](/assets/img/dicom-intro/ct-scan-view.png)
+Before scrolling, look at the small numbers around the image. A display of **58/75** means we’re on image 58 of the 75 in this stack. **512 × 512** describes the pixel grid within a single image. **W 120 L 40** describes how we’re displaying those pixels.
 
 ### Change the window, then the slice
 
-In the windowing tool, vertical movement changes the level and horizontal movement changes the width. Watch the same slice as the contrast shifts.
+With the [windowing tool](https://docs.ohif.org/user-guide/viewer/toolbar/) selected, drag across the image. In my viewer, vertical movement changes the level and horizontal movement changes the width. Watch the two window numbers change while the image counter stays at 58.
 
-![Adjusting the window level and width](/assets/img/dicom-intro/ohif-change-WL.gif)
+Now leave the window alone and scroll. The image counter moves, and the anatomy changes as we pass through the stack. Try pausing the animation below when the line reaches the eyes. Where do they appear in the axial view?
 
-Now scroll through the series. Each step moves to another image.
-
-![Scrolling through slices of a CT series](/assets/img/dicom-intro/ohif-slice.gif)
+<figure>
+  <video controls playsinline preload="none" width="700" height="420" style="max-width:100%;height:auto" poster="/assets/img/dicom-intro/stack.png" aria-label="An orange line descends through a side view of a head while the matching axial CT slice changes from the top of the skull to the neck." src="/assets/img/dicom-intro/stack.mp4">
+    <a href="/assets/img/dicom-intro/stack.mp4">Download the silent CT walkthrough</a>
+  </video>
+  <figcaption>Follow the orange line on the left to locate the slice on the right. This separate example uses all 113 slices of the University of North Carolina’s public-domain <a href="https://graphics.stanford.edu/data/voldata/">CThead volume</a>.</figcaption>
+</figure>
 
 ### Look across the stack
 
 Multiplanar reconstruction (MPR) uses the spatial relationship between slices to show the volume from a different angle. Starting with axial images, we can reconstruct coronal, sagittal or oblique views.
 
-![Multiplanar reconstruction in OHIF](/assets/img/dicom-intro/ohif-2d-mpr.png)
+<figure>
+  <img src="/assets/img/dicom-intro/ohif-2d-mpr.png" width="700" height="384" loading="lazy" alt="OHIF displays axial, sagittal and coronal CT views side by side, each with a pair of intersecting reference lines.">
+  <figcaption>One point seen three ways in OHIF. The crosshairs mark the same location in each view. The <a href="/articles/20/pydicom-tutorial">pydicom walkthrough</a> shows how to extract the three planes from an array.</figcaption>
+</figure>
 
 The report view displays documents such as a PDF alongside the study.
 

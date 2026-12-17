@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 255" font-family="Georgia,serif" font-size="23" fill="#303430" text-anchor="middle">
+  <title>For a fair coin the expected payoff is halfway between the two outcomes</title>
+  <defs>
+    <g id="tails">
+      <circle r="7"/>
+      <text y="-22">−$10</text>
+      <text y="37" font-style="italic">Tails</text>
+    </g>
+    <path id="mean" d="M0 -12L12 0L0 12L-12 0Z" fill="#b64b29"/>
+  </defs>
+  <!-- The scale is 13 units per dollar, with zero at x = 290. -->
+  <path d="M160 70H420M160 195H550" stroke="#303430" stroke-width="2"/>
+  <path d="M290 119V215" stroke="#747d70" stroke-dasharray="3 5"/>
+  <g font-style="italic">
+    <text x="55" y="78">Bet 1</text>
+    <text x="55" y="203">Bet 2</text>
+    <text x="420" y="107">Heads</text>
+    <text x="550" y="232">Heads</text>
+  </g>
+  <use href="#tails" x="160" y="70"/>
+  <use href="#tails" x="160" y="195"/>
+  <circle cx="420" cy="70" r="7"/>
+  <circle cx="550" cy="195" r="7"/>
+  <text x="420" y="48">+$10</text>
+  <text x="550" y="173">+$20</text>
+  <use href="#mean" x="290" y="70"/>
+  <use href="#mean" x="355" y="195"/>
+  <g fill="#a33f1c" font-size="25">
+    <text x="290" y="43">$0</text>
+    <text x="355" y="168">+$5</text>
+    <text x="290" y="107" font-style="italic">Mean</text>
+    <text x="355" y="232" font-style="italic">Mean</text>
+  </g>
+</svg>

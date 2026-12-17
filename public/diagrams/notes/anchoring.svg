@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 302" font-family="Georgia,serif" font-size="23" fill="#303430" text-anchor="middle">
+  <title>Higher spins of the wheel went with higher estimates of African representation in the UN</title>
+  <defs>
+    <g id="wheel">
+      <circle r="42" fill="#f1eee5" stroke="#303430" stroke-width="1.5"/>
+      <circle r="36" stroke="#747d70" fill="none" stroke-width="7" stroke-dasharray="1.4 4.25"/>
+      <path d="M-8 -51H8L0 -33Z" fill="#b64b29"/>
+    </g>
+  </defs>
+  <text x="86" y="32">Wheel spin</text>
+  <text x="375" y="32">Median estimate</text>
+  <path d="M185 60V248M375 60V184M375 230V248M565 60V248" stroke="#747d70" stroke-dasharray="3 5"/>
+  <g font-size="29">
+    <use href="#wheel" x="86" y="104"/>
+    <text x="86" y="114">10</text>
+    <use href="#wheel" x="86" y="212"/>
+    <text x="86" y="222">65</text>
+  </g>
+  <!-- Both bars start at 0%, with 3.8 units per percentage point. -->
+  <rect x="185" y="89" width="95" height="30" fill="#52594e"/>
+  <rect x="185" y="197" width="171" height="30" fill="#b64b29"/>
+  <g font-size="26" text-anchor="start">
+    <text x="292" y="113">25%</text>
+    <text x="368" y="221" fill="#a33f1c">45%</text>
+  </g>
+  <path d="M185 248H565M185 248v7M375 248v7M565 248v7" stroke="#747d70"/>
+  <text x="185" y="283">0%</text>
+  <text x="375" y="283">50%</text>
+  <text x="565" y="283">100%</text>
+</svg>

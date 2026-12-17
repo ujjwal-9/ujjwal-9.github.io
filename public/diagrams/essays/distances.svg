@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 298" font-family="Georgia,serif" fill="#303430" text-anchor="middle" font-size="22">
+  <title>Swapping the positions of the cup and barrier changes which route is open</title>
+  <defs>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <path d="M1 0V7" stroke="#747d70" stroke-width="2"/>
+    </pattern>
+    <rect id="wall" x="-11" y="-36" width="22" height="72" stroke="#303430" stroke-width="1.6" fill="url(#hatch)"/>
+    <g id="cup" stroke="#303430" fill="#faf9f6" stroke-width="1.7">
+      <path d="M-7 -18C-11 -39 11 -39 7 -18" stroke-width="4"/>
+      <circle r="21"/><circle r="16" fill="#eae7dc" stroke-width="1"/>
+    </g>
+    <g id="start" fill="#eae7dc" stroke="#303430" stroke-width="2">
+      <path d="M-32 -7H-15V7H-32M-15 -7L-1 -28H17V-21H3L-8 -5V5L3 21H17V28H-1L-15 7Z"/>
+      <circle r="4" fill="#303430" stroke="none"/>
+    </g>
+  </defs>
+  <g fill="none">
+    <path d="M50 81H392M50 189H392" stroke="#747d70" stroke-dasharray="4 6"/>
+    <path d="M50 247H392M50 240V254M164 240V254M278 240V254M392 240V254" stroke="#747d70" stroke-width="1.6"/>
+    <path d="M59 81H137m-10 -6 10 6 -10 6M59 189C102 189 97 131 162 131S224 189 254 189H365m-10 -6 10 6 -10 6" stroke="#b64b29" stroke-width="2.6"/>
+  </g>
+  <use href="#start" x="50" y="81"/><use href="#start" x="50" y="189"/>
+  <use href="#cup" x="164" y="81"/><use href="#cup" x="392" y="189"/>
+  <use href="#wall" x="392" y="81"/><use href="#wall" x="164" y="189"/>
+  <text x="50" y="281">0</text><text x="164" y="281">10</text><text x="278" y="281">20</text><text x="392" y="281">30 cm</text>
+  <text x="510" y="75">Straight</text><text x="510" y="183">Detour</text>
+  <g fill="#a33f1c"><text x="510" y="105">−20 cm</text><text x="510" y="213">+20 cm</text></g>
+</svg>

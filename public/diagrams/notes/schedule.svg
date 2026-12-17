@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 318" font-size="22" font-family="Georgia,serif" fill="#303430">
+  <title>Learning rate for the first thirty epochs on a logarithmic scale</title>
+  <text x="18" y="28" font-style="italic">Learning rate (log scale)</text>
+  <g transform="translate(112 75)">
+    <path d="M0 0H450M0 78H450M0 156H450M150 -20V178M300 -20V178" stroke="#cecbbf" stroke-dasharray="5 5"/>
+    <path d="M0 -15V178H450M150 178v7M300 178v7M450 178v7" fill="none" stroke="#747d70" stroke-width="1.6"/>
+    <path d="M0 0H150V78H300V156H450" stroke="#303430" fill="none" stroke-width="3"/>
+    <g stroke="#b64b29" stroke-width="3" fill="#faf9f6">
+      <circle cx="150" r="6"/><circle cx="300" cy="78" r="6"/>
+      <circle cx="150" cy="78" r="6" fill="#b64b29"/><circle cx="300" cy="156" r="6" fill="#b64b29"/>
+    </g>
+    <g text-anchor="end">
+      <text x="-14" y="7">0.001</text><text x="-14" y="85">0.0001</text><text x="-14" y="163">0.00001</text>
+    </g>
+    <g text-anchor="middle">
+      <text y="209">0</text><text x="150" y="209" fill="#a33f1c">10</text><text x="300" y="209" fill="#a33f1c">20</text><text x="450" y="209">30</text>
+      <text x="225" y="238" font-style="italic">Epoch</text>
+      <g fill="#a33f1c" font-style="italic"><text x="74" y="-18">0 to 9</text><text x="225" y="60">10 to 19</text><text x="375" y="138">20 to 29</text></g>
+    </g>
+  </g>
+</svg>

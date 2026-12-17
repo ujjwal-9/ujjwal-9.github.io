@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 304" font-family="Georgia,serif" font-size="22" fill="#303430">
+  <title>One move leads to two possible next states, worth eight or zero</title>
+  <g text-anchor="middle" font-style="italic">
+    <text x="96" y="36">Reward now</text><text x="300" y="36">Probability</text><text x="506" y="36">Next value</text>
+  </g>
+  <path d="M29 51H569" stroke="#c7cabe"/>
+  <g fill="none" stroke="#52574c" stroke-width="2">
+    <path d="M132 130Q182 96 253 96M132 166Q182 200 253 200"/>
+    <path d="M347 96H465m-10 -6 10 6 -10 6M347 200H465m-10 -6 10 6 -10 6"/>
+  </g>
+  <circle cx="96" cy="148" r="37" fill="#eae7dc" stroke="#303430" stroke-width="1.5"/>
+  <circle cx="506" cy="96" r="30" fill="#b64b29"/>
+  <circle cx="506" cy="200" r="30" fill="#faf9f6" stroke="#747d70" stroke-width="1.5"/>
+  <g text-anchor="middle" font-size="26">
+    <text x="96" y="156">+1</text>
+    <text x="300" y="104">75%</text><text x="300" y="208">25%</text>
+    <text x="506" y="104" fill="#fff">8</text><text x="506" y="208">0</text>
+    <path d="M29 248H569" stroke="#c7cabe"/>
+    <text x="300" y="286">1 + 0.9 × (0.75 × 8 + 0.25 × 0) = <tspan fill="#a33f1c">6.4</tspan></text>
+  </g>
+</svg>

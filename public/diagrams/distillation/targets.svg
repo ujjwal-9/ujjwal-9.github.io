@@ -1,28 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 218" fill="none" stroke="#303430" stroke-width="1.5">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 278" fill="#303430" font-family="Georgia,serif" font-size="23">
+  <title>Hard training label and soft teacher target for the same car photograph</title>
   <defs>
-    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
-      <path d="M0 6L6 0" stroke="#b64b29"/>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M0 0V7" stroke="#a74729" stroke-width="3"/>
     </pattern>
-    <g id="axis" stroke="#747d70" stroke-width="1">
-      <path d="M0 0H200M0 54H200M0 108H200" opacity=".4"/>
-      <path d="M0 -10V116M200 -10V116"/>
-    </g>
+    <path id="rails" d="M0 0H162M0 66H162M0 132H162" stroke="#d2d1c7"/>
   </defs>
-  <use href="#axis" x="98" y="67"/>
-  <use href="#axis" x="370" y="67"/>
-  <path d="M98 56H298V78H98Z" fill="#747d70"/>
-  <path d="M370 56H512V78H370ZM370 110H421V132H370ZM370 164H377V186H370Z" stroke="#b64b29" fill="url(#hatch)"/>
-  <g font-family="Georgia,serif" font-size="21" text-anchor="middle" fill="#303430" stroke="none">
-    <text x="198" y="30">Training label</text>
-    <text x="470" y="30">Soft target</text>
-    <g font-style="italic" text-anchor="end">
-      <text x="78" y="73">Car</text>
-      <text x="78" y="127">Truck</text>
-      <text x="78" y="181">Cat</text>
-    </g>
-    <g font-size="18">
-      <text x="98" y="209">0</text><text x="298" y="209">1</text>
-      <text x="370" y="209">0</text><text x="570" y="209">1</text>
+  <g text-anchor="middle" font-size="24" font-style="italic">
+    <text x="194" y="35">Training label</text><text x="460" y="35">Soft target</text>
+  </g>
+  <g transform="translate(90 93)">
+    <use href="#rails"/><use href="#rails" x="263"/>
+    <path d="M0 -15H162V15H0Z" fill="#747d70"/>
+    <!-- softmax([6, 3, 0] / 3), scaled to 162 units -->
+    <path d="M263 -15h107.77v30H263ZM263 51h39.65v30H263ZM263 117h14.58v30H263Z" fill="url(#hatch)" stroke="#a74729" stroke-width="1.5"/>
+    <path d="M0 -28V160M263 -28V160" stroke="#747d70" stroke-width="1.4"/>
+    <g text-anchor="end">
+      <text x="-17" y="7">Car</text><text x="-17" y="73">Truck</text><text x="-17" y="139">Cat</text>
+      <text x="230" y="7">100%</text><text x="230" y="73">0%</text><text x="230" y="139">0%</text>
+      <g fill="#a33f1c">
+        <text x="500" y="7">66.5%</text><text x="500" y="73">24.5%</text><text x="500" y="139">9.0%</text>
+      </g>
     </g>
   </g>
 </svg>

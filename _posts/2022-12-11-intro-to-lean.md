@@ -64,6 +64,11 @@ def addThree : nat → nat := nat.add 3
 
 The first argument stays fixed at 3. Each time we call `addThree`, we supply the second one. The distinction between `#check` and `#eval` matters here. One asks what kind of answer we’ll get. The other computes it.
 
+<figure>
+  <img src="/diagrams/essays/partial.svg" width="600" height="292" loading="lazy" alt="The first input, 3, turns nat.add into a function from natural numbers to natural numbers. The second input, 4, gives the number 7.">
+  <figcaption>Read down the left to follow the calculation. On the right, each input removes one arrow from the type.</figcaption>
+</figure>
+
 ### Types can be arguments too
 
 ```lean

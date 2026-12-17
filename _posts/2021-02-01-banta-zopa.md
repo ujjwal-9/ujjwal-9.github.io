@@ -27,7 +27,7 @@ Now suppose the second sale involves an extra \$100 in shipping. I’d set my mi
 Say the second buyer can spend up to \$2,100. Any price from \$2,000 to \$2,100 could work for both of us. That overlap is the **zone of possible agreement**, or **ZOPA**.
 
 <figure>
-  <img src="/diagrams/agreement.svg" width="600" height="244" alt="The seller accepts $2,000 or more and the buyer pays up to $2,100. Their ranges overlap by $100." loading="lazy">
+  <img src="/diagrams/agreement.svg" width="600" height="336" alt="The seller accepts $2,000 or more and the buyer pays up to $2,100. A sale at $2,040 gives the seller $40 above their minimum and saves the buyer $60." loading="lazy">
   <figcaption>Both sides can accept the shaded range. More on <a href="http://www.successfulnegotiators.com/negotiators-blog/2017/1/16/basic-negotiation-terminology-batna-reservation-value-zopa">negotiation terms from Successful Negotiators</a>.</figcaption>
 </figure>
 

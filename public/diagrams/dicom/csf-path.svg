@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" font-family="Georgia,serif" font-size="21" text-anchor="middle" fill="#303430">
+  <title>The main route of cerebrospinal fluid through the ventricles</title>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0L7 4L0 8L2 4Z" fill="#a33f1c"/>
+    </marker>
+  </defs>
+  <g stroke="#a33f1c" fill="none" stroke-width="2" marker-end="url(#tip)">
+    <path d="M120 59V81Q120 104 143 104H193Q240 104 240 131"/>
+    <path d="M400 59V81Q400 104 377 104H327Q280 104 280 131"/>
+    <path d="M260 174V238"/>
+    <path d="M260 281V345"/>
+  </g>
+  <g font-style="italic" fill="#a33f1c">
+    <text x="260" y="89">Foramina of Monro</text>
+    <text x="278" y="212" text-anchor="start">Cerebral aqueduct</text>
+    <text x="278" y="318" text-anchor="start">Three openings</text>
+  </g>
+  <g stroke="#747d70" stroke-width="1.4" fill="#e8eee9">
+    <rect x="5" y="13" width="230" height="46" rx="23"/>
+    <rect x="285" y="13" width="230" height="46" rx="23"/>
+    <rect x="165" y="134" width="190" height="40" rx="20"/>
+    <rect x="165" y="241" width="190" height="40" rx="20"/>
+    <rect x="122" y="348" width="276" height="42" rx="21"/>
+  </g>
+  <text x="120" y="43">Right lateral ventricle</text>
+  <text x="400" y="43">Left lateral ventricle</text>
+  <text x="260" y="161">Third ventricle</text>
+  <text x="260" y="268">Fourth ventricle</text>
+  <text x="260" y="376">Subarachnoid space</text>
+</svg>

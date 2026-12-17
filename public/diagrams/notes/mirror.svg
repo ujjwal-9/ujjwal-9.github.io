@@ -5,20 +5,20 @@
     <circle cx="63" cy="37" r="8"/><circle cx="63" cy="112" r="8" stroke="#b64b29" fill="#b64b29"/>
     <circle cx="63" cy="245" r="8"/>
   </g>
-  <g font-size="20" fill="#a33f1c" font-style="italic">
+  <g font-size="23" fill="#a33f1c" font-style="italic">
     <text x="104" y="43">Request</text><text x="104" y="118">Mirror</text>
     <text x="104" y="182">Pause</text><text x="104" y="251">Reason</text>
   </g>
   <text x="222" y="44">I need <tspan fill="#a33f1c" font-style="italic">two copies.</tspan></text>
-  <path d="M286 54C286 83 247 73 247 91" fill="none" stroke="#b64b29" stroke-width="1.5"/>
-  <path d="M243 88L247 99L251 88Z" fill="#b64b29"/>
+  <path d="M330 54C330 83 270 73 270 91" fill="none" stroke="#b64b29" stroke-width="1.5"/>
+  <path d="M266 88L270 99L274 88Z" fill="#b64b29"/>
   <text x="222" y="119" fill="#a33f1c" font-style="italic">Two copies?</text>
   <path stroke="#747d70" stroke-dasharray="2 6" d="M225 176H427"/>
   <g fill="#747d70">
     <circle cx="225" cy="176" r="3"/><circle cx="292" cy="176" r="3"/>
     <circle cx="359" cy="176" r="3"/><circle cx="426" cy="176" r="3"/>
   </g>
-  <text x="446" y="182" font-size="19" fill="#52594e">3 seconds</text>
+  <text x="446" y="182" font-size="23" fill="#52594e">3 seconds</text>
   <text x="222" y="237">One for the office,</text>
   <text x="222" y="266">one for the customer.</text>
 </svg>

@@ -96,6 +96,11 @@ $$
 
 Here $R(s,a)$ is the expected immediate reward. The sum weights each possible next state’s value by its transition probability, and the discount factor $\gamma$ determines how much future rewards count. With partial observations, we can apply the same idea to transitions between beliefs.
 
+<figure>
+  <img src="/diagrams/essays/bellman.svg" width="600" height="304" loading="lazy" alt="One action earns a point now. The next state has value eight with probability 75% and zero otherwise. With a discount of 0.9 the action is worth 6.4 points.">
+  <figcaption>The average next value is six. Discount it by 0.9 and add the point we earn now. We’d repeat this calculation for each available move and take the largest result.</figcaption>
+</figure>
+
 Imagine a car approaching a crossing in fog. A pedestrian was visible a moment ago and has just disappeared from view. In an idealized system with perfect sensors, the current state would tell us where that person is. In fog, the previous glimpse still matters.
 
 That’s a useful test for any proposed state. Can two histories lead to the same snapshot and still call for different decisions? If so, look for what the snapshot left out.

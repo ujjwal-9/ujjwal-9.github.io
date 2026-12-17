@@ -29,6 +29,32 @@ test('illustrated posts and notes sections include an explanatory figure in the 
   }
 });
 
+test('article and note figures have readable alternatives and correctly sized local images', async () => {
+  for (const file of [...articles, 'scratchpad.html']) {
+    for (const figure of elements(parse(read(file)))) {
+      if (figure.tagName !== 'figure') continue;
+      const nodes = [...elements(figure)];
+      for (const media of nodes.filter(node => ['img', 'video'].includes(node.tagName))) {
+        const attrs = Object.fromEntries(media.attrs.map(a => [a.name, a.value]));
+        const label = file + ' ' + attrs.src;
+        assert.ok(nodes.some(node => node.tagName === 'figcaption'), label);
+        if (media.tagName === 'video') {
+          assert.ok(attrs['aria-label']?.trim() && 'controls' in attrs, label);
+          if (attrs.poster?.startsWith('/')) assert.ok(files.has(attrs.poster.slice(1)), label);
+          continue;
+        }
+        assert.ok(attrs.alt?.trim(), label);
+        if (!attrs.src.startsWith('/')) continue;
+        const { width, height } = await sharp('dist' + attrs.src).metadata();
+        // Explicit dimensions reserve space while lazy images load. Allow rounding.
+        if (attrs.width && attrs.height) {
+          assert.ok(Math.abs(attrs.width * height / width - attrs.height) < 2, label);
+        }
+      }
+    }
+  }
+});
+
 test('each presentation is an illustrated article with one complete PDF download', () => {
   const pdfs = [...files].filter(file => file.startsWith('assets/pdf/') && file.endsWith('.pdf'));
   assert.ok(talks.length);

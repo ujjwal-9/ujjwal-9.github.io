@@ -125,16 +125,28 @@ for ax, (name, section, aspect) in zip(axes, views):
 plt.show()
 ```
 
-<figure>
-  <img src="/assets/img/pydicom-tutorial/mpr.png" alt="Axial, sagittal and coronal sections through a CT scan">
-  <figcaption>Three views of the same volume.</figcaption>
-</figure>
+Try the same indexing on a second example. The University of North Carolina’s public-domain [CThead volume](https://graphics.stanford.edu/data/voldata/) has 113 slices of 256 × 256 pixels. The slices are twice as far apart as the pixels within each slice. Here the two vertical views need an aspect ratio of 2. The crosshairs mark the same array element, `[56, 128, 128]`, in each view.
 
-These are array cross-sections for the sample series. Their orientation follows the stored order. A viewer that labels patient directions needs to account for the image orientation as well.
+<div class="comparison">
+  <figure>
+    <img src="/assets/img/pydicom-tutorial/axial.png" width="512" height="512" loading="lazy" alt="Horizontal CT section through the head at slice index 56. The crosshairs meet at row 128 and column 128.">
+    <figcaption>Axial · <code>[56, :, :]</code></figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/img/pydicom-tutorial/sagittal.png" width="512" height="512" loading="lazy" alt="Side section at column 128. The horizontal line marks slice 56 and the vertical line marks row 128.">
+    <figcaption>Sagittal · <code>[:, :, 128]</code></figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/img/pydicom-tutorial/coronal.png" width="512" height="512" loading="lazy" alt="Frontal section at row 128. The horizontal line marks slice 56 and the vertical line marks column 128.">
+    <figcaption>Coronal · <code>[:, 128, :]</code></figcaption>
+  </figure>
+</div>
+
+The archive supplies raw values, so this example illustrates geometry only. In a DICOM series, the array follows the stored order. A viewer that labels patient directions needs to account for the image orientation as well.
 
 ## Change the contrast without touching the data
 
-Pick the middle slice again. We’ll use its window center and width to set the grayscale limits in Matplotlib. This example assumes a single pair of window values.
+Back in our DICOM series, pick the middle slice again. We’ll use its window center and width to set the grayscale limits in Matplotlib. This example assumes a single pair of window values.
 
 ```python
 middle = n_slices // 2
@@ -148,15 +160,16 @@ plt.imshow(hu_pixels, cmap='gray', vmin=vmin, vmax=vmax)
 plt.show()
 ```
 
-<figure>
-  <img src="/assets/img/pydicom-tutorial/windowing-org.png" alt="The full intensity range." loading="lazy">
-  <figcaption>The full intensity range.</figcaption>
-</figure>
-
-<figure>
-  <img src="/assets/img/pydicom-tutorial/windowing-new.png" alt="The same slice with a narrower display window." loading="lazy">
-  <figcaption>The same slice with a narrower display window.</figcaption>
-</figure>
+<div class="comparison">
+  <figure>
+    <img src="/assets/img/pydicom-tutorial/windowing-org.png" width="463" height="463" alt="The skull stands out against a nearly uniform gray interior when the full range is displayed." loading="lazy">
+    <figcaption>Full range. The skull stands out.</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/img/pydicom-tutorial/windowing-new.png" width="461" height="460" alt="The same slice with a narrower window reveals dark central ventricles and differences in the surrounding tissue." loading="lazy">
+    <figcaption>Narrow window. Find the dark ventricles.</figcaption>
+  </figure>
+</div>
 
 Try changing only `width`. A narrower window makes small differences near the center easier to see, while more distant values become black or white. Take two points at 30 and 40 HU. In the brain preset below they span 10/70 of the display range, about 14%. In the bone preset the same gap takes up just 10/2,000, or 0.5%. That helps explain why a small tissue difference can disappear when you switch windows.
 

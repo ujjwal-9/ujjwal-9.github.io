@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 534 472" font-family="Georgia,serif" font-size="21" fill="#303430">
+  <title>How a collection changes shape depending on the layer it occupies</title>
+  <defs>
+    <pattern id="bone" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <path d="M0 0V5" stroke="#747d70" stroke-width="1.6"/>
+    </pattern>
+    <path id="skull" d="M10 65Q147 -20 284 65V80Q147 -5 10 80Z" fill="url(#bone)" stroke="#303430"/>
+    <path id="cortex" d="M10 99C23 75 66 47 77 78S99 99 94 74C90 49 145 39 154 65S175 93 171 64C167 43 216 57 214 80S227 98 230 81C234 63 260 81 284 99V135H10Z"/>
+    <path id="pia" d="M10 99C23 75 66 47 77 78S99 99 94 74C90 49 145 39 154 65S175 93 171 64C167 43 216 57 214 80S227 98 230 81C234 63 260 81 284 99" fill="none" stroke="#303430" stroke-width="1.5"/>
+  </defs>
+  <g transform="translate(0 0)">
+    <use href="#skull"/>
+    <path d="M66 52Q147 24 228 52Q147 99 66 52Z" fill="#b64b29"/>
+    <path d="M10 83Q38 65 66 55Q147 102 228 55Q256 65 284 83" fill="none" stroke="#303430" stroke-width="3"/>
+    <path d="M10 88Q38 70 66 60Q147 107 228 60Q256 70 284 88V135H10Z" fill="#dee8e4" stroke="#303430"/>
+    <path d="M10 98Q58 61 82 78C98 87 82 115 96 115S99 83 118 89Q140 94 153 93C168 92 153 119 168 119S171 88 184 86Q231 65 284 99V136H10Z" fill="#e7e2d6" stroke="#303430"/>
+    <text x="310" y="54" fill="#a33f1c" font-size="24">Epidural</text>
+    <text x="310" y="87">A lens between</text>
+    <text x="310" y="113">skull and dura</text>
+  </g>
+  <path d="M10 159H524M10 313H524" stroke="#747d70" opacity=".45"/>
+  <g transform="translate(0 154)">
+    <use href="#skull"/>
+    <path d="M10 83Q147 -2 284 83" fill="none" stroke="#303430" stroke-width="3"/>
+    <path d="M10 85Q147 0 284 85Q147 69 10 85" fill="#b64b29"/>
+    <path d="M10 86Q147 70 284 86V135H10Z" fill="#dee8e4" stroke="#303430"/>
+    <path d="M10 103C32 86 77 80 80 99S97 123 99 104C101 81 151 80 153 96S171 119 172 101C172 77 214 83 218 101S232 116 235 101C238 88 264 88 284 103V136H10Z" fill="#e7e2d6" stroke="#303430"/>
+    <text x="310" y="54" fill="#a33f1c" font-size="24">Subdural</text>
+    <text x="310" y="87">A crescent beneath</text>
+    <text x="310" y="113">the dura</text>
+  </g>
+  <g transform="translate(0 308)">
+    <use href="#skull"/>
+    <path d="M10 83Q147 -2 284 83" fill="none" stroke="#303430" stroke-width="3"/>
+    <path d="M10 88Q147 3 284 88V135H10Z" fill="#b64b29" stroke="#303430"/>
+    <use href="#cortex" fill="#e7e2d6"/>
+    <use href="#pia"/>
+    <text x="310" y="54" fill="#a33f1c" font-size="24">Subarachnoid</text>
+    <text x="310" y="87">Blood follows the</text>
+    <text x="310" y="113">folds of the brain</text>
+  </g>
+</svg>

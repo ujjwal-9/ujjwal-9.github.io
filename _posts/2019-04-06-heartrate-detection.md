@@ -19,15 +19,15 @@ You can feel a pulse at the wrist, along the radial artery, or at the neck, alon
 For each frame, average the red, green and blue values across the forehead patch. Plot each average against time. I focused on red and green because the blue channel looked noisier in this setup.
 
 <figure>
-  <img src="/diagrams/pulse/trace.svg" width="600" height="244" loading="lazy" alt="The solid green trace and dashed red trace rise and fall together, with larger swings in green.">
-  <figcaption>Figure 1. A sketch of the average red and green intensity across the forehead patch.</figcaption>
+  <img src="/diagrams/pulse/trace.svg" width="600" height="308" loading="lazy" alt="Both synthetic traces repeat nine times in ten seconds. The dashed red trace has 40% of the amplitude of the solid green one.">
+  <figcaption>Figure 1. A synthetic example in arbitrary units. Subtracting each channel’s mean lets us compare how much its intensity changes over ten seconds.</figcaption>
 </figure>
 
 To see which rhythms stand out, take a **Fourier transform** of each trace.
 
 <figure>
-  <img src="/diagrams/pulse/spectrum.svg" width="600" height="244" loading="lazy" alt="A frequency spectrum with one prominent peak at 0.9 Hz.">
-  <figcaption>Figure 2. In this example, the peak at 0.9 Hz suggests a pulse of 54 beats per minute.</figcaption>
+  <img src="/diagrams/pulse/spectrum.svg" width="600" height="308" loading="lazy" alt="The green signal has amplitude 1 at 0.9 Hz and 0.2 at 1.8 Hz.">
+  <figcaption>Figure 2. The green trace repeats at 0.9 Hz, or 54 cycles a minute. The smaller peak at twice that frequency helps give each cycle its asymmetric shape.</figcaption>
 </figure>
 
 A Fourier transform breaks a [function of time](https://en.wikipedia.org/wiki/Function_(mathematics)) into frequencies. Each frequency gets a [complex number](https://en.wikipedia.org/wiki/Complex_number). Its magnitude tells us how strong that component is, and its [argument](https://en.wikipedia.org/wiki/Complex_argument) gives the [phase offset](https://en.wikipedia.org/wiki/Phase_offset).
@@ -135,10 +135,10 @@ Add $\alpha B(x,t)$ to the original frame and the displacement term grows by a f
 
 <figure>
   <img src="/diagrams/pulse/filters.svg" width="600" height="438" loading="lazy" alt="Two ideal filters with rectangular passbands, a Butterworth response and a second-order IIR response with a broad tail.">
-  <figcaption>Figure 6. Approximate filter responses from <a href="https://people.csail.mit.edu/mrub/papers/vidmag.pdf">Wu and colleagues</a> for a face (a), a guitar (b), a subway (c) and pulse detection (d). The two ideal filters use a discrete cosine transform. <a href="https://cdn-images-1.medium.com/max/2000/1*ET0w7uEXFCneh4BMRVdkgQ.png">Original plots</a>.</figcaption>
+  <figcaption>Figure 6. Approximate filter responses from <a href="https://people.csail.mit.edu/mrub/papers/vidmag.pdf">Wu and colleagues</a> for a face (a), a guitar (b), a subway (c) and pulse detection (d). The horizontal scale changes between panels. The first panel zooms in on the narrow band around 0.9 Hz.</figcaption>
 </figure>
 
-The ideal filters in the figure have sharp cutoffs. For real-time processing, we used a second-order Butterworth infinite impulse response (IIR) filter, whose response is broader.
+The two ideal filters use a discrete cosine transform and have sharp cutoffs. For real-time processing, we used a second-order Butterworth infinite impulse response (IIR) filter, whose response is broader.
 
 In the paper’s face example, the authors set the gain to zero at the two finest spatial levels to suppress noise. They passed the remaining signal through an ideal 0.83–1 Hz filter, roughly 50–60 beats per minute, and applied a large gain of $\alpha \approx 100$. A spatial wavelength cutoff of $\lambda_c \approx 1000$ let them attenuate or suppress amplification of finer detail. They then added the result back to the video.
 

@@ -205,6 +205,11 @@ For a closer replay I’d also save any scheduler, loss scaler, sampler position
 
 The easiest place to catch an off-by-one error is the last epoch before the change and the first one after it. With zero-based epochs this schedule drops the rate at 10 and 20.
 
+<figure>
+  <img src="/diagrams/notes/schedule.svg" width="600" height="318" loading="lazy" alt="The learning rate is 0.001 through epoch 9, 0.0001 from 10 through 19 and 0.00001 from epoch 20 onward.">
+  <figcaption>Each step down divides the rate by ten. At a boundary, the filled dot shows the rate to use for that epoch.</figcaption>
+</figure>
+
 ```python
 def learning_rate(epoch):
     return 1e-3 if epoch < 10 else 1e-4 if epoch < 20 else 1e-5
@@ -263,6 +268,11 @@ During training, I clip after `backward()` and before the optimizer step. If I u
 
 Suppose my training set has 90 examples of class zero and 10 of class one. A weight of nine for each rare example gives both groups the same total weight across the dataset. I’d check recall and false positives separately on a held-out set.
 
+<figure>
+  <img src="/diagrams/notes/weighting.svg" width="600" height="282" loading="lazy" alt="There are nine times as many examples of class zero. Giving each class-one example a weight of nine makes both class weights sum to 90.">
+  <figcaption>Each block represents ten examples on the left or ten units of weight on the right. The two classes can still contribute different amounts to the loss because predictions vary.</figcaption>
+</figure>
+
 ```python
 weights = torch.tensor([1.0, 9.0], device=device)
 loss_fn = nn.CrossEntropyLoss(weight=weights)
@@ -292,8 +302,8 @@ loader = DataLoader(dataset, batch_size=32, shuffle=True,
 I expect four input examples to become four rows of 16 features before the final classifier. A forward hook lets me check that assumption without changing the model.
 
 <figure>
-  <img src="/diagrams/notes/hooks.svg" alt="Four examples enter with eight features each. A hook sees the first layer’s four by sixteen output while the classifier produces four pairs of scores." width="600" height="260" loading="lazy">
-  <figcaption>The hook observes the first layer. The rest of the model continues with the same features.</figcaption>
+  <img src="/diagrams/notes/hooks.svg" alt="Four examples enter with eight features each. A hook sees the first layer’s four by sixteen output while the classifier produces four pairs of scores." width="600" height="290" loading="lazy">
+  <figcaption>The highlighted row holds the first example’s 16 features. The hook sees all four rows, and the classifier produces two scores for each.</figcaption>
 </figure>
 
 ```python

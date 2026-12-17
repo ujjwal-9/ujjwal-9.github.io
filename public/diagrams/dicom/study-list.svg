@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 338" fill="#303430" font-family="Georgia,serif" font-size="22">
+  <title>Import a CT study, then choose a series</title>
+  <desc>The plus button in the study list brings up file and folder choices. Open the imported study and select a series to view its slices.</desc>
+  <g stroke-width="1.5" stroke="#747d70" fill="none">
+    <rect x="14" y="14" width="572" height="118"/>
+    <path d="M14 64H586" />
+    <path d="M14 213H586V325H14Z" />
+    <path d="M14 213H586V260H14Z" fill="#eae7dc"/>
+  </g>
+  <text x="36" y="47">Study list</text>
+  <g fill="none" stroke="#b64b29" stroke-width="2">
+    <circle cx="550" cy="39" r="16"/><path d="M541 39H559M550 30V48"/>
+    <path d="M550 55V98H498M506 91L498 98 506 105"/>
+    <path d="M300 132V200M293 192L300 200 307 192"/>
+  </g>
+  <g fill="#b64b29" fill-opacity=".055" stroke="#b64b29" stroke-width="1.4">
+    <rect x="32" y="78" width="206" height="40"/>
+    <rect x="253" y="78" width="227" height="40"/>
+    <path d="M32 272H285V313H32Z"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="135" y="105">File upload</text><text x="366" y="105">Folder upload</text>
+    <text x="158" y="300" fill="#994122">Series 1 · 75 slices</text>
+    <text x="437" y="300">Series 2 · 34 slices</text>
+  </g>
+  <text x="317" y="175" fill="#994122" font-style="italic">Open study</text>
+  <text x="36" y="245">Head CT</text>
+  <text x="557" y="245" text-anchor="end">2 series</text>
+</svg>

@@ -1,13 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 244" fill="none">
-  <path d="M42 80H568 M42 140H568" stroke="#e1ded3" stroke-dasharray="4 5"/>
-  <path d="M42 46V200H568m-8-5 8 5-8 5" stroke="#747d70" stroke-width="1.4"/>
-  <path d="M133 176C149 160 154 75 170 47C187 80 193 157 218 179V199H133Z" fill="#b64b29" opacity=".12"/>
-  <path d="M42 193l16-8 12 5 12-9 14 5 12-10Q120 188 133 176C149 160 154 75 170 47C187 80 193 157 218 179L237 169 256 181 266 175 282 181 301 172Q318 186 362 178L375 187 400 177 405 182 442 170 448 181 461 185 477 176 490 184 502 179 518 186 532 176 546 184 560 178" stroke="#303430" stroke-width="2.6" stroke-linejoin="round"/>
-  <path d="M170 200V47H203" stroke="#b64b29" stroke-dasharray="5 4" stroke-width="1.6"/>
-  <circle cx="170" cy="47" r="5" fill="#b64b29"/>
-  <g font-family="Georgia,serif" font-size="19" fill="#303430">
-    <text x="42" y="26" font-style="italic">Magnitude</text>
-    <text x="568" y="228" font-style="italic" text-anchor="end">Frequency</text>
-    <text x="211" y="53" fill="#a74729">0.9 Hz · 54 bpm</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 308" fill="#303430" font-family="Georgia,serif" font-size="22">
+  <title>One-sided amplitude spectrum of the synthetic green signal</title>
+  <text x="18" y="28" font-style="italic">Amplitude (a.u.)</text>
+  <g transform="translate(65 237)">
+    <path d="M0 -174H504M0 -87H504M168 -185V0M336 -185V0M504 -185V0" stroke="#d2d1c7" stroke-dasharray="4 5"/>
+    <path d="M0 -189V0H504" fill="none" stroke="#747d70"/>
+    <g text-anchor="end"><text x="-12" y="-167">1</text><text x="-12" y="-80">0.5</text><text x="-12" y="7">0</text></g>
+    <g text-anchor="middle">
+      <text y="31">0</text><text x="168" y="31">1</text><text x="336" y="31">2</text><text x="504" y="31">3</text>
+      <text x="252" y="64" font-style="italic">Frequency (Hz)</text>
+    </g>
+    <path d="M151.2 0V-174M302.4 0V-34.8" stroke="#315c4c" stroke-width="4"/>
+    <circle cx="151.2" cy="-174" r="7" fill="#b64b29"/>
+    <circle cx="302.4" cy="-34.8" r="6" fill="#315c4c"/>
+    <path d="M162 -174H200M302.4 -47V-65H347" fill="none" stroke="#747d70" stroke-width="1.6"/>
+    <text x="211" y="-167" fill="#a33f1c" font-size="25">0.9 Hz · 54 bpm</text>
+    <text x="211" y="-136" font-style="italic">Fundamental</text>
+    <text x="357" y="-58">1.8 Hz</text>
+    <text x="357" y="-27" font-style="italic">2nd harmonic</text>
   </g>
 </svg>

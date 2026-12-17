@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 276" fill="#303430" font-family="Georgia,serif" font-size="23" text-anchor="middle">
+  <title>Two paths to the same files</title>
+  <desc>The host's images folder and the container path /app/images refer to one directory. Both can read test.png and see out.png.</desc>
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+      <path d="M0 0V5" stroke="#747d70" stroke-width="1.5"/>
+    </pattern>
+    <g id="file" fill="#faf9f6" stroke="#303430" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M0 0H20L30 10V37H0ZM20 0V10H30"/>
+      <path d="M4 31L13 16L18 24L21 21L26 31Z" fill="url(#hatch)"/>
+    </g>
+  </defs>
+  <path d="M14 52H268V101H14ZM332 52H586V101H332Z" fill="#eae7dc" stroke="#747d70" stroke-width="1.4"/>
+  <text x="141" y="33">Host</text><text x="459" y="33">Container</text>
+  <g font-family="monospace" font-size="21">
+    <text x="141" y="84">./images</text><text x="459" y="84">/app/images</text>
+  </g>
+  <path d="M141 101V133H459V101M300 133V179" stroke="#b64b29" stroke-width="2" fill="none"/>
+  <circle cx="300" cy="133" r="4" fill="#b64b29"/>
+  <path d="M86 166H202L218 179H514V261H86Z" fill="#b64b29" fill-opacity=".045" stroke="#b64b29" stroke-width="1.5"/>
+  <use href="#file" x="136" y="202"/><use href="#file" x="323" y="202"/>
+  <text x="231" y="228">test.png</text><text x="419" y="228">out.png</text>
+</svg>

@@ -1,12 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 244" fill="none">
-  <path d="M42 80H568 M42 140H568" stroke="#e1ded3" stroke-dasharray="4 5"/>
-  <path d="M42 46V200H568m-8-5 8 5-8 5" stroke="#747d70" stroke-width="1.4"/>
-  <path d="M42 109C81 91 106 64 152 64S228 178 296 178 396 44 458 44 527 122 568 174" stroke="#526d58" stroke-width="3.5"/>
-  <path d="M42 115C74 115 97 103 145 103S243 135 301 135 400 104 452 104 528 118 568 136" stroke="#b64b29" stroke-width="3.5" stroke-dasharray="10 4"/>
-  <g font-family="Georgia,serif" font-size="19" fill="#303430">
-    <text x="42" y="26" font-style="italic">Mean intensity</text>
-    <text x="568" y="228" font-style="italic" text-anchor="end">Time</text>
-    <text x="183" y="58" fill="#526d58">Green</text>
-    <text x="445" y="133" fill="#a74729">Red</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 308" font-family="Georgia,serif" font-size="22" fill="#303430">
+  <title>Two synthetic signals with a shared rhythm</title>
+  <defs>
+    <!-- One period of sin(phase) + 0.2 sin(2 phase), sampled every 10 degrees. -->
+    <path id="period" vector-effect="non-scaling-stroke" d="M0 0 L1.56 -20.82 3.11 -40.47 4.67 -57.9 6.22 -72.22 7.78 -82.82 9.33 -89.37 10.89 -91.87 12.44 -90.58 14 -86 15.56 -78.81 17.11 -69.76 18.67 -59.58 20.22 -48.94 21.78 -38.34 23.33 -28.1 24.89 -18.36 26.44 -9.05 28 0 29.56 9.05 31.11 18.36 32.67 28.1 34.22 38.34 35.78 48.94 37.33 59.58 38.89 69.76 40.44 78.81 42 86 43.56 90.58 45.11 91.87 46.67 89.37 48.22 82.82 49.78 72.22 51.33 57.9 52.89 40.47 54.44 20.82 56 0"/>
+    <g id="three"><use href="#period"/><use href="#period" x="56"/><use href="#period" x="112"/></g>
+    <g id="wave" fill="none" stroke-width="2.7">
+      <use href="#three"/><use href="#three" x="168"/><use href="#three" x="336"/>
+    </g>
+  </defs>
+  <text x="18" y="28" font-style="italic">Change from mean (a.u.)</text>
+  <g transform="translate(65 154)">
+    <path stroke="#d2d1c7" stroke-dasharray="4 5" d="M0 -86H504M0 86H504M126 -96V96M252 -96V96M378 -96V96M504 -96V96"/>
+    <path stroke="#747d70" d="M0 -96V96H504M0 0H504" fill="none"/>
+    <g text-anchor="end"><text x="-12" y="-79">1</text><text x="-12" y="7">0</text><text x="-12" y="93">−1</text></g>
+    <use href="#wave" stroke="#315c4c"/>
+    <use href="#wave" stroke="#b64b29" transform="scale(1 .4)" stroke-dasharray="6 4"/>
+    <g text-anchor="middle">
+      <text y="125">0</text><text x="126" y="125">2.5</text><text x="252" y="125">5</text><text x="378" y="125">7.5</text><text x="504" y="125">10</text>
+      <text x="252" y="151" font-style="italic">Time (s)</text>
+    </g>
   </g>
+  <path stroke="#315c4c" stroke-width="3" d="M326 21h42"/><text x="377" y="28">Green</text>
+  <path stroke="#b64b29" stroke-width="3" d="M465 21h42" stroke-dasharray="6 4"/><text x="518" y="28">Red</text>
 </svg>

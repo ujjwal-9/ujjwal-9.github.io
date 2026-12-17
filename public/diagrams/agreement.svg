@@ -1,21 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 244" font-family="Georgia,serif" font-size="20" fill="#303430">
-  <title>Possible prices for the hardware sale</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 336" font-family="Georgia,serif" font-size="23" fill="#303430">
+  <title>A $2,040 sale divides the $100 bargaining range into $40 for the seller and $60 for the buyer</title>
   <defs>
-    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-      <path d="M1 0V5" stroke="#b64b29" opacity=".5"/>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M1 0V6" stroke="#b64b29" stroke-width="2" opacity=".6"/>
     </pattern>
   </defs>
-  <rect x="225" y="46" width="150" height="141" fill="url(#hatch)"/>
-  <path d="M225 46V187M375 46V187" stroke="#b64b29"/>
-  <text x="300" y="29" fill="#a33f1c" text-anchor="middle" font-style="italic" font-size="23">Room for a deal</text>
-  <text x="33" y="90">Seller’s minimum</text>
-  <text x="567" y="151" text-anchor="end">Buyer’s limit</text>
-  <path d="M225 83H556M375 144H44" stroke="#303430" stroke-width="2"/>
-  <path d="M550 77L567 83L550 89ZM50 138L33 144L50 150Z"/>
-  <circle cx="225" cy="83" r="6" fill="#b64b29"/><circle cx="375" cy="144" r="6" fill="#b64b29"/>
-  <path stroke="#747d70" d="M32 187H568M75 187V196M225 187V196M375 187V196M525 187V196"/>
+  <text x="300" y="31" text-anchor="middle" font-style="italic">$100 of room for a deal</text>
+  <rect x="200" y="53" width="200" height="125" fill="url(#hatch)"/>
+  <path d="M200 53V178M400 53V178" stroke="#b64b29"/>
+  <text x="25" y="94">Seller’s floor</text>
+  <text x="575" y="152" text-anchor="end">Buyer’s limit</text>
+  <path d="M200 86H556M400 144H44" stroke="#303430" stroke-width="2"/>
+  <path d="M550 80L567 86L550 92ZM50 138L33 144L50 150Z"/>
+  <circle cx="200" cy="86" r="6" fill="#b64b29"/><circle cx="400" cy="144" r="6" fill="#b64b29"/>
+  <path stroke="#747d70" d="M32 178H568M200 178v8M400 178v8"/>
   <g text-anchor="middle">
-    <text x="75" y="222">$1,900</text><text x="225" y="222">$2,000</text>
-    <text x="375" y="222">$2,100</text><text x="525" y="222">$2,200</text>
+    <text x="200" y="214">$2,000</text>
+    <text x="400" y="214">$2,100</text>
+    <path d="M280 53V238" stroke="#a33f1c" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="280" y="269" fill="#a33f1c">Sale at $2,040</text>
+    <path d="M200 228v10h80" fill="none" stroke="#52594e" stroke-width="3"/>
+    <path d="M280 238h120v-10" fill="none" stroke="#b64b29" stroke-width="3"/>
+    <path d="M190 239Q150 239 150 284M410 239Q450 239 450 284" fill="none" stroke="#747d70" stroke-dasharray="3 4"/>
+    <text x="150" y="314">Seller gains $40</text>
+    <text x="450" y="314" fill="#a33f1c">Buyer saves $60</text>
   </g>
 </svg>

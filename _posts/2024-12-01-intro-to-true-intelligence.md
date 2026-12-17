@@ -38,10 +38,10 @@ Each $g_i$ picks out a feature. The function $f$ combines the evidence into a de
 
 Suppose the gripper, cup and barrier all lie along a straight line. I’ll measure distance from the gripper along that line.
 
-| Cup | Barrier | What the robot needs to do |
-| --- | --- | --- |
-| 10 cm | 30 cm | Reach straight ahead |
-| 30 cm | 10 cm | Go around the barrier |
+<figure>
+  <img src="/diagrams/essays/distances.svg" width="600" height="298" loading="lazy" alt="The gripper can reach the cup at 10 cm directly when the barrier is at 30 cm. Swap them and it has to go around the barrier.">
+  <figcaption>Measure from the gripper to the cup and subtract the distance to the barrier. A negative result puts the cup closer. A positive result puts the barrier in the way.</figcaption>
+</figure>
 
 Both scenes give me a count of one cup and one barrier. Even adding up the distances gives me 40 cm twice. But if one feature records the distance to the cup and another records the *negative* distance to the barrier, their sum changes from $-20$ to $+20$ cm. The sign alone tells me which object comes first.
 

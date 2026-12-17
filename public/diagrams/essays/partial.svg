@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 292" fill="#303430" font-family="Georgia,serif" font-size="23">
+  <title>Applying nat.add to one number yields a function. Applying that function to another yields a number.</title>
+  <g fill="none" stroke="#747d70" stroke-width="1.6">
+    <path d="M154 71V131m-6 -9 6 9 6 -9M154 173V233m-6 -9 6 9 6 -9"/>
+    <path d="M61 100H143m-8 -6 8 6 -8 6M61 202H143m-8 -6 8 6 -8 6" stroke="#b64b29"/>
+    <path d="M263 50H336M263 152H336M263 254H336" stroke-dasharray="4 5"/>
+  </g>
+  <g fill="#b64b29"><circle cx="40" cy="100" r="19"/><circle cx="40" cy="202" r="19"/></g>
+  <g text-anchor="middle">
+    <g fill="#fff"><text x="40" y="108">3</text><text x="40" y="210">4</text></g>
+    <g font-family="monospace" font-size="22">
+      <text x="154" y="57">nat.add</text><text x="154" y="159">addThree</text>
+      <text x="154" y="261" fill="#a33f1c">7</text>
+    </g>
+  </g>
+  <g transform="translate(360 0)">
+    <text y="57">ℕ → (ℕ → ℕ)</text><text y="159">ℕ → ℕ</text><text y="261">ℕ</text>
+    <g font-style="italic" fill="#a33f1c">
+      <text y="108">Fix the first input</text>
+      <text y="210">Supply the second</text>
+    </g>
+  </g>
+</svg>
