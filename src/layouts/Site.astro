@@ -18,13 +18,13 @@ const pageTitle = title ? title + ' — Ujjwal Upadhyay' : 'Ujjwal Upadhyay — 
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>{pageTitle}</title>
     <meta name="description" content={description}/>
-    <meta name="theme-color" content="#faf9f3"/>
+    <meta name="theme-color" content="#f5f2e9"/>
     <meta property="og:title" content={pageTitle}/>
     <meta property="og:description" content={description}/>
     <meta property="og:image" content={new URL(image, Astro.site)}/>
     <link rel="canonical" href={new URL(pathname, Astro.site)}/>
     <link rel="alternate" type="application/rss+xml" title="Ujjwal Upadhyay" href="/feed.xml"/>
-    <link rel="icon" href="/orange.svg" type="image/svg+xml"/>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml"/>
     {import.meta.env.PROD && <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-70SVKC0TJP"></script>}
     {import.meta.env.PROD && <script is:inline>
       window.dataLayer = window.dataLayer || [];
@@ -36,11 +36,11 @@ const pageTitle = title ? title + ' — Ujjwal Upadhyay' : 'Ujjwal Upadhyay — 
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="mast">
-      <a href="/" class="brand"><img width="33" height="33" src="/orange.svg" alt=""/>Ujjwal Upadhyay</a>
+      <a href="/" class="brand" aria-label="Ujjwal Upadhyay — Home"><img width="48" height="40" src="/mark.svg" alt=""/></a>
       <nav aria-label="Main">
         {nav.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a>)}
       </nav>
-      <a href={email} class="contact">Get in touch <Arrow/></a>
+      <a href={email} class="contact">Contact <Arrow/></a>
     </header>
     <main id="main"><slot/></main>
     <footer class="colophon wrap">

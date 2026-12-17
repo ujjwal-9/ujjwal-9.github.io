@@ -1,45 +1,40 @@
 ---
 import Site from '../layouts/Site.astro';
-import { faGithub, faGoogleScholar, faLinkedin, faXTwitter } from '@fortawesome/free-brands-svg-icons';
 import PostList from '../components/PostList.astro';
 import Arrow from '../components/Arrow.astro';
 import { listPosts } from '../posts';
 const posts = await listPosts();
 const profiles = [
-  { label: 'GitHub', url: 'https://github.com/ujjwal-9', icon: faGithub },
-  { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=lvpaXdEAAAAJ&hl=en', icon: faGoogleScholar },
-  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/ujjwal-9/', icon: faLinkedin },
-  { label: 'X', url: 'https://x.com/theujjwal9', icon: faXTwitter },
+  ['Scholar', 'https://scholar.google.com/citations?user=lvpaXdEAAAAJ&hl=en'],
+  ['GitHub', 'https://github.com/ujjwal-9'],
+  ['LinkedIn', 'https://www.linkedin.com/in/ujjwal-9/'],
+  ['X', 'https://x.com/theujjwal9'],
 ];
 ---
 <Site>
   <section class="hero" aria-label="About me">
-    <div class="intro">
-      <div class="copy">
-        <h1>Hi, I’m <em>Ujjwal<svg viewBox="0 0 240 19" fill="currentColor" aria-hidden="true">
-          <path d="M1 16Q55 -2 172 2Q240 6 237 11Q219 9 183 8Q116 6 55 12L13 17Q-2 20 1 16"/>
-        </svg></em><span class="dot">.</span></h1>
-        <p>I’m an AI researcher working on <a href="/research">medical imaging and 3D vision</a>. I want to understand how machines make sense of things they’ve never seen before.</p>
-        <p>I write about questions that stick with me. <a href="/articles/19/heartrate-detection">Can you see someone’s pulse in a video?</a></p>
-        <div class="social">
-          {profiles.map(({label, url, icon: { icon }}) => (
-            <a href={url} aria-label={label} title={label}>
-              <svg width="23" height="23" viewBox={`0 0 ${icon[0]} ${icon[1]}`} fill="currentColor" aria-hidden="true"><path d={icon[4] as string}/></svg>
-            </a>
-          ))}
-        </div>
-      </div>
-      <figure class="portrait">
-        <div class="print"><img src="/assets/img/ujjwal.webp" width="1900" height="1425" fetchpriority="high" alt="Ujjwal smiling on a boat with a sailboat and mountains behind him"/></div>
-        <svg viewBox="0 0 68 71" aria-hidden="true" fill="currentColor">
-          <path d="M5 42Q5 22 13 4Q19 -3 18 7Q11 40 5 42M22 49Q31 31 52 15Q62 12 57 21Q32 42 22 49M33 64Q49 55 64 57Q72 60 62 63Q34 68 33 64"/>
-        </svg>
-      </figure>
+    <a class="portrait" href="/assets/img/ujjwal.webp" aria-label="Open full portrait of Ujjwal">
+      <img src="/assets/img/ujjwal.webp" width="1900" height="1425" fetchpriority="high" alt="Ujjwal on a boat off a mountainous coast"/>
+    </a>
+    <h1>Ujjwal <em>Upadhyay</em></h1>
+    <p>I study how AI makes sense of things it’s never seen before. My <a href="/research">research</a> spans medical imaging and 3D vision.</p>
+    <div class="profiles">
+      {profiles.map(([name, url]) => <a href={url}>{name} <Arrow/></a>)}
     </div>
     <div class="landscape" aria-hidden="true">
-      <img class="tree" src="/tree.svg" width="370" height="330" alt=""/>
+      <div class="sun"></div>
+      <svg class="birds" viewBox="0 0 190 90">
+        <path id="bird" d="M0 0q7 -.6 11 5Q17 -2 26 1Q16 1 12 8L10 7Q9 3 0 0"/>
+        <use href="#bird" transform="translate(44 26) rotate(-11) scale(.7)"/>
+        <use href="#bird" transform="translate(67 13) rotate(9) scale(.59)"/>
+        <use href="#bird" transform="translate(99 43) rotate(12) scale(.48)"/>
+        <use href="#bird" transform="translate(121 34) rotate(-9) scale(.39)"/>
+      </svg>
+      <img class="tree" src="/tree.svg" alt="" width="620" height="535"/>
     </div>
-    <a class="explore" href="#recent"><span aria-hidden="true">↓</span> Latest writing</a>
+    <a class="explore" href="#recent">Latest writing
+      <svg width="16" height="20" viewBox="0 0 16 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 0v18M2 12l6 6 6-6"/></svg>
+    </a>
   </section>
   <section id="recent" class="wrap">
     <div class="section-title"><h2>Latest <em>writing</em></h2><a class="more" href="/writings">All writing <Arrow/></a></div>
@@ -47,45 +42,39 @@ const profiles = [
   </section>
 </Site>
 <style>
-  .hero { position: relative; min-height: calc(100svh - var(--mast)); display: grid; place-items: center; padding: 4rem 0 max(12rem, 24svh); isolation: isolate; overflow: hidden }
-  .intro { display: grid; align-items: center; width: min(72%, 1050px); grid-template-columns: 53% 35%; justify-content: space-between }
-  .copy { padding-left: 1.2vw }
-  h1 { font-size: clamp(4rem, 7.65vw, 7.25rem); letter-spacing: -.035em; word-spacing: .045em; line-height: 1.09; white-space: nowrap; margin: 0 0 .42em -.03em }
-  h1 em { position: relative }
-  h1 svg { position: absolute; width: 95%; left: 6%; bottom: -.034em; color: var(--orange); transform: rotate(-1deg) }
-  p { font-size: clamp(1.04rem, 1.48vw, 1.32rem); line-height: 1.54; letter-spacing: -.025em; max-width: 23.8em; text-wrap: pretty }
-  p + p { margin-top: .82em }
-  p a { text-decoration: underline; text-decoration-color: #eb833b; text-decoration-thickness: .065em; text-underline-offset: .16em }
-  p + p a { display: block; width: fit-content }
-  .social { margin-top: clamp(1.35rem, 3.3vh, 2.4rem); display:flex; gap: 1.5rem }
-  .social a { display: grid; height: 38px; place-items: center; transition: transform .3s, color .3s }
-  .social a:hover { transform: translateY(-3px); color: #dd570c }
-  .portrait { background: #fffefa; padding: 3.3%; padding-bottom: 5%; box-shadow: 0 1px 3px #3b31202e, 0 9px 19px -7px #4b361f30, 0 26px 42px -20px #442e1a34; transform: rotate(3.75deg); position: relative; transition: transform .5s }
-  .portrait:hover { transform: rotate(1deg) scale(1.025) }
-  .print { overflow: hidden }
-  .portrait img { transform: scale(1.12); transform-origin: 50% 43%; display: block; aspect-ratio: 4/5; width: 100%; height: auto; object-fit: cover; object-position: 50% center }
-  .portrait svg { position: absolute; width: 18%; top: -10%; right: -14%; color: var(--orange); transform: rotate(5deg) }
-  .landscape { position: absolute; inset: auto 0 0; z-index: -1; pointer-events: none }
-  .tree { display: block; width: min(23vw,32svh,395px); height: auto }
-  .explore { position: absolute; display: flex; align-items: center; gap: .7rem; font-size: .87rem; font-weight: 510; letter-spacing: -.015em; bottom: 6.5svh }
-  .explore span { display: grid; place-content: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid #23291e55; font-size: 1.18rem; transition: transform .3s }
-  .explore:hover span { transform: translateY(4px) }
-  #recent { padding-top: clamp(3.5rem,8vw,7rem) }
-  @media(min-width:1021px) and (max-height:780px) { .hero { padding-top: 2.75rem } }
-  @media(max-width: 1020px) {
-    .intro { width: 80% }
-    .tree { width: min(23vw, 235px) }
+  .hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center;
+    min-height: calc(100svh - var(--mast)); text-align: center;
+    padding: clamp(2rem, 6svh, 6rem) 0 max(33svh, 200px);
   }
+  .portrait { width: clamp(82px, 11.7svh, 142px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #c2c3b9 }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; transform: scale(2.06); transform-origin: 52% 36%; filter: saturate(.45); transition: transform 1s, filter .7s }
+  .portrait:hover img { transform: scale(1.68); filter: none }
+  h1 { font-size: clamp(4rem,min(10vw,15svh),10rem); letter-spacing: -.035em; line-height: 1.08; margin: .18em 0 .2em; font-weight: 400 }
+  h1 em { font-weight: 400; letter-spacing: -.031em }
+  p { max-width: min(88%,29em); font-size: clamp(1.05rem,1.4vw,1.25rem); line-height: 1.58; font-weight: 395; letter-spacing: -.016em; text-wrap: balance; color: #344747 }
+  p a { text-decoration: underline; text-decoration-color: #53655f80; text-underline-offset: .18em }
+  .profiles { display: flex; gap: clamp(1.4rem,2.3vw,2.4rem); font-size: .82rem; font-weight: 475; margin-top: clamp(1rem,3svh,2.4rem) }
+  .profiles a { display: flex; align-items: center; gap: .3rem; padding-block: .5rem }
+  .profiles :global(svg) { width: .84em; height: .84em; color: #a54624; transition: transform .35s }
+  .profiles a:hover :global(svg) { transform: translate(2px,-2px) }
+  .landscape { pointer-events: none; position: absolute; z-index: -1; inset: auto 0 0; height: max(60svh,355px); background: url('/assets/img/ranges.webp') center bottom / 100% 100% no-repeat; mask-image: linear-gradient(transparent,#000 24%) }
+  .sun { position: absolute; top: 27%; right: 16%; width: min(6.4vw,10.5svh); aspect-ratio: 1; border-radius: 100%; background: linear-gradient(#ba4e29,#d68b61); mix-blend-mode: multiply }
+  .birds { position: absolute; width: 11vw; top: 37%; right: 18%; fill: #2a4143 }
+  .tree { width: min(33vw, 51svh); height: auto; position: absolute; left: 0; bottom: 0 }
+  .explore { position: absolute; bottom: 4svh; display: flex; gap: .9rem; align-items: center; font-size: .82rem; color: #fffdf2; text-shadow: 0 1px 5px #162527; padding: .6rem }
+  .explore svg { transition: transform .3s }
+  .explore:hover svg { transform: translateY(4px) }
+  #recent { padding-top: clamp(3.5rem,8vw,7rem) }
   @media(max-width:780px) {
-    .hero { padding: 2.05rem 0 max(10.4rem, min(44vw, 184px)) }
-    .intro { width: 86%; max-width: 480px; display: flex; flex-direction: column-reverse; gap: 1.6rem }
-    h1 { font-size: clamp(3.25rem, 14vw, 4.8rem); margin-bottom: .42em }
-    p { font-size: 1.065rem }
-    .copy { padding: 0 }
-    .social { margin-top: 1rem }
-    .portrait { width: clamp(146px,42vw,204px); padding: 1.5% 1.5% 2% }
-    .portrait img { aspect-ratio: 1; transform: scale(1.34) }
-    .tree { width: min(44vw, 190px) }
-    .explore { right: 8vw; bottom: 3.2rem }
+    .hero { padding: 5svh 0 max(34svh, 240px) }
+    h1 { font-size: 14.5vw; margin: .32em 0 .38em }
+    p { max-width: min(85%, 26em); font-size: 1.05rem }
+    .profiles { gap: 1.25rem }
+    .landscape { height: max(51svh,340px); background-size: 135% 100% }
+    .tree { width: min(53vw,40svh) }
+    .sun { right: 11%; top: 32%; width: 10vw }
+    .birds { width: 20vw; right: 15%; top: 40% }
   }
 </style>

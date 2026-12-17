@@ -1,80 +1,86 @@
-// The same seeds keep the tree's branches, leaves and fruit in place across builds.
+// Draw a seeded botanical silhouette once, then let the sprays move independently in CSS.
 export function GET() {
-  let seed = 109;
-  const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const n = (a: number, b: number) => Math.round(a + rand() * (b - a));
-  const scatter = (count: number, draw: (i: number) => string) => Array.from({length:count}, (_,i) => draw(i)).join('');
-  const greens = ['#2e4935','#536536','#738447','#889351','#a7a458','#496238','#374d2c'];
-  const leaf = (x:number,y:number,angle:number,shade:number) =>
-    `<use href="#leaf" fill="${greens[shade]}" transform="translate(${x} ${y}) rotate(${angle}) scale(${n(62,123)/100})"/>`;
-  const fruit = (x:number,y:number) =>
-    `<use href="#fruit" transform="translate(${x} ${y}) rotate(${n(-40,40)}) scale(${n(80,119)/100})"/>`;
-  // The limbs end under sprays of leaves. Each spray turns around its own stem.
-  const sprays = [
-    [37,168],[64,195],[114,181],[163,161],[201,181],[249,158],[267,116],
-    [44,117],[83,133],[116,98],[171,109],[220,98],[191,67],[124,56],
-    [78,76],[23,144],[87,173],[137,138],[229,146],[155,79],[93,109],
-    [58,141],[192,127],[122,82],[239,102],[148,44],
-  ];
-  const crown = sprays.map(([x,y],i) => {
-    const direction = (x-145)*.65;
-    const spray = scatter(7, j => {
-      const theta = (direction + j*43 - 129) * Math.PI/180;
-      const dx = Math.round(Math.sin(theta)*n(18,39)), dy = -Math.round(Math.cos(theta)*n(14,31));
-      const stem = `<path stroke="#544825" stroke-width="1.1" d="M0 0l${dx} ${dy}"/>`;
-      const leaves = scatter(5,k => {
-        const t = .25 + k*.18;
-        const a = Math.round(theta*180/Math.PI) + (k===4?0:(k%2?-1:1)*n(34,75));
-        return leaf(Math.round(dx*t),Math.round(dy*t),a,n(0,dy<0?5:3));
-      });
-      return stem+leaves;
-    });
-    return `<g transform="translate(${x} ${y})"><g class="spray" style="animation-delay:-${i*.7}s">${spray}
-      ${i%4!==2 ? fruit(n(-15,14),n(4,24)) : ''}
-      ${[5,9,11,14,17,22].includes(i)?fruit(-19,-8):''}
-      ${leaf(0,0,n(45,130),n(1,5))}</g></g>`;
-  }).join('');
-  const grass = scatter(235, () => {
-    const x=n(-10,340), y=Math.round(297 + .00054*(x-140)**2) + n(-5,14);
-    const h=n(1,Math.max(3,26-Math.abs(x-103)*.12)), dx=n(-10,12);
-    return `<path fill="${greens[n(0,5)]}" d="M${x} ${y}q0 -${h/2} ${dx} -${h}q${2-dx} ${h/2} ${n(1,5)-dx} ${h}"/>`;
-  });
-  return new Response(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 330">
-    <style>
-    @keyframes breeze {0%,100%{transform:rotate(-2deg)} 36%{transform:rotate(2.6deg)} 59%{transform:rotate(.25deg)} 74%{transform:rotate(1deg)}}
-    @keyframes wave {0%,100%{transform:rotate(-4deg)} 50%{transform:rotate(6deg)}}
-    @media (prefers-reduced-motion:no-preference) {
-      .limbs {transform-origin:137px 293px;animation:breeze 7.5s ease-in-out infinite}
-      .spray {animation:wave 4.4s ease-in-out infinite}
+  let seed = 123;
+  const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const pick = (min: number, max: number) => Math.round(min + random() * (max - min));
+  const repeat = (n: number, draw: (i: number) => string) => Array.from({ length:n }, (_,i) => draw(i)).join('');
+
+  const tips: [number,number][] = [];
+
+  // Each limb tapers into smaller, slightly crooked forks.
+  function fork(x:number, y:number, angle:number, length:number, depth:number):string {
+    const dx = Math.round(Math.sin(angle)*length);
+    const dy = Math.round(-Math.cos(angle)*length);
+    const bend = (random()-.5)*.38;
+    const twig = `<path d="M${x} ${y}q${Math.round(dx*.56-dy*bend)} ${Math.round(dy*.54+dx*bend)} ${dx} ${dy}" stroke-width="${.6+.12*depth**2}"/>`;
+    if (depth) {
+      return twig + fork(x+dx, y+dy, angle+random()*.76-.45, length*.71, depth-1)
+        + fork(x+Math.round(dx*.82),y+Math.round(dy*.82),angle+(random()>.52?1:-1)*(.5+random()*.86),length*.67,depth-1);
     }
+    tips.push([x+dx,y+dy]);
+    return twig + repeat(pick(3,6),i => {
+      const a=Math.round(angle*57) + (i%2 ? -1 : 1)*pick(12,104);
+      return `<use href="#leaf" transform="translate(${x+dx} ${y+dy}) rotate(${a}) scale(${pick(47,105)/100})"/>`;
+    });
+  }
+
+  // x, y, aim in degrees, length and number of forks.
+  const boughs = [
+    [8,232,-10,41,5],[84,242,24,47,4],[140,180,0,47,4],
+    [169,164,77,29,4],[226,201,-10,28,4],[310,267,34,36,4],
+    [371,243,-25,24,4],[426,255,42,37,4],[424,255,114,27,4],
+    [187,298,58,27,4],[65,322,-32,37,4],[37,325,177,24,4],
+    [43,291,-64,53,5],[73,232,-23,48,4],[100,199,-68,49,4],
+    [141,188,-24,48,5],[135,168,18,39,4],[159,156,49,36,4],
+    [179,232,9,34,4],[215,207,54,40,4],[267,182,3,30,4],[286,172,63,28,3],
+    [62,331,-97,41,4],[132,302,-38,36,4],[178,288,-20,29,4],
+    [202,277,35,32,4],[242,283,82,29,3],[270,279,46,27,4],
+    [313,276,0,36,4],[366,243,46,34,4],[401,224,63,24,3],
+    [381,254,87,42,4],[436,253,72,27,3],[458,264,118,24,3],
+    [357,284,109,29,4],[267,339,51,22,3],[281,346,105,32,4],
+    [52,390,-105,25,4],[163,319,92,24,3],[93,252,31,32,4],
+  ];
+  const fruitLocations: number[][] = [];
+  const sprays = boughs.map(([x,y,angle,len,depth],i) => {
+    tips.length = 0;
+    const branch = fork(0,0,angle/57,len,depth);
+    // Hang a fruit beneath an actual twig, keeping adjacent sprays apart.
+    const tip = tips.find(([a,b]) => x+a > 12 && y+b > 40 &&
+      fruitLocations.every(([u,v]) => Math.hypot(x+a-u,y+b-v)>50));
+    const fruit = tip ? `<use href="#orange" transform="translate(${tip[0]} ${tip[1]+13}) scale(${pick(78,103)/100})"/>` : '';
+    if (tip) fruitLocations.push([x+tip[0],y+tip[1]]);
+    return `<g transform="translate(${x} ${y})"><g class="spray" style="animation-delay:-${i*.74}s">${branch}${fruit}</g></g>`;
+  }).join('');
+  const grass = repeat(530,()=>{
+    const x=pick(0,420);
+    const y=Math.floor(460+x*.21+6*Math.sin(x/30))+pick(-6,18);
+    const height=pick(3,44)*(1-x/490);
+    const lean=pick(-16,22);
+    return `M${x} ${y}q0 -${Math.round(height*.6)} ${lean} -${Math.round(height)}q${2-lean} ${Math.round(height*.7)} ${pick(2,6)-lean} ${Math.round(height)}Z`;
+  });
+  return new Response(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 535" fill="#112627">
+    <style>
+      @media (prefers-reduced-motion:no-preference) {
+        .crown { transform-origin: 109px 417px; animation: wind 9s ease-in-out infinite }
+        .spray { animation: rustle 5s ease-in-out infinite }
+      }
+      @keyframes wind { 0%,100%{transform:rotate(-.8deg)} 38%{transform:rotate(1.35deg)} 67%{transform:rotate(.1deg)} 80%{transform:rotate(.6deg)} }
+      @keyframes rustle { 0%,100%{transform:skewX(-2deg) rotate(-1deg)} 50%{transform:skewX(2deg) rotate(1deg)} }
     </style>
     <defs>
-      <g id="leaf">
-        <path d="M0 0Q-11 -9 1 -23Q10 -6 0 0"/>
-        <path fill="#f2d886" opacity=".22" d="M0 0Q-11 -9 1 -23Q-3 -8 0 0"/>
-        <path fill="none" stroke="#f1da90" stroke-width=".5" opacity=".7" d="M0 0Q-2 -7 0 -17"/>
-      </g>
-      <g id="fruit">
-        <path fill="#d9580e" d="M0 -10C15 -13 14 12 1 12C-15 12 -14 -11 0 -10"/>
-        <path fill="#ff8510" d="M0 -10C11 -13 13 8 0 9Q-10 10 -11 1Q-11 -10 0 -10"/>
-        <path fill="#ffb12a" d="M2 -9Q-8 -3 -8 5Q-12 -9 2 -9"/>
-        <path fill="#4e5223" d="M0 -9l-4 -1 3 -1 -1 -6 3 6 4 1 -4 1 -1 2z"/>
-        <path stroke="#ffe995" stroke-linecap="round" stroke-width="1.8" d="M-6 -4l-1 2"/>
-        ${scatter(22,()=>`<circle cx="${n(-6,6)}" cy="${n(-6,7)}" r=".45" fill="#aa3909" opacity=".55"/>`)}
+      <path id="leaf" d="M0 1Q-8 -7 3 -18Q5 -5 0 1" stroke="none"/>
+      <g id="orange" stroke="none">
+        <path d="M0 1Q2 -7 -2 -16" stroke="#152c2a" fill="none"/>
+        <circle r="8.4" fill="#b8461e"/>
+        <path d="M-7 2Q-9 -7 0 -8Q6 -8 7 -3Q2 6 -7 2" fill="#dd7234"/>
+        <path d="M0 -7l-5 -2 4 1 4 -2Z"/>
       </g>
     </defs>
-    <path fill="#86853e" d="M0 305Q114 275 362 325H0"/>
-    <g transform="translate(34 8) scale(.955)">
-    <g class="limbs">
-      <path fill="#624528" d="M107 306Q137 295 127 244C118 205 94 218 51 159Q82 190 119 204C104 179 108 134 74 99C117 132 110 178 139 202Q163 170 142 66C158 84 156 142 163 168Q180 137 224 103C203 134 169 144 164 198Q218 182 260 132C236 180 208 186 171 209Q137 234 151 282Q154 298 178 308Z"/>
-      <path fill="#352e1e" d="M143 300Q129 230 162 207L194 191L166 211Q137 242 155 295L168 305ZM132 278Q139 218 91 198Q142 209 132 278M146 201Q157 174 151 125Q164 179 146 201"/>
-      <path fill="#aa8049" d="M119 301Q148 279 127 225Q146 263 131 296ZM144 239Q140 218 126 192L144 212L155 183Z"/>
-      ${sprays.map(([x,y])=>`<path fill="#56422a" d="M141 188Q${x} ${y+42} ${x} ${y}Q${x+4} ${y+45} 146 193Z"/>`).join('')}
-      ${crown}
-    </g></g>
-    <path fill="#556334" d="M0 298Q160 286 370 328H0"/>
-    ${grass}
-    ${fruit(79,300)}${fruit(202,304)}${leaf(201,295,54,5)}
-    <path fill="#faf9f3" d="M0 321Q170 313 370 327V330H0"/>
+    <g class="crown">
+      <path d="M38 495Q94 469 91 406L85 378Q78 353 57 343L-9 307L-8 296L44 325Q28 312 26 282L54 322L76 333Q72 300 44 292L7 283L46 284Q67 281 72 267L72 223L81 251L95 218L87 282Q81 326 102 340L115 313Q120 294 109 256L114 232L82 177L119 212L106 147L132 197L139 128L157 93L150 147L205 101L169 161L147 179L136 222Q118 267 137 283Q150 243 183 230L190 192L192 221L222 197L283 167L273 180L225 209L205 234Q173 237 162 265L202 228L180 284L150 300L139 349Q144 330 169 314L206 274L230 259L194 308L241 285L268 275L303 240L321 187L322 239L348 214L324 253L309 276Q352 268 373 231L405 218L381 241L419 253L493 247L525 262L465 258L443 272L406 257L377 252L344 278L391 286L457 315L381 299L340 288Q315 285 299 284L258 298Q239 304 221 323L278 341L326 331L290 350L331 385L274 354L225 340L189 345Q147 373 148 404L132 438L138 468L179 507Z"/>
+      <path d="M72 491Q126 458 116 404L100 359L112 403Q116 435 87 480M127 416Q152 364 188 336L239 303L181 334Q139 368 127 416M126 308L121 253L122 303L106 355" fill="#3b4840"/>
+      <g stroke="#112627" stroke-linecap="round">${sprays}</g>
+    </g>
+    <path d="M0 463L106 478L163 493L227 509L335 527L435 535H0Z${grass}"/>
   </svg>`,{headers:{'Content-Type':'image/svg+xml'}});
 }
