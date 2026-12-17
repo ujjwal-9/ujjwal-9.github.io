@@ -1,0 +1,62 @@
+:root {
+  --ink: #222620;
+  --muted: #65665e;
+  --orange: #f46d20;
+  --rust: #ac440b;
+  --paper: #faf9f3;
+  --line: #292e252a;
+  --display: 'Instrument Serif', Georgia, serif;
+  --sans: 'DM Sans Variable', system-ui, sans-serif;
+  --mast: 108px;
+  font: 17px/1.55 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, figure { margin: 0 }
+a { color: inherit; text-decoration: none; transition: color .2s }
+a:hover { color: var(--rust) }
+:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px }
+::selection { background: #ffd9aa; color: #211d15 }
+h1, h2 { font: 400 clamp(3.5rem,7vw,6rem)/1.03 var(--display); letter-spacing: -.035em; text-wrap: balance }
+h2 { font-size: clamp(2.55rem,4.2vw,3.7rem) }
+.skip { position: fixed; z-index: 5; left: 1rem; top: -99px; padding: .7rem; background: var(--paper) }
+.skip:focus { top: 1rem }
+.wrap { width: min(91%, 1000px); margin-inline: auto }
+.mast, .mast nav, .brand, .contact, .colophon, .more { display: flex; align-items: center }
+.mast { width: min(90%, 1650px); margin: auto; height: var(--mast); font-size: .91rem; font-weight: 510; letter-spacing: -.025em; gap: clamp(2rem,5vw,6rem) }
+.brand { gap: .55rem; margin-right: auto; font-size: 1.16rem; font-weight: 660; letter-spacing: -.045em }
+.brand img { transition: transform .3s }
+.brand:hover img { transform: rotate(-20deg) }
+.mast nav { gap: clamp(1.6rem,3.3vw,4rem) }
+.mast nav a { position: relative; line-height: 40px }
+.mast [aria-current]::before { content: ''; width: 7px; height: 7px; background: var(--orange); border-radius: 50%; position: absolute; left: -13px; top: calc(50% - 3px) }
+.contact { border-radius: 50px; gap: .65rem; border: 1px solid #22262075; padding: .57rem 1rem; transition: color .25s, background .25s }
+.contact:hover { color: var(--paper); background: var(--ink) }
+.contact svg, .more svg { transition: transform .25s }
+.contact:hover svg, .more:hover svg { transform: translate(2px,-2px) }
+.colophon { margin-top: 6rem; padding-block: 1.7rem 2.5rem; gap: 1.7rem; color: var(--muted); font-size: .84rem; border-top: 1px solid var(--line) }
+.colophon span { margin-right: auto }
+.more { width: fit-content; gap: .4rem; font-weight: 530; font-size: .94rem }
+.section-title { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 2rem; gap: 1rem }
+.page { padding-top: clamp(3rem,7vw,7rem) }
+.page > h1 { margin-bottom: 2rem }
+.dot { color: var(--orange) }
+@media(max-width:780px) {
+  :root { --mast: 119px; font-size: 16px }
+  .mast { flex-wrap: wrap; gap: 0; padding-top: .8rem; justify-content: space-between; font-size: .95rem }
+  .brand { font-size: 1.08rem; gap: .38rem }
+  .brand img { width: 28px; height: 28px }
+  .mast nav { order: 3; width: 100%; justify-content: space-between; padding-left: 12px; gap: .75rem }
+  .contact { font-size: .86rem; padding: .42rem .73rem; gap: .32rem }
+  .contact svg { width: 15px }
+  .wrap { width: 88% }
+  .colophon { flex-wrap: wrap; gap: 1rem; margin-top: 4rem }
+  .colophon span { width: 100% }
+  .section-title { margin-bottom: 1.5rem; flex-wrap: wrap }
+}
+@media(prefers-reduced-motion:reduce) {
+  :root { scroll-behavior: auto }
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}

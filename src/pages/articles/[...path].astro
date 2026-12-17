@@ -1,0 +1,36 @@
+---
+import { render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+import { listPosts, formatDate, type Post } from '../../posts';
+export async function getStaticPaths() {
+  const posts = await listPosts();
+  return posts.map((post, i) => ({
+    params: { path: post.path },
+    props: { post, next: posts[(i+1) % posts.length] },
+  }));
+}
+interface Props { post: Post; next: Post }
+const { post: {entry, minutes}, next } = Astro.props;
+const { data } = entry;
+const { Content, headings } = await render(entry);
+---
+<Article title={data.title} description={data.description} image={data.image_url} headings={headings}>
+  <div class="byline" slot="byline">
+    <a href="/">Ujjwal Upadhyay</a><span>·</span>
+    <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+    <span>·</span>{minutes} min read
+  </div>
+  <Content/>
+  <footer slot="after">
+    {data.last_update && <p>Last updated {formatDate(data.last_update)}</p>}
+    {next.entry.id !== entry.id && <a href={next.href}><span>Read next →</span><strong>{next.entry.data.title}</strong></a>}
+  </footer>
+</Article>
+<style>
+  .byline, footer { font-size: .88rem; color: var(--muted) }
+  .byline { display: flex; gap: .5em; flex-wrap: wrap; margin-top: 1.5rem }
+  .byline a { font-weight: 600 }
+  footer a { display: block; border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1.6rem; color: var(--ink) }
+  footer span { color: var(--rust) }
+  strong { display: block; font: 2.3rem/1.15 var(--display); margin-top: .6rem }
+</style>

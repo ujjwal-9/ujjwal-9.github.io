@@ -1,0 +1,47 @@
+---
+import Site from '../layouts/Site.astro';
+import Arrow from '../components/Arrow.astro';
+import papers from '../data/papers.json';
+---
+<Site title="Research" description="Selected papers on medical imaging, 3D vision, representation learning, and robustness.">
+  <div class="wrap page">
+    <div class="section-title">
+      <h1>Research<span class="dot">.</span></h1>
+      <a class="more" href="https://scholar.google.com/citations?user=lvpaXdEAAAAJ&hl=en">Google Scholar <Arrow/></a>
+    </div>
+    <p class="lead">How does a model learn which details matter? I’ve studied that question in 3D scenes, brain scans and speech. Here are some of the papers that came out of that work.</p>
+    {papers.map(({title, authors, venue, url, abstract, press}) =>
+      <article>
+        <p class="venue">{venue}</p>
+        <div>
+          <h2>{url ? <a href={url}>{title} <Arrow/></a> : title}</h2>
+          <p class="authors">{authors.split('Ujjwal Upadhyay').map((part,i) => <>{i>0 && <strong>Ujjwal Upadhyay</strong>}{part}</>)}</p>
+          {abstract && <details>
+            <summary>Abstract</summary>
+            <p>{abstract}</p>
+            {press && <p>Our work with IIT Delhi, the Marconi Society and Google on safety applications for edge devices was covered by {press.map(({label,url},i) => <>{i>0 && (i===press.length-1 ? ' and ' : ', ')}<a href={url}>{label}</a></>)}.</p>}
+          </details>}
+        </div>
+      </article>
+    )}
+    <p class="note">* Equal contribution</p>
+  </div>
+</Site>
+<style>
+  .lead { font-size: clamp(1.13rem,1.7vw,1.3rem); max-width: 34em; letter-spacing: -.025em; margin: 0 0 3.5rem }
+  article { display: grid; grid-template-columns: 22% 1fr; gap: 6%; border-top: 1px solid var(--line); padding-block: 2.25rem }
+  .venue, .note { font-size: .87rem; color: var(--muted) }
+  .venue { padding-top: .3rem; text-wrap: balance }
+  h2 { font: 530 clamp(1.32rem,2.1vw,1.65rem)/1.24 var(--sans); letter-spacing: -.04em }
+  h2 :global(svg) { color: var(--rust) }
+  .authors { margin-top: .75rem; color: var(--muted); font-size: .94rem }
+  strong { font-weight: 600; color: var(--ink) }
+  details { margin-top: 1rem }
+  summary { font-size: .9rem; color: var(--rust); cursor: pointer; list-style: none; width: fit-content }
+  summary::-webkit-details-marker { display: none }
+  summary::before { content: '+ '; font-weight: 600 }
+  details[open] summary::before { content: '− ' }
+  details p { line-height: 1.65; margin-top: .8rem }
+  details a { text-decoration: underline }
+  @media(max-width:780px) { article { grid-template-columns: 1fr; gap: .6rem; padding-block: 1.5rem } }
+</style>

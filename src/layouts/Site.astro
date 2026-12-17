@@ -1,0 +1,53 @@
+---
+import '@fontsource-variable/dm-sans';
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
+import '../styles/site.css';
+import Arrow from '../components/Arrow.astro';
+const { title, description = 'I’m Ujjwal Upadhyay, an AI researcher working on medical imaging and 3D vision.', image = '/assets/img/ujjwal.webp' } = Astro.props;
+const nav = [['/', 'About'], ['/writings', 'Writing'], ['/research', 'Research'], ['/scratchpad', 'Notes']];
+const pathname = Astro.url.pathname.replace(/^\/index\.html$/, '/').replace(/\.html$/, '');
+const here = pathname.startsWith('/articles/') ? '/writings' : pathname;
+const email = 'mailto:ujjwalupadhyay8@gmail.com';
+const pageTitle = title ? title + ' — Ujjwal Upadhyay' : 'Ujjwal Upadhyay — AI Researcher';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{pageTitle}</title>
+    <meta name="description" content={description}/>
+    <meta name="theme-color" content="#faf9f3"/>
+    <meta property="og:title" content={pageTitle}/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:image" content={new URL(image, Astro.site)}/>
+    <link rel="canonical" href={new URL(pathname, Astro.site)}/>
+    <link rel="alternate" type="application/rss+xml" title="Ujjwal Upadhyay" href="/feed.xml"/>
+    <link rel="icon" href="/orange.svg" type="image/svg+xml"/>
+    {import.meta.env.PROD && <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-70SVKC0TJP"></script>}
+    {import.meta.env.PROD && <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-70SVKC0TJP');
+    </script>}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <a href="/" class="brand"><img width="33" height="33" src="/orange.svg" alt=""/>Ujjwal Upadhyay</a>
+      <nav aria-label="Main">
+        {nav.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <a href={email} class="contact">Get in touch <Arrow/></a>
+    </header>
+    <main id="main"><slot/></main>
+    <footer class="colophon wrap">
+      <span>© {new Date().getFullYear()} Ujjwal Upadhyay</span>
+      <a href={email}>Email</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

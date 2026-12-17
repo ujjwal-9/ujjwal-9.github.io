@@ -1,87 +1,47 @@
 ---
-layout: post
-title:  "DICOM Standards"
+title:  "How DICOM organizes a CT scan"
 date:   2020-12-28
-title_include: true
 categories: blog
+description: "Follow a CT scan from the scanner to the archive, then see how a viewer puts the slices back together."
 image_url: /assets/img/dicom-intro/dicom-arch.png
 ---
-[DICOM Website!](https://www.dicomstandard.org/)
 
-**DICOM = Digital Imaging and Communications in Medicine**
+A folder of CT images arrives on your machine. Which files belong to the same scan? Which slice comes first? And why does the image look so different when you open it in another viewer?
 
-The DICOM standard includes a file format definition and a network communications protocol that uses TCP/IP to communicate between systems.
+These questions take us through three parts of [DICOM](https://www.dicomstandard.org/), short for *Digital Imaging and Communications in Medicine*. It describes how systems exchange medical images, how they organize the data and how they record the information a viewer needs to display it.
 
+## From scanner to archive
 
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  <!-- tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}, -->
-  jax: ["input/TeX","output/HTML-CSS"],
-  displayAlign: "left",
-  "HTML-CSS": { scale: 110}
-});
-</script>
+As computed tomography (CT) spread, so did the need to share digital images between machines from different manufacturers. The image had to travel with enough context for the next system to use it.
 
-# Abstract
+In a radiology department, two systems handle much of that context. A **radiology information system** (RIS) manages patient and exam information. A **picture archiving and communication system** (PACS) stores and retrieves images from different scanners, also called *modalities*.
 
-The DICOM standard was conceptualized and implemented when CT (computed tomography) scans were developed. It takes special care not to lose information when translating medical images and other data to digital format. This is done to keep it as close to the original as possible.
-
-> The main objective of this new standard was to create an open platform for the communication of medical images and related data.
-
-
-# Introduction
-
-The contents of the DICOM standard go far beyond a definition of an exchange format for medical image data.
-
-DICOM defines:
-
-1. Data structures (formats) for medical images and related data
-2. Network-oriented services, e.g.:
-+ Image transmission
-+ Query of an image archive (PACS)
-+ Print (hardcopy)
-+ RIS - PACS - modality integration
-3. Formats for storage media exchange
-4. Requirements for conforming devices and programs
-
-<img src="/assets/img/dicom-intro/dicom-workflow.png" width=600> {% marginnote "sidenote-id" "[[Image Source]](https://www.softneta.com/solutions/dicom-anonymization-for-medical-education-and-research/)" %}
-
-
-
-> PACS (Picture Archiving and Communication System) provides economical storage of, and convenient access to, images from multiple modalities (source machine types).
-
-
-> RIS (Radiology Information System) is a computerized database used by radiology departments to store, manipulate, and distribute patient radiological data and imagery.
-
-
-<img src="/assets/img/dicom-intro/dicom-protocol-workflow.png" width=600> {% marginnote "sidenote-id" "[[Image Source]](https://www.extrahop.com/company/blog/2016/introduction-to-dicom-protocol/)" %}
-
-PACS-RIS integration improves the flow of images for radiologists. They communicate using a set of commands (called HL7) concerned with Admission/Discharge/Transfer (ADT) and Order/Entry.
-
-## DICOM Data Structures
-
-DICOM consists of a list of image attributes which contain vast amounts of image and medical information:
-- Patient information (name, sex, identification number)
-- Modality and imaging procedure information (device parameters, calibration, radiation dose, contrast media)
-- Image information (resolution, windowing)
-
-DICOM goes to great lengths and defines the significance of each data element in a multitude of cases. It defines if an attribute is required, optional, or important for certain cases. But this feature comes at a cost:
-1. Image objects are frequently incomplete: There is inconsistency in filling all the fields with data. Some fields in image objects are often left blank and some are filled with incorrect data.
-2. Another problem occurs when displaying an image on a device made by a different manufacturer, because different imaging equipment uses different amplitude ranges and the same number of allocated bits. In that case, images can be displayed as underexposed or overexposed with poor contrast, so those parameters should be adjusted manually.
-
-## DICOM Network Services
-
-This service is based on the client-server concept. DICOM applications establish connections to exchange information. In addition to image transmission, there are other features:
-
-- Image Archive Service: Search images in a PACS archive by certain criteria (patient, time of creation of the images, modality etc.) and selectively download images from this archive
-- Print Service: Gives access to cameras and printers over a network
-- Modality Worklist Service: Download updated information regarding patients using the above-described PACS-RIS system
-
-### Patient Model
-
-Queries to image archives (PACS) are made in 4 levels of DICOM hierarchy:
 <figure>
-<svg width="300" height="300" viewBox="0 0 596 1628" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <img src="/assets/img/dicom-intro/dicom-workflow.png" alt="The flow of medical images between a scanner, an archive and other systems">
+  <figcaption>Image exchange in a radiology department. <a href="https://www.softneta.com/solutions/dicom-anonymization-for-medical-education-and-research/">Softneta</a></figcaption>
+</figure>
+
+HL7 messages can carry updates about admissions, discharges, transfers and exam orders between systems. DICOM network services let a scanner retrieve its worklist, send the resulting images to an archive and make them available to viewers.
+
+<figure>
+  <img src="/assets/img/dicom-intro/dicom-protocol-workflow.png" alt="DICOM network services connecting an imaging device to other systems">
+  <figcaption>How DICOM services connect. <a href="https://www.extrahop.com/company/blog/2016/introduction-to-dicom-protocol/">ExtraHop</a></figcaption>
+</figure>
+
+### What can one device ask another to do?
+
+DICOM applications can communicate as clients and servers over TCP/IP. A scanner might request the day’s scheduled exams through the **Modality Worklist** service. A viewer can query an archive by patient, date or modality and retrieve selected images. There’s even a print service for producing hard copies.
+
+For removable media, DICOM defines *application profiles*. These specify the medium, the types of images it can carry and the allowed encodings, such as uncompressed data or lossless JPEG. A directory file called `DICOMDIR` indexes the contents using patient, modality and identifier information.
+
+When connecting two devices, it helps to compare their **conformance statements**. These list the services, options and vendor extensions each one supports.
+
+## How many scans are in the folder?
+
+An archive can answer that question several ways. The patient-root model has four levels.
+
+<figure>
+<svg role="img" aria-label="Patient, study, series, instance" width="300" height="300" viewBox="0 0 596 1628" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g filter="url(#filter0_d)">
 <rect x="4" width="588" height="252" fill="white"/>
 <rect x="4.5" y="0.5" width="587" height="251" stroke="black"/>
@@ -147,24 +107,12 @@ Queries to image archives (PACS) are made in 4 levels of DICOM hierarchy:
 <figcaption>DICOM Data Model</figcaption>
 </figure>
 
-Patient has  studies, studies have series which are scans and scans may have multiple instances or images (which are slices in CT scans).
+A **patient** can have many **studies**, each representing an exam. A study might include several **series**, such as different reconstructions from one CT acquisition. Each series contains **instances**. With conventional single-frame CT, one image instance often corresponds to one slice.
 
-**Patient Level**
-- How many studies are there for this patient
-- How many Series are there for this patient (in all studies)
-- How many Instances (images) are there for this patient (in all series)
+A query at the patient level might ask for the total number of studies, series or instances for that person. At the study level we can count series and instances for one exam. At the series level we can count its instances. An instance-level query takes us down to individual objects.
 
-**Study Level** (Patient and Study roots)
-- How many Series are there in this study
-- How many Instances (images) are there in this study (in all series)
+The table lists the corresponding [query attributes](https://www.medicalconnections.co.uk/kb/counting-studies-series-and-instances/). Each pair of hexadecimal numbers is a *tag*, a way to identify an attribute independent of the wording a viewer uses for it.
 
-**Series Level**
-- How many Instances (images) are there in this series
-
-**Instance Level**
-
-
-{% marginnote 'table-1-id' "Table is sourced from [here](https://www.medicalconnections.co.uk/kb/counting-studies-series-and-instances/)" %}
 <div class="table-wrapper">
 <table class="booktabs">
 <thead>
@@ -222,61 +170,45 @@ Patient has  studies, studies have series which are scans and scans may have mul
 
 </div>
 
+## Inside one DICOM file
 
-## Media Exchange
+A [DICOM Part 10 file](https://dicom.nema.org/medical/dicom/current/output/chtml/part10/chapter_7.html) starts with a 128-byte preamble and the four-character prefix `DICM`. File meta information describes how the following data set is encoded.
 
-DICOM defines **application profiles** which defines how media is exchanged:
-- Encoding formats and compression schemes used (e. g. only uncompressed or loss-less JPEG)
-- Storage medium used
-- Images from which modalities may be present on the medium (X-Ray Angiography images, etc)
+<figure>
+  <img src="/assets/img/dicom-intro/packet.jpg" width="250" alt="The preamble, prefix, file meta information and data set in a DICOM file">
+  <figcaption>The layout of a DICOM file.</figcaption>
+</figure>
 
-DICOM directory: each dicom medium contains this directory which contains information (patient name, modality, unique identifiers etc.) for all images which are captured on the medium. 
+The data set holds individual data elements. Alongside the pixel values, you might find patient details, device settings, calibration, radiation dose, contrast information, image resolution and display settings.
 
-## Device Conformance
+A blank value and a missing element can mean different things. DICOM defines five requirements for elements.
 
-Each DICOM supporting device must also specify which DICOM services and options are supported, which extensions and peculiarities have been implemented by the vendor, and how the device communicates with other DICOM systems.
+- **Type 1** requires the element and a valid value.
+- **Type 1C** applies the same requirement when a specified condition holds.
+- **Type 2** requires the element, but its value can be empty if unknown.
+- **Type 2C** applies the Type 2 requirement conditionally.
+- **Type 3** makes the element optional.
 
+Even a populated field can be wrong. Two that deserve a closer look when loading CT images are the slice position and the display range.
 
-# DICOM File Format
-The DICOM standard is divided in 2 parts:
+## Which slice comes first?
 
-A DICOM file consists of a header and image data sets.
+*Slice thickness* describes the nominal thickness of one reconstructed slice. *Spacing* describes the distance between neighboring slice centers. The two can differ. Neither value by itself tells us the order.
 
-<img src="/assets/img/dicom-intro/packet.jpg" width=250> {% marginnote "sidenote-id" "Packet structure of dicom file." %}
+It’s tempting to sort by Instance Number `(0020,0013)`. That number doesn’t tell us where the slice sits in space. Slice Location `(0020,1041)` is optional, and Patient Position `(0018,5100)` describes how the patient lay on the table.
 
-**Preamble** is used to access the images and other data in DICOM file.
+For the geometry, look at [Image Position and Image Orientation](https://dicom.nema.org/medical/Dicom/2024c/output/chtml/part03/sect_C.7.6.2.html). Image Position (Patient) `(0020,0032)` locates the center of the first pixel. Image Orientation (Patient) `(0020,0037)` gives the directions of the rows and columns. Together they let us [order parallel slices in space](https://stackoverflow.com/questions/6597843/dicom-slice-ordering).
 
-**Prefix** contains the string “DICM” as uppercase characters.
+## What does a gray pixel mean?
 
-**Data Set** is the representation of real world information.
+CT uses the Hounsfield scale to express how strongly a material attenuates X-rays relative to water and air. If $\mu$ is the [linear attenuation coefficient](https://radiopaedia.org/articles/linear-attenuation-coefficient?lang=us), the definition is
 
-**Data Elements**. There are 5 types of Data elements: 
-- Type 1 Required Data elements, 
-- Type 1C Conditional Data Elements, 
-- Type 2 Required Data Elements, 
-- Type 2C Conditional Data Elements
-- Type 3 optional Data Elements.
+$$
+\mathrm{HU} = 1000 \times \frac{\mu - \mu_{\mathrm{water}}}{\mu_{\mathrm{water}} - \mu_{\mathrm{air}}}
+$$
 
+That places water at 0 HU and air at −1000 HU. These [example ranges](https://en.wikipedia.org/wiki/Hounsfield_scale) give a sense of the scale.
 
-# Clinical Terms
-
-Some clinical terms to be aware of!
-
-## Slice Thickness
-
-Slice thickness refers to the (often axial) resolution of the scan.
-
-{% epigraph "Patient Position (0018, 5100) will tell you if the patient was scanned head-first supine, feet-first prone, head-first prone, etc. Instance Number (0020, 0013), also commonly known as slice number, contains no information about spatial location and isn't even guaranteed to be unique. Slice Location (0020, 1041) is useful, if it exists, but you can't count on it always existing because it's a Type 3 (optional) attribute. To have a robust solution, you need to use Image Position Patient (0020, 0032) together with Image Orientation Patient (0020, 0037) and Patient Position (0018, 5100) to properly order the slices in space. Image Position Patient gives you a vector from the origin to the center of the first transmitted pixel of the image. Image Orientation Patient gives you vectors for the orientation of the rows and columns of the image in space. Patient Position tells you how the patient was placed on the table relative to the coordinate system." 'Source' 'https://stackoverflow.com/questions/6597843/dicom-slice-ordering' %}
-
-
-## Hu Scaling (Hounsfield scale)
-HU is a quantitative scale for describing radiodensity. HU's is standardized across all CT scans regardless of the scanner detector. 
-
-$$HU = 1000 * \frac{\mu - \mu_{water}}{\mu_{water} - \mu_{air}}$$
-
-Where $$\mu$$ is [linear attenuation coefficient](https://radiopaedia.org/articles/linear-attenuation-coefficient?lang=us).
-
-{% marginnote 'table-1-id' "Here's a quick list of a few useful ones, sourced from [Wikipedia](https://en.wikipedia.org/wiki/Hounsfield_scale)." %}
 <div class="table-wrapper">
 <table class="booktabs">
 <tbody><tr>
@@ -284,22 +216,22 @@ Where $$\mu$$ is [linear attenuation coefficient](https://radiopaedia.org/articl
 <th>HU
 </th></tr>
 <tr>
-<td colspan="2"><a href="/wiki/Air" class="mw-redirect" title="Air">Air</a>
+<td colspan="2"><a href="https://en.wikipedia.org/wiki/Air" class="mw-redirect" title="Air">Air</a>
 </td>
 <td>−1000
 </td></tr>
 <tr>
-<td colspan="2"><a href="/wiki/Fat" title="Fat">Fat</a>
+<td colspan="2"><a href="https://en.wikipedia.org/wiki/Fat" title="Fat">Fat</a>
 </td>
 <td>−120 to −90
 </td></tr>
 <tr>
-<td colspan="2">Soft tissue on <a href="/wiki/Contrast_CT" title="Contrast CT">contrast CT</a>
+<td colspan="2">Soft tissue on <a href="https://en.wikipedia.org/wiki/Contrast_CT" title="Contrast CT">contrast CT</a>
 </td>
 <td>+100 to +300
 </td></tr>
 <tr>
-<td rowspan="2"><a href="/wiki/Bone" title="Bone">Bone</a></td>
+<td rowspan="2"><a href="https://en.wikipedia.org/wiki/Bone" title="Bone">Bone</a></td>
 <td>Cancellous</td>
 <td>+300 to +400
 </td></tr>
@@ -310,72 +242,60 @@ Where $$\mu$$ is [linear attenuation coefficient](https://radiopaedia.org/articl
 </tbody></table>
 </div>
 
+### Why the same scan can look different
 
+A CT scan can contain thousands of distinct intensity values. Mapping all of them to the display at once makes small differences hard to see. **Windowing** assigns a selected range to the available shades of gray.
 
-## Windowing
-Since it is difficult to recognize 4000 shades of gray easily, we use windowing. It limits the number of Hounsfield units that are displayed. 
-
-For example, if we want to examine the soft tissue in one CT scan we can use a window level of 40 and a window Width of 80 this will cover 40 units below and above the window level and the tissues with CT numbers outside this range will appear either black or white. A narrow range provides a higher contrast.
-
-The **window width** is the range of the grayscale that can be displayed. The center of grayscale range is referred to as the **window level**.
+The *window level* is the center of the range and the *window width* is its span. At a level of 40 HU and a width of 80 HU, roughly 0 to 80 HU fills the grayscale. Values outside the range appear black or white in a standard grayscale view. Narrowing the window makes differences inside it more visible.
 
 <figure>
-<img src="/assets/img/dicom-intro/window.png" width=600>
-<figcaption>Window width vs Window level</figcaption>
+  <img src="/assets/img/dicom-intro/window.png" alt="Window width spans the displayed range, with the level at its center">
+  <figcaption>Changing the display range leaves the underlying CT values intact.</figcaption>
 </figure>
 
-You can go through [this blog](https://kevalnagda.github.io/ct-windowing) to learn more about windowing.
+For the precise mapping, see [DICOM’s windowing definition](https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.11.2.html) and [Keval Nagda’s visual explanation](https://kevalnagda.github.io/ct-windowing).
 
-# Walkthrough Ohif Viewer
+## A walk through the OHIF viewer
 
-This section contains steps on how to use ohif viewer for viewing dicom file based medical records (studies, series, instances).
+Here’s how these pieces fit together in the version of OHIF I used. The study list is our starting point.
 
-## Homepage
-Here you see the studies you have uploaded. Each study have series and these series have instances / images.
+![OHIF study list](/assets/img/dicom-intro/ohif-home.png)
 
-<img src="/assets/img/dicom-intro/ohif-home.png">
+The plus button on the right opens the study upload.
 
-Studies can be uploaded using `+` button on right. Example is shown below.
+![Importing a study into OHIF](/assets/img/dicom-intro/ohif-home.gif)
 
-<img src="/assets/img/dicom-intro/ohif-home.gif">
+Open a study to see the available series and the images within them.
 
-## Details on Scan View
+![A CT study open in the viewer](/assets/img/dicom-intro/ct-scan-view.png)
 
-<img src="/assets/img/dicom-intro/ct-scan-view.png">
+### Change the window, then the slice
 
-## Calibrating Windowing
+In the windowing tool, vertical movement changes the level and horizontal movement changes the width. Watch the same slice as the contrast shifts.
 
-<img src="/assets/img/dicom-intro/ohif-change-WL.gif">
+![Adjusting the window level and width](/assets/img/dicom-intro/ohif-change-WL.gif)
 
-Vertical mouse movement changes window level and horizontal movement changes window width.
+Now scroll through the series. Each step moves to another image.
 
-## Visualization of slices
+![Scrolling through slices of a CT series](/assets/img/dicom-intro/ohif-slice.gif)
+
+### Look across the stack
+
+Multiplanar reconstruction (MPR) uses the spatial relationship between slices to show the volume from a different angle. Starting with axial images, we can reconstruct coronal, sagittal or oblique views.
+
+![Multiplanar reconstruction in OHIF](/assets/img/dicom-intro/ohif-2d-mpr.png)
+
+The report view displays documents such as a PDF alongside the study.
 
 
-<img src="/assets/img/dicom-intro/ohif-slice.gif">
+Those three questions from the folder now have distinct answers. The hierarchy tells us what belongs together. The geometry tells us how the slices fit. Windowing explains why two views of the same pixels can look so different.
 
+## Further reading
 
-## 2D Multiplanar Reconstruction (MPR)
+[Significance of digital imaging and communication in medicine in digital imaging. digitmedicine.com](https://www.digitmedicine.com/article.asp?issn=2226-8561;year=2015;volume=1;issue=2;spage=63;epage=66;aulast=Gupta)
 
-<img src="/assets/img/dicom-intro/ohif-2d-mpr.png">
+[Picture archiving and communication system. medico-eng.com](http://www.medico-eng.com/en/products.php?id=71)
 
+[The case for RIS/PACS integration. PUBMED NCBI](https://pubmed.ncbi.nlm.nih.gov/12080929/)
 
-The MPR tool provided within the Viewer can be used to reconstruct images in orthogonal planes (coronal, sagittal, axial or oblique, depending on what the base image plane is). This can help to create a visualization of the anatomy which was not possible using base images alone.
-
-## Report view
-
-<img src="/assets/img/dicom-intro/ohif-report.png">
-
-Report view has report on doc/pdf format displayed in viewer.
-
-# References
-
-["Significance of digital imaging and communication in medicine in digital imaging". digitmedicine.com](https://www.digitmedicine.com/article.asp?issn=2226-8561;year=2015;volume=1;issue=2;spage=63;epage=66;aulast=Gupta)
-
-["Picture archiving and communication system". medico-eng.com](http://www.medico-eng.com/en/products.php?id=71)
-
-["The case for RIS/PACS integration". PUBMED NCBI](https://pubmed.ncbi.nlm.nih.gov/12080929/)
-
-["Counting Studies, Series and Instances". medicalconnections.co.uk](https://www.medicalconnections.co.uk/kb/counting-studies-series-and-instances/)
-
-> **Follow me on twitter [@theujjwal9](https://twitter.com/theujjwal9)**
+[Counting Studies, Series and Instances. medicalconnections.co.uk](https://www.medicalconnections.co.uk/kb/counting-studies-series-and-instances/)

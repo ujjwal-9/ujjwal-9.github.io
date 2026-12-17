@@ -1,48 +1,24 @@
 ---
-layout: post
 title:  "Introduction to Lean"
+description: "A first walk through Lean 3, from checking a function’s type to proving there are infinitely many primes."
 date:   2022-12-11
-title_include: true
 categories: blog
 image_url: /assets/img/intro-lean/cover.png
 ---
 
-Lean is an open source proof assistant developed by Microsoft Research. 
+Pick a number. Can you find a prime at least that large? Euclid’s argument gives us a way to answer yes, no matter how high you start. I wanted to see how much of that argument I’d have to spell out for a computer.
 
-[[Github repo for this blog series]](https://github.com/ujjwal-9/theorems)
+[Lean](https://leanprover.github.io/theorem_proving_in_lean/) is an open-source proof assistant that started at Microsoft Research. I’m using **Lean 3** here. The short snippets are independent, so try each in a fresh file. The full proof at the end uses mathlib. You can follow along in [my repository](https://github.com/ujjwal-9/theorems).
 
+## What does the computer check?
 
+When we write a proof, we mix words with symbols like $\int$ and $e$. We also skip steps we expect the reader to fill in. A proof assistant needs a way to check every step against its [rules of inference](https://en.wikipedia.org/wiki/List_of_rules_of_inference).
 
-# Introduction
+The idea that made Lean click for me is that it can check a proof in much the same way it checks a function. A proposition is a type. A proof is a term of that type.
 
-Mathematics is characterised by the inferences allowed in the justification for the statements. The justification of one mathematician can be checked by
-another by checking that each inference is between those allowed. 
+Lean’s foundation is a form of *dependent type theory* called the Calculus of Constructions, with inductive types and a hierarchy of non-cumulative universes. [The Lean 3 introduction to type theory](https://leanprover.github.io/theorem_proving_in_lean/dependent_type_theory.html) covers the machinery. For now, let’s ask Lean about a few ordinary expressions.
 
-Mathematicians usually write proofs in natural languages using some special symbols to denote mathematical operations ($$\int$$ - Integration) and objects ($$e$$ - Euler's number). Logicians have agreed upon [rules of inference](https://en.wikipedia.org/wiki/List_of_rules_of_inference) which supports validity of proof.
-
-Since these rules are mechanical, the process of checking is also mechanical as of now. But with advent of interactive theorem proving assistant it is possible to represent these proof in a manner that a machine can verify. One such proof assistant is lean (among other like Coq).
-
-# Background on Lean
-
-> Lean = Functional Programming + Logic
-
-Lean encodes formal language in a version of **dependent type theory** (alternative to set theory) called *Calculus of Constructions*, with a countable hierarchy of non-cumulative universes and inductive types.
-
-The only two things Lean can do is:
-1. create terms 
-2. check their types 
-
-By iterating these two operations one can teach Lean to verify complex mathematical proofs.
-
-Lets first look at simple type theory.
-
-## Simple Type Theory
-
-Everything is a set, including numbers, functions, triangles, stochastic processes, and Riemannian manifolds. Using these sets we can construct rich mathematical intutions. But it will be helpful if we can manage and keep track of the various kinds of mathematical objects we are working with.
-
-*Type theory* states that every mathematical expression has a type. For example, $$x$$ may denote natural numbers and $$f(x)$$ may denote function on natural numbers maping them to lets say complex numbers. Such types conversions also make simple type theory even more powerful.
-
-Lets see how we declare mathematical objects in lean and declare their types.
+### Start with a name and a type
 
 ```lean
 constant m : nat        -- m is a natural number
@@ -54,9 +30,9 @@ constants b1 b2 : bool  -- declare two constants at once
 #check b1 || b2         -- boolean or
 ```
 
-`constant` and `constants` commands introduce new constant symbols into the working environment. `#check` command asks Lean to report their types.
+The commands `constant` and `constants` introduce names. We haven’t said which natural number `m` is, yet Lean already knows enough to answer `#check m`.
 
-Lets see how we convert make new types out of others.
+### What if we leave out an argument?
 
 ```lean
 constants m n : nat
@@ -71,17 +47,13 @@ constant F : (nat → nat) → nat   -- a "functional"
 #check g m n                     -- ℕ
 ```
 
-Thing to note from above example: 
-1. Application of a function f to a value x is denoted `f x`. 
-2. Arrows associate to the right, example. *the type of g is nat → (nat → nat)*. Thus g is a function that takes natural numbers and returns another function that takes a natural number and returns a natural number. 
+Compare `#check g m n` with `#check g m`. One gives us a number. The other gives us a function waiting for another number.
 
-Type theory also allows for partial application of a function where, as told in point 2 above, `g m` is a function that waits for argument `n` to return `g m n`.
+That works because Lean reads `nat → nat → nat` as `nat → (nat → nat)`. The arrow groups to the right. Applying the function works in the opposite direction, so `g m n` means `(g m) n`.
 
-> **Currying**, redefining a function to look like other.
+Writing a function of several arguments as a chain of single-argument functions is called *currying*. Supplying just the first argument, as in `g m`, is *partial application*.
 
-## Types as Objects
-
-Leans dependent type theory extends simple type theory by making types as object of study themselves. We can also declare new constants and constructors for types.
+### Types can be arguments too
 
 ```lean
 constants α β : Type
@@ -100,7 +72,7 @@ constant G : Type → Type → Type
 #check G α nat           -- Type
 ```
 
-Type list α denotes the type of lists of elements of type α.
+The interesting line here is `#check G α`. We’ve just done partial application again, this time with a type. A practical example is `list`. Give it the type of the elements and you get the type of the whole list.
 
 ```lean
 constant α : Type
@@ -109,7 +81,7 @@ constant α : Type
 #check list nat  -- Type
 ```
 
-> Lean has an infinite hierarchy of types. It's type also has type.
+What type does `Type` have? Try going up a few levels.
 
 ```lean
 #check Type     -- Type 1
@@ -117,13 +89,11 @@ constant α : Type
 #check Type 2   -- Type 3
 ```
 
-## Functions
+### Write a function
 
-How do we create a function from another expression? We use process known as *abstraction*, or *lambda abstraction*.
+So far we’ve declared functions without saying what they do. *Lambda abstraction* lets us give a rule for computing the result. For example, $f(x) = x + 5$ becomes `λ x : nat, x + 5`.
 
-`x: α` and `t: β`. `fun x : α, t` is equivalent with `λ x : α, t`. Both are object of type α → β.
-
-Example. $$f(x) = x + 5$$, where $$x$$ is natural number. It is translated in lean as `λ x : nat, x + 5`
+Lean 3 accepts both `fun x : α, t` and `λ x : α, t`. If the expression `t` has type `β`, the function has type `α → β`.
 
 ```lean
 constants α β  : Type
@@ -146,34 +116,21 @@ constant p : α → α → bool
 #check λ x y, h (f x) y                    -- α → β → α
 ```
 
->  Expression `λ x : α, x` denotes the identity function on α
+The simplest example is `λ x : α, x`, the identity function. Sometimes Lean can infer the input type from the body, as in `λ x, g (f x)`. Compare the last two lines above to see what we can leave out.
 
-> We can leave type annotations on the variable, lean will infer it.
+## Back to the primes
 
-`λ x, g (f x)` == `λ x : α, g (f x)`  
+In [Book IX, Proposition 20](https://mathcs.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html), Euclid illustrates the argument with three primes. Take 2, 3 and 5. Their [least common multiple](https://mathcs.clarku.edu/~djoyce/java/elements/bookIX/propIX14.html) is 30. Add one and you get 31, another prime.
 
+What if we get a composite number instead? That’s the part worth pausing over.
 
-# Example
+Start with any finite list of primes and let $m$ be their least common multiple. Each prime on the list leaves a remainder of one when we divide $m+1$ by it. If $m+1$ is composite, it still [has a prime divisor](https://mathcs.clarku.edu/~djoyce/java/elements/bookVII/propVII31.html). That divisor has to be new.
 
-Here we prove that **prime numbers are more than any assigned multitude of prime numbers**.
+### A small change for Lean
 
-> This proposition states that there are more than any finite number of prime numbers, that is to say, there are infinitely many primes.
+Instead of carrying a list around, we can start with a bound $N$. Every prime up to $N$ divides $N!$. Take the smallest prime factor $p$ of $N!+1$. If $p$ were below the bound, it would divide both $N!$ and $N!+1$, so it would divide their difference, one. That’s impossible for a prime.
 
-## Outline of proof
-
-[Source](https://mathcs.clarku.edu/~djoyce/java/elements/bookIX/propIX20.html)
-
-1. Suppose that there are n primes, a1, a2, ..., an. Euclid, as usual, takes an specific small number, n = 3, of primes to illustrate the general case. Let m be the least common multiple of all of them. 
-> The least common multiple was also considered in proposition [IX.14](https://mathcs.clarku.edu/~djoyce/java/elements/bookIX/propIX14.html). It wasn’t noted in the proof of that proposition that the least common multiple of primes is their product, and it isn't noted in this proof, either.
-
-2. Consider the number m + 1. If it’s prime, then there are at least n + 1 primes.
-
-3. So suppose m + 1 is not prime. Then according to [VII.31](https://mathcs.clarku.edu/~djoyce/java/elements/bookVII/propVII31.html), some prime g divides it. But g cannot be any of the primes a1, a2, ..., an, since they all divide m and do not divide m + 1. Therefore, there are at least n + 1 primes. Q.E.D.
-
-4. This proposition is not used in the rest of the Elements.
-
-
-## Lean Proof
+Here’s how the pieces show up in the code. The line `use p` supplies a candidate. The next command, `split`, leaves two things to check. Is it big enough? Is it prime?
 
 ```lean
 -- Definitions about natural numbers and primes
@@ -183,7 +140,7 @@ import data.nat.prime
 import tactic.linarith
 
 -- Define namespace, which is natural numbers in this case
-open nat 
+open nat
 
 
 -- Define theorem or goal to prove
@@ -196,13 +153,13 @@ begin
   -- Continue with proof as mentioned in link provided in header
   -- let M to be N! + 1 : local definition
   let M := factorial N + 1,
-  
+
   -- let p be smallest prime factor of M which is not 1
   let p := min_fac M,
 
 
   -- define supporting hypothesis pp, p is prime
-  have pp : prime p := 
+  have pp : prime p :=
   -- begin proof for supporting p being prime
   begin
     -- minimum factor of a number is prime, but what about if M = 1
@@ -221,14 +178,14 @@ begin
 
   -- proof by contradiction so it should output False
   {by_contradiction,
-   
-   /- hypothesis h1, p divides N! + 1 proved by  
+
+   /- hypothesis h1, p divides N! + 1 proved by
    min_fac_dvd : ∀ (n : ℕ), n.min_fac ∣ n
    -/
-   have h₁ : p ∣ factorial N + 1 := min_fac_dvd M, 
-   
+   have h₁ : p ∣ factorial N + 1 := min_fac_dvd M,
+
    -- hypothesis h2, p divides N!
-   have h₂ : p ∣  factorial N := 
+   have h₂ : p ∣  factorial N :=
    begin
      refine pp.dvd_factorial.mpr _,
      -- proved p <= N, using hypothsis h
@@ -245,18 +202,13 @@ begin
 end
 ```
 
-# References
+I like the last line, `exact pp`. We already proved that $p$ is prime on the way to showing it’s large enough, so Lean lets us use that proof again.
 
-{% bibliography --file intro-to-lean %}
+## References
 
-<!-- [Theorem proving in lean](https://leanprover.github.io/theorem_proving_in_lean/)
-
-[lean-forward.github.io](https://lean-forward.github.io/logical-verification/2020/)
-
-[Natural Number Game By Kevin Buzzard and Mohammad Pedramfar.](https://wwwf.imperial.ac.uk/~buzzard/xena/natural_number_game/)
-
-[Formalizing 100 theorems](http://www.cs.ru.nl/~freek/100/index.html)
-
-[Xena Project](https://xenaproject.wordpress.com/)
-
-[The Future of Mathematics?](https://www.youtube.com/watch?v=Dp-mQ3HxgDE&ab_channel=MicrosoftResearch) -->
+- [Theorem Proving in Lean — Theorem Proving in Lean 3.23.0 documentation](https://leanprover.github.io/theorem_proving_in_lean/)
+- [Logical Verification 2020–2021](https://lean-forward.github.io/logical-verification/2020/)
+- [The Natural Number Game](https://www.ma.imperial.ac.uk/~buzzard/xena/natural_number_game/)
+- [Formalizing 100 Theorems, Mario Carneiro](https://www.cs.ru.nl/~freek/100/index.html)
+- [Xena | Mathematicians learning Lean by doing.](https://xenaproject.wordpress.com/)
+- [The Future of Mathematics? - YouTube](https://www.youtube.com/watch?v=Dp-mQ3HxgDE)

@@ -1,62 +1,69 @@
 ---
-layout: post
 title:  "Introduction to Diffusion Models"
+description: "A closer look at the small decisions that turn random noise into a picture."
 date:   2023-10-12
-title_include: true
 categories: blog
 ---
 
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  <!-- tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}, -->
-  jax: ["input/TeX","output/HTML-CSS"],
-  displayAlign: "left",
-  "HTML-CSS": { scale: 110}
-});
-</script>
+Start with a photograph. Add a little Gaussian noise, then a little more, until you can barely make out the subject. Now imagine I hand you only the noisy result. Which pixel would you change first? And by how much?
 
-Diffusion models have emerged as a powerful class of generative models, particularly in generating high-quality images. They operate by progressively adding noise to training data and then learning to reverse this process, effectively generating new data samples from random noise. This approach is deeply rooted in concepts from statistical physics and stochastic differential equations (SDEs).
+The part of diffusion models I find most interesting is how little we need to ask at each step. We can learn a direction to move in, take a small step, then ask the same question again.
 
-## Generative Modeling and the Role of the Score Function
+## Which way looks more like the data?
 
-In generative modeling, our goal is to estimate a data distribution $$q_{\text{data}}(x)$$ using a model $$p_{\theta}(x)$$ parameterized by $$\theta$$. A key concept in this context is the *score function*, defined as the gradient of the log-density of the data distribution:
+Think of a whole image as one point $x$, with a coordinate for each pixel value. Some neighborhoods of that space contain lots of plausible images. Others are mostly static.
 
-$$s(x) = \nabla_x \log q_{\text{data}}(x)$$
+In generative modeling, we want a model $p_\theta(x)$ that approximates the data distribution $q_{\text{data}}(x)$. One way in is to ask how the log density changes when we nudge the image. Its gradient is called the *score*.
 
-This score function provides the direction in which the data density increases most rapidly and is instrumental in guiding the generation of new samples.
+$$
+s(x) = \nabla_x \log q_{\text{data}}(x)
+$$
 
-## Langevin Dynamics and the Fokker-Planck Equation
+The subscript on $\nabla_x$ matters. We’re changing the image here. The score points in the direction of steepest increase in log density at that particular image.
 
-Langevin dynamics describe the evolution of a system under both deterministic forces and stochastic noise. In the context of diffusion models, they are used to sample from a distribution by iteratively updating samples with both gradient information (from the score function) and Gaussian noise:
+## Why put noise back in?
 
-$$x_{t+1} = x_t + \frac{\epsilon}{2} s(x_t) + \sqrt{\epsilon} z_t$$
+Following the score uphill sounds like a good idea until you think about where you’d end up. You could settle at a peak and stay there. A sampler should also explore the space around that peak.
 
-where $$\epsilon$$ is a step size and $$z_t \sim \mathcal{N}(0, I)$$ is Gaussian noise. The corresponding Fokker-Planck equation describes the time evolution of the probability density function of the system's state, ensuring that, under appropriate conditions, the samples converge to the target distribution.
+*Langevin dynamics* gives us a useful example from statistical physics. Here’s a discrete update.
 
-## Constructing the Forward and Reverse Processes
+$$
+x_{t+1} = x_t + \frac{\epsilon}{2} s(x_t) + \sqrt{\epsilon}\,z_t
+$$
 
-Diffusion models define a forward process that gradually adds noise to the data, transforming it into a simple prior distribution (e.g., Gaussian). This process can be modeled as a stochastic differential equation:
+The step size is $\epsilon$. The middle term follows the score, and the last term adds a fresh draw of Gaussian noise, $z_t \sim \mathcal{N}(0,I)$, scaled by $\sqrt{\epsilon}$.
 
-$$dx = f(x, t)\, dt + g(t)\, dW_t$$
+That equation follows one sample. Imagine running many copies of the experiment and watching the whole cloud of points move. The Fokker–Planck equation describes how the density of that cloud evolves in continuous time. Under suitable conditions, the target distribution is stationary for the Langevin process. A finite step size introduces some error.
 
-where $$f(x, t)$$ is a drift term, $$g(t)$$ is a diffusion coefficient, and $$W_t$$ represents a Wiener process. The reverse process, which aims to denoise and generate new samples, follows a similar SDE but with time running backward.
+## What happens to the photograph?
 
-## Estimating the Score Function
+Now let the noise level change over time. A **forward process** gradually turns our training images into something close to a simple distribution, typically a Gaussian. We can describe it with a stochastic differential equation.
 
-A critical challenge in diffusion models is accurately estimating the score function $$s(x)$$. One effective method is *denoising score matching*, which involves training a neural network to predict the gradient of the log-density of noisy data. The objective function for this training is:
+$$
+dx = f(x,t)\,dt + g(t)\,dW_t
+$$
 
-$$\mathbb{E}_{q_{\sigma}(x)} \left[ \frac{1}{2} \left\| s_{\theta}(x) - \nabla_x \log q_{\sigma}(x) \right\|^2 \right]$$
+The drift $f$ describes the predictable part of the motion. The coefficient $g$ controls the size of the random fluctuations, and $W_t$ is a Wiener process.
 
-where $$q_{\sigma}(x)$$ is the distribution of data corrupted with noise of level $$\sigma$$. By minimizing this objective, the model learns to approximate the true score function, enabling effective sample generation.
+To generate a picture, we start at the noisy end. The [reverse-time equation](https://arxiv.org/abs/2011.13456) needs an extra ingredient in its drift, the score of the image distribution **at the current noise level**. A sensible change to a nearly clean photograph could be useless when the picture is still mostly static.
 
-## Training and Sampling with Diffusion Models
+## How can we learn a score we don’t know?
 
-Training a diffusion model involves two main steps:
+Let $q_\sigma$ be the distribution of images after adding noise with standard deviation $\sigma$. At a fixed noise level, here’s the error we’d like to minimize.
 
-1. **Defining a Noise Schedule**: Set a schedule for the noise levels to be added during the forward process, typically increasing over time.
+$$
+\mathbb{E}_{q_{\sigma}(x)}
+\left[\frac{1}{2}\left\|s_\theta(x)-\nabla_x\log q_\sigma(x)\right\|^2\right]
+$$
 
-2. **Learning to Denoise**: Train a neural network to reverse the noising process by estimating the score function at various noise levels.
+There’s a catch. We have samples from $q_\sigma$, but we don’t know its log density. How do we get a training target?
 
-Once trained, sampling from the model is achieved by starting with random noise and iteratively applying the learned reverse process to generate data samples that resemble the training data distribution.
+We added the noise ourselves. Given a clean image, we know exactly how we generated its noisy partner. *Denoising score matching* uses the score of that known corruption process as the target. Averaged over the possible clean images behind a noisy one, it gives the score we were after. [Yang Song’s explanation](https://yang-song.net/blog/2021/score/) goes into the details.
 
-> **Follow me on Twitter [@theujjwal9](https://twitter.com/theujjwal9)**
+## From one step to a picture
+
+During training, we choose a noise schedule, draw a noise level, corrupt an image and train a network to estimate the score at that level. We repeat this across the schedule.
+
+At sampling time, we start with random noise and use those estimates to work back toward the clean end. That changes the question I started with. There’s no original photograph waiting to be recovered. Each run can produce a different picture.
+
+[Find me on Twitter](https://twitter.com/theujjwal9)

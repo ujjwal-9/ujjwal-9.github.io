@@ -1,0 +1,53 @@
+---
+import Site from './Site.astro';
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/source-serif-4/wght-italic.css';
+import 'katex/dist/katex.min.css';
+import '../styles/prose.css';
+import type { MarkdownHeading } from 'astro';
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  headings: MarkdownHeading[];
+  notes?: boolean;
+}
+const { title, description, image, headings, notes } = Astro.props;
+const sections = headings.filter(({depth})=>depth===2);
+---
+<Site title={title} description={description} image={image}>
+  <div class="progress"></div>
+  <article class="reader page">
+    <header>
+      {!notes && <a class="back" href="/writings">← All writing</a>}
+      <h1>{title}</h1>
+      {description && <p class="standfirst">{description}</p>}
+      <slot name="byline"/>
+    </header>
+    {sections.length > 1 && <details>
+      <summary>On this page</summary>
+      <nav aria-label="Article sections">
+        {sections.map(({slug,text}) => <a href={`#${slug}`}>{text}</a>)}
+      </nav>
+    </details>}
+    <div class="prose"><slot/></div>
+    <slot name="after"/>
+  </article>
+</Site>
+<style>
+  .progress { display: none }
+  @supports (animation-timeline: scroll()) {
+    .progress { display: block; height: 3px; position: fixed; top: 0; width: 100%; background: var(--orange); transform-origin: left; animation: read linear both; animation-timeline: scroll(); z-index: 5 }
+    @keyframes read { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+  }
+  .reader { width: min(88%, 700px); margin: auto; padding-top: clamp(2.7rem,5vw,5rem) }
+  .back { display: inline-block; margin-bottom: 2rem; color: var(--rust); font-size: .93rem }
+  h1 { font-size: clamp(3.2rem,5.9vw,5.1rem); line-height: 1.01; overflow-wrap:anywhere }
+  .standfirst { font-size: clamp(1.2rem, 2vw, 1.48rem); line-height: 1.4; color: #51574a; letter-spacing: -.026em; margin: 1.3rem 0 1.6rem; text-wrap: pretty }
+  details { margin-top: 2rem; padding-block: .85rem; border-block: 1px solid var(--line); font-size: .92rem }
+  summary { cursor: pointer; font-weight: 560; list-style: none }
+  summary::-webkit-details-marker { display: none }
+  summary::after { content: '+'; float: right; color: var(--rust) }
+  details[open] summary::after { content: '−' }
+  nav { display: grid; gap: .5em; margin-block: .8rem .3rem; color: var(--muted) }
+</style>

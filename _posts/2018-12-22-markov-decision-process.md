@@ -1,108 +1,84 @@
 ---
-layout: post
-title:  "Markov Decision Process: A Framework for Decision Making"
+title:  "Markov decision processes and the limits of what we can see"
 date:   2018-12-22
-title_include: true
 categories: blog
+description: "Chess and poker show how much of the past a decision-maker needs to remember."
 ---
 
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  <!-- tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}, -->
-  jax: ["input/TeX","output/HTML-CSS"],
-  displayAlign: "left",
-  "HTML-CSS": { scale: 110}
-});
-</script>
+Imagine walking up to a chess game halfway through. Someone gives you the board position, whose turn it is, and the extra details the rules require, like castling rights and repetition history. You have what you need to choose a move.
 
-Markov Decision Process (MDP) provides a mathematical framework for modeling decision-making in situations where outcomes are partly random and partly under the control of a decision-maker. Let's dive into how MDPs help us understand different types of environments and decision-making scenarios.
+Now sit down in the middle of a poker hand. You can see your cards, the community cards and the pot. Would you want to know who raised on the previous round?
 
-## Types of Decision Environments
+That’s the question I use to think about **observability**. How much does the latest observation leave out?
 
-Decision environments can be categorized along several dimensions:
+## What counts as a state?
 
-1. Complete vs Incomplete Information
-2. Fully Observable vs Partially Observable 
-3. Competitive vs Collaborative
-4. Static vs Dynamic
-5. Deterministic vs Stochastic
+A Markov decision process (MDP) describes an agent choosing an action, earning a reward and moving to a new state. The agent can influence the outcome, and chance can play a role too.
 
-Today, we'll focus on observability in environments and how it impacts decision-making.
+You can describe a game in several ways. Is the information complete? Are players competing or cooperating? Can things change while you think? Are outcomes deterministic or random? Observability asks a separate question about what the agent can see right now.
 
-## Fully Observable Environments
-
-In a fully observable environment, the agent has complete information about the current state of the system. Mathematically, we can represent this as:
-
-$$s_t = f(o_t)$$
-
-where:
-- $$s_t$$ is the true state at time t
-- $$o_t$$ is the observation at time t
-- $$f$$ is a direct mapping function
-
-### Example: Chess
-Consider a chess game. The state space can be represented as:
-
-$$S = \{s_1, s_2, ..., s_n\}$$
-
-where each $$s_i$$ represents a possible board configuration. The optimal policy $$\pi^*$$ depends only on the current state:
-
-$$\pi^*(s) = \arg\max_a Q(s,a)$$
-
-where $$Q(s,a)$$ is the action-value function representing the expected future reward.
-
-## Partially Observable Environments
-
-In partially observable environments, the agent cannot directly observe the true state. Instead, it maintains a belief state based on past observations. This can be represented as:
-
-$$b_t = P(s_t | o_1, o_2, ..., o_t)$$
-
-where:
-- $$b_t$$ is the belief state at time t
-- $$s_t$$ is the true state
-- $$o_1, o_2, ..., o_t$$ are observations up to time t
-
-### Example: Poker
-In poker, the optimal policy depends on both current observation and history:
-
-$$\pi^*(b_t) = \arg\max_a \sum_{s \in S} b_t(s)Q(s,a)$$
-
-where $$b_t(s)$$ represents the probability of being in state $$s$$ given the history of observations.
-
-## The Markov Property
-
-The key distinction lies in the Markov property. In fully observable environments:
-
-$$P(s_{t+1}|s_t, s_{t-1}, ..., s_1) = P(s_{t+1}|s_t)$$
-
-This means the future is independent of the past given the present. However, in partially observable environments, we need to maintain a history:
-
-$$P(s_{t+1}|o_t, o_{t-1}, ..., o_1) \neq P(s_{t+1}|o_t)$$
-
-## Real-World Applications
-
-Consider a self-driving car:
-- **Fully Observable**: Highway driving with clear weather and perfect sensor data
-- **Partially Observable**: Urban driving in fog where past observations help predict hidden obstacles
-
-The mathematical framework for decision-making changes based on observability:
+In a fully observable setting, the observation $o_t$ is enough to recover the state $s_t$ at time $t$.
 
 $$
-V(s) = \max_a \left[R(s,a) + \gamma \sum_{s'} P(s'|s,a)V(s')\right]
+s_t = f(o_t)
 $$
 
-where:
-- $$V(s)$$ is the value function
-- $$R(s,a)$$ is the reward function
-- $$ \gamma $$ is the discount factor
-- $$
-P(s'|s,a)
-$$ is the transition probability
+In the chess example, each possible game state is an element of a set
 
-This equation, known as the Bellman equation, takes different forms depending on whether we're dealing with fully or partially observable environments.
+$$
+S = \{s_1, s_2, \ldots, s_n\}.
+$$
 
-## Conclusion
+To model the game from one player’s perspective, suppose the opponent follows a fixed strategy. If we know the expected return from choosing action $a$ in state $s$ and playing optimally afterward, we can pick the action with the highest value.
 
-Understanding the observability of an environment is crucial for designing effective decision-making systems. While fully observable environments like chess can rely solely on current state information, partially observable environments like poker require sophisticated belief state tracking and historical information processing.
+$$
+\pi^*(s) = \arg\max_a Q^*(s,a)
+$$
 
-The mathematical frameworks we've explored help us design better algorithms for each type of environment, leading to more effective decision-making systems in real-world applications.
+Here $\pi^*$ is an optimal policy, a rule for choosing a move. The function $Q^*$ scores the choices.
+
+## What the past can still tell us
+
+The **Markov property** says that once we know the current state and action, earlier states add nothing to our prediction of the next state.
+
+$$
+P(s_{t+1} \mid s_t,a_t,\ldots,s_1) = P(s_{t+1} \mid s_t,a_t)
+$$
+
+The same needn’t hold for observations. Two poker hands might look alike now, yet an earlier bet could change what we think the other player is holding.
+
+$$
+P(s_{t+1} \mid o_t,a_t,\ldots,o_1) \ne P(s_{t+1} \mid o_t,a_t)
+$$
+
+One way to keep track of that uncertainty is a **belief state**. In a partially observable MDP (POMDP), it assigns a probability to each possible state given the observations and actions so far.
+
+$$
+b_t(s) = P(s_t=s \mid o_1,a_1,\ldots,a_{t-1},o_t)
+$$
+
+After a raise, you might put more weight on hands that would explain it. The underlying game can still be Markov even when you can’t see all of it.
+
+### Is averaging enough?
+
+One tempting rule is to score each action as if we could see the hidden cards, then average those scores using our beliefs.
+
+$$
+\pi(b_t) = \arg\max_a \sum_{s \in S} b_t(s) Q^*(s,a)
+$$
+
+There’s a catch. The fully observable scores assume we’ll know the state on the next move. If we’ll still be guessing, that shortcut can miss the value of an action that helps us learn something. An [optimal policy for a POMDP](https://people.csail.mit.edu/lpk/papers/aij98-pomdp.pdf) accounts for how our beliefs can change after each observation.
+
+## Looking one move ahead
+
+For a fully observed MDP, the Bellman optimality equation ties the reward we get now to the value of where we might end up.
+
+$$
+V^*(s) = \max_a \left[R(s,a) + \gamma \sum_{s'} P(s' \mid s,a)V^*(s')\right]
+$$
+
+Here $R(s,a)$ is the expected immediate reward. The sum weights each possible next state’s value by its transition probability, and the discount factor $\gamma$ determines how much future rewards count. With partial observations, we can apply the same idea to transitions between beliefs.
+
+Imagine a car approaching a crossing in fog. A pedestrian was visible a moment ago and has just disappeared from view. In an idealized system with perfect sensors, the current state would tell us where that person is. In fog, the previous glimpse still matters.
+
+That’s a useful test for any proposed state. Can two histories lead to the same snapshot and still call for different decisions? If so, look for what the snapshot left out.

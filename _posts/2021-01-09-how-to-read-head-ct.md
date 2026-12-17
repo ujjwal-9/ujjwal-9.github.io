@@ -1,422 +1,206 @@
 ---
-layout: post
-title:  "How to read HeadCT"
+title: "How to Read a Head CT"
+description: "A collection of annotated head CT cases showing where blood collects and how it changes the structures around it."
 date:   2021-01-09
-title_include: true
 categories: blog
 image_url: /assets/img/read-ct/cover.jpg
 ---
 
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  <!-- tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}, -->
-  jax: ["input/TeX","output/HTML-CSS"],
-  displayAlign: "left",
-  "HTML-CSS": { scale: 100}
-});
-</script>
+An older patient arrives with sudden confusion. A head CT shows a large dark patch in the right frontal lobe. There’s an obvious finding on the scan. Does it explain what’s happening today?
 
-This blogs talks about how to read head ct scans and how to identify different types of bleeds.
-
-# Introduction
-
-Head CT is also called Brain CT. It refers to computed tomography examination of the brain and surrounding structures. It can be performed in 2 ways:
-1. Non-Contrast Study
-2. Contrast Study
-
-
-**Preparation:**
-
-Without Contrast: No preparation is required.
-
-With Contrast:
-1. Only one CT contrast study should be scheduled within a 48 hour period.
-2. BUN & Creatinine must be done within 72 hours of the scan.
-3. Nothing but clear liquid after midnight before the scan.
-4. NPO 4 hours prior to exam (no food or drink).
-
-During examination of CT scans, it is important to review old scans as they may provide information which is as clinically important as the current scans
-
-**For example**:
-
-{% maincolumn 'https://www.radiologymasterclass.co.uk/images/ct/ct-brain/pathology/previous.jpg' 'Example of how past cases may influence diagnosis and treatment.' %}
-![]()
-
-> This elderly patient - who presented with acute confusion - has a large area of low density in the right frontal lobe seen on the current CT Review of a previous CT revealed that the abnormality in the brain was not new, but related to an infarct which occurred 5 months earlier The current CT appearances were not the cause of the acute confusion (urinary tract infection in this case)
-
-[Source](https://wwww.radiologymasterclass.co.uk/tutorials/ct/ct_acute_brain/ct_brain_details)
-
-# Approach
-
-In emergency situations radiologists tend to follow this mnemonic: **Blood Can Be Very Bad** (BCBVB).
-
- B: blood
-
-> look for epidural hematoma, subdural hematoma, intraparenchymal hemorrhage, intraventricular hemorrhage, subarachnoid hemorrhage and (also) extracranial hemorrhage 
-
- C: cisterns
-
-> look for the presence of blood, effacement and asymmetry in four key cisterns (perimesencephalic, suprasellar, quadrigeminal and Sylvian cisterns)
-
- B: brain
-
-> look for asymmetry or effacement of the sulcal pattern, gray-white matter differentiation (including the insular ribbon sign), structural shifts and abnormal hypodensities (e.g. air, edema, fat) or hyperdensities (e.g. blood, calcification)
-
- V: ventricles
-
-> look for intraventricular hemorrhage, ventricular effacement or shift and for hydrocephalus 
-
-B: bone
-    
-> look for skull fractures (especially basal) on bone windows (soft tissue swelling, mastoid air cells and paranasal sinuses fluid in the setting of trauma should raise the possibility of a skull fracture; intracranial air means that the skull and the dura have been violated somewhere)
-
-[Source](https://radiopaedia.org/articles/emergency-ct-head-mnemonic?lang=us)
-
-
-To look for these neuropathology, there is a 3 step process:
 <figure>
-<img src="/assets/img/read-ct/step1.png" width=400>
-<figcaption>Step 1</figcaption>
-</figure>
-<figure>
-<img src="/assets/img/read-ct/step2.png" width=400>
-<figcaption>Step 2</figcaption>
-</figure>
-<figure>
-<img src="/assets/img/read-ct/step3.png" width=400>
-<figcaption>Step 3</figcaption>
+<img src="https://www.radiologymasterclass.co.uk/images/ct/ct-brain/pathology/previous.jpg" alt="Head CT comparison showing the right frontal abnormality on an earlier study">
+<figcaption>Two scans from the same patient. <a href="https://www.radiologymasterclass.co.uk/tutorials/ct/ct_acute_brain/ct_brain_details">Radiology Masterclass</a></figcaption>
 </figure>
 
+An earlier scan supplies the missing detail. That patch dates back to an infarct five months earlier. In this case a urinary tract infection explained the new confusion.
 
-**For this blog, we focus on bleeds/hemorrhage and its subtypes.**
+I like this example because it gives me a question to carry through the rest of these cases. What has changed, and what evidence do I have for that?
 
-The following points can be used as a guide to assess a brain CT to demonstrate/exclude a hemorrhage. 
+## Getting oriented
 
-**Brain parenchyma**
-- is there asymmetry anywhere or obliteration of the gyri sulci pattern? 
-- abnormal gray-white matter differentiation?  
-- hypo/hyperdense abnormalities? 
+A head CT shows the brain and surrounding structures. Some studies use intravenous contrast. These notes focus on how bleeding can look on a noncontrast scan. If you’re preparing for a scan, follow your imaging team’s instructions. [RadiologyInfo](https://www.radiologyinfo.org/en/info/headct) covers what to expect, and the [ACR contrast manual](https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Contrast-Manual) discusses fasting and kidney function assessment.
 
-**Hemorrhage**
-- type/cause/location? 
-- subarachnoid cisterns; obliteration of the W shape, pentagon, moon shape, Sylvian fissure? 
-- mass effect or signs of herniation?  is there still space around the brain stem?
+I use these images as study notes. A clinical interpretation needs the full series, the patient’s history and a trained reader. My [notes on CT anatomy](/articles/21/ct-brain-anatomy) cover the landmarks first.
 
-**Ventricular system**
-- hydrocephalus? 
-- intraventricular blood? 
+### Five things to look at
 
-**Bone**
-- extracranial soft tissue swelling?  
-- fracture? Pneumocephalus? 
-- normal air content of the sinuses and the mastoid?  Air-fluid (blood) levels in the sinus? (CAUTION: fracture!)
+The mnemonic [Blood Can Be Very Bad](https://radiopaedia.org/articles/emergency-ct-head-mnemonic?lang=us) gives me a way to revisit the same slice with a different question each time.
 
-**Old examinations**
-- new findings?
+1. **Blood.** Is there a collection in the tissue, around the brain or inside a ventricle? Is there bleeding outside the skull?
+2. **Cisterns.** Are the fluid spaces around the brainstem still visible? Compare the perimesencephalic, suprasellar, quadrigeminal and Sylvian cisterns for blood, asymmetry or compression.
+3. **Brain.** Do the grooves look similar on both sides? Is the boundary between gray and white matter still clear, including along the insula? Edema, air and fat can look dark. Blood and calcification can both look bright.
+4. **Ventricles.** Are they enlarged, compressed or displaced? Is there blood where we expect to see cerebrospinal fluid (CSF)?
+5. **Bone.** On bone windows, is there a fracture, especially at the skull base? After trauma, nearby swelling, air inside the skull or fluid in the sinuses or mastoid air cells can offer clues.
 
+I grouped those questions into three sketches while studying. The first covers brain tissue, the second covers the spaces around it and the ventricular system, and the third covers bone.
 
-# Hemorrhage Categorization
+<figure>
+<img alt="Diagram of parenchymal review for midline shift and changes in density" src="/assets/img/read-ct/step1.png" width=400>
+<figcaption>1. Brain tissue and the midline</figcaption>
+</figure>
 
-When a blood vessel within the skull is ruptured or leaks, it is called **Intracranial hemorrhage (ICH)** 
+<figure>
+<img alt="Diagram of collections around the brain, ventricular findings and dural venous thrombosis" src="/assets/img/read-ct/step2.png" width=400>
+<figcaption>2. Extra-axial spaces and ventricles</figcaption>
+</figure>
 
-ICH encompasses many conditions characterized by the extravascular accumulation of blood within different intracranial spaces. Following categorization is based on locaiton:
+<figure>
+<img alt="Diagram of skull fractures and paranasal sinuses" src="/assets/img/read-ct/step3.png" width=400>
+<figcaption>3. Bone and paranasal sinuses</figcaption>
+</figure>
 
+## Where is the blood?
 
-> **Intra-axial hemorrhage** is bleeding within the brain itself, or cerebral hemorrhage. This category includes intraparenchymal hemorrhage (bleeding within the brain tissue) and intraventricular hemorrhage (bleeding within the brain's ventricles).
+**Intracranial** means anywhere inside the skull. **Intracerebral**, or **intraparenchymal**, is more specific. The blood is in the brain tissue itself. Collections around the brain are called **extra-axial**. I’ll discuss blood in the ventricles separately because it can reach them from more than one place.
 
-Subtypes:
-
-**intracerebral hemorrhage**
-- lobar hemorrhage
-- hypertensive hemorrhage
-    - basal ganglia hemorrhage
-    - pontine hemorrhage
-    - cerebellar hemorrhage
-
-Intracerebral hemorrhage also called intraparenchymal cerebral hemorrhage, is a subset of an intracranial hemorrhage. It is the acute accumulation of blood within the parenchyma (tissues) of the brain. 
-
-> **Extra-axial hemorrhage**, bleeding that occurs within the skull but outside of the brain tissue, falls into three subtypes: Epidural hemorrhage (extradural hemorrhage) which occur between the dura mater (the outermost meninx) and the skull, is caused by trauma.
-
-Subtypes:
-- extradural hemorrhage (EDH)
-- intralaminar dural hemorrhage
-- subdural hemorrhage (SDH)
-- subarachnoid hemorrhage (SAH)
-- intraventricular hemorrhage (IVH)
-- subpial hemorrhage
-
-
-Lets look at above mentioned neuropathology based on 3 steps metioned in Introduction:
-
-## Brain Parenchyma
-
-> Intra-axial hemorrhages
+As you compare the [examples of intracranial hemorrhage](https://pmc.ncbi.nlm.nih.gov/articles/PMC5307932/), notice how the space available to the blood changes the shape of the collection. *Hyperdense* means brighter than the tissue we’re comparing it with, *hypodense* means darker and *isodense* means about the same.
 
 ### Lobar hemorrhage
 
-Location : `Lobar -> Lobes` 
-
-**Hyperdense collection of blood**, located superficially within the lobes of the brain (i.e. not in the basal ganglia).
-
-They are usually large and more common in elderly patients.
-
+Here the bright collection sits in a cerebral lobe, closer to the surface than the deep structures we’ll see next. A lobar hemorrhage can extend into the subarachnoid space, the ventricles or, less commonly, the subdural space.
 
 <figure>
-<img src="/assets/img/read-ct/lobar-bleed.png" width=400>
+<img alt="Superficial lobar hemorrhage on axial head CT" src="/assets/img/read-ct/lobar-bleed.png" width=400>
 <figcaption>Case courtesy of Assoc Prof Frank Gaillard, <a href="https://radiopaedia.org/">Radiopaedia.org</a>. From the case <a href="https://radiopaedia.org/cases/10678">rID: 10678</a></figcaption>
 </figure>
 
+### Deeper hemorrhages
 
-Extension into the subdural or subarachnoid and even intraventricular(common to basal ganglia hemorrhage - **hypertensive**) space may be seen.
-
-### Hypertensive hemorrhage
-
-Distribution that matches incidence of hypertensive hemorrhages:
-- 80% around basal ganglia
-- 10% pons
-- 10% cerebellum
+The next three locations are associated with [hypertensive hemorrhage](https://pmc.ncbi.nlm.nih.gov/articles/PMC3726132/). I use the panel below to compare locations. The percentages in the original graphic are rough teaching estimates and can vary across patient groups.
 
 <figure>
-<img src="/assets/img/read-ct/hypertensive-dist.png" width=600>
+<img alt="Three axial scans comparing hemorrhage in the basal ganglia, pons and cerebellum" src="/assets/img/read-ct/hypertensive-dist.png" width=600>
 <figcaption>Hypertensive hemorrhages</figcaption>
 </figure>
 
-
-1- **Basal ganglia hemorrhage**
-
-Name pretty much gives away the location of hemorrhage: around basal ganglia.
-
-**Abnormal Hyperdensity** centered on the basal ganglia or thalamus. It will be characterized as intraparenchymal hemorrhage.
-
+**Basal ganglia and thalamus.** In the first case the bright area is deep in the brain. In the second, follow the blood into the nearby ventricle. We can describe both the original intraparenchymal bleed and its intraventricular extension.
 
 <figure>
-<img src="/assets/img/read-ct/basal-ganglia-bleed.png" width=400>
+<img alt="Hyperdense hemorrhage in the basal ganglia" src="/assets/img/read-ct/basal-ganglia-bleed.png" width=400>
 <figcaption>Case courtesy of Assoc Prof Frank Gaillard, <a href="https://radiopaedia.org/">Radiopaedia.org</a>. From the case <a href="https://radiopaedia.org/cases/2764">rID: 2764</a></figcaption>
 </figure>
 
-
-Often times there may be an intraventricular extension. In this case it also becomes intraventricular hemorrhage.
-
-
 <figure>
-<img src="/assets/img/read-ct/basal-ganglia-bleed-extension.png" width=400>
+<img alt="Deep hemorrhage extending into the ventricular system" src="/assets/img/read-ct/basal-ganglia-bleed-extension.png" width=400>
 <figcaption>Case courtesy of Dr Jeremy Jones, <a href="https://radiopaedia.org/">Radiopaedia.org</a>. From the case <a href="https://radiopaedia.org/cases/6223">rID: 6223</a></figcaption>
 </figure>
 
-
-2- **Pontine hemorrhage**
-
-location: `pontine -> pons`
-
-These bleeds frequently rupture into the 4th ventricle as shown in figure.
-
+**Pons.** The fourth ventricle sits immediately behind the pons. In this example the hemorrhage extends into it.
 
 <figure>
-<img src="/assets/img/read-ct/pontine-bleed.png" width=400>
+<img alt="Pontine hemorrhage adjacent to the fourth ventricle" src="/assets/img/read-ct/pontine-bleed.png" width=400>
 <figcaption>Case courtesy of Assoc Prof Frank Gaillard, <a href="https://radiopaedia.org/">Radiopaedia.org</a>. From the case <a href="https://radiopaedia.org/cases/11062">rID: 11062</a></figcaption>
 </figure>
 
-
-3- **Cerebellar hemorrhage**
-
-location: `cerebellar hemispheres`
-
-It appears as hyperdensity within the cerebellar hemispheres. Extension into the fourth ventricle or subarachnoid space is relatively common.
-
+**Cerebellum.** Look for the bright area within a cerebellar hemisphere. Blood here can also reach the fourth ventricle or the subarachnoid space.
 
 <figure>
-<img src="/assets/img/read-ct/cerebellar-bleed.png" width=400>
+<img alt="A bright hemorrhage in a cerebellar hemisphere" src="/assets/img/read-ct/cerebellar-bleed.png" width=400>
 <figcaption>Case courtesy of Dr Farzad Pirzad, <a href="https://radiopaedia.org/">Radiopaedia.org</a>. From the case <a href="https://radiopaedia.org/cases/9620">rID: 9620</a></figcaption>
 </figure>
 
+## How the layers around the brain shape a bleed
 
+The [extra-axial examples](https://www.radiologymasterclass.co.uk/tutorials/ct/ct_acute_brain/ct_brain_subdural_extradural_subarachnoid) are easier to compare when you know where the dura, arachnoid and pia sit. Start at the skull and work inward.
 
-## Outside Brain Parenchyma
+### Epidural hemorrhage
 
-> Extra-axial hemorrhage
-
-### Extradural hemorrhage
-
-location: `between the inner surface of the skull and outer layer of the dura`
-
-shape: `bi-convex (or lentiform)`
-
+An epidural or extradural hematoma (EDH) collects between the inner surface of the skull and the dura. The typical acute collection is bright and bulges on both sides, giving it a lens shape.
 
 <figure>
-<img src="/assets/img/read-ct/diagram-intracranial-haemorrhage.jpg" width=600>
+<img alt="Diagram of a lens-shaped collection between the dura and skull" src="/assets/img/read-ct/diagram-intracranial-haemorrhage.jpg" width=600>
 <figcaption>Case courtesy of Dr Matt Skalski, <a href="https://radiopaedia.org/">Radiopaedia.org</a>. From the case <a href="https://radiopaedia.org/cases/21542">rID: 21542</a></figcaption>
 </figure>
 
-Extradural hematoma (EDH), also known as an epidural hematoma.
-
-EDHs are **hyperdense**. Depending on their size, secondary features of mass effect (e.g. midline shift, subfalcine herniation, uncal herniation) may be present.
-
-
 <figure>
-<img src="/assets/img/read-ct/extradural-bleed.png" width=400>
-<figcaption>Case courtesy of Dr Sandeep Bhuta , <a href="https://radiopaedia.org/">Radiopaedia.org</a>. From the case <a href="https://radiopaedia.org/cases/4458">rID: 4458</a></figcaption>
+<img alt="Axial CT showing an epidural hematoma" src="/assets/img/read-ct/extradural-bleed.png" width=400>
+<figcaption>Case courtesy of Dr Sandeep Bhuta, <a href="https://radiopaedia.org/">Radiopaedia.org</a>. From the case <a href="https://radiopaedia.org/cases/4458">rID: 4458</a></figcaption>
 </figure>
 
-
-### Intralaminar dural hemorrhage
-
-location: `between the two layers of the dura mater`
-
-Intralaminar dural hematomas in the intracranial space, are exceedingly rare.
-
+Larger collections can displace the brain, sometimes causing midline shift or herniation. A rare variation, an *intralaminar dural hematoma*, forms between the two layers of the dura itself.
 
 ### Subdural hemorrhage
 
-location: `between the dura and arachnoid mater of the meninges around the brain`
+A subdural hematoma (SDH) collects between the dura and arachnoid. Compare its crescent shape with the lens above.
 
 <figure>
-<img src="/assets/img/read-ct/diagram-subdural-haemorrhage.jpg" width=600>
+<img alt="Diagram of a crescent-shaped subdural collection" src="/assets/img/read-ct/diagram-subdural-haemorrhage.jpg" width=600>
 <figcaption>Case courtesy of Dr Matt Skalski, <a href="https://radiopaedia.org/">Radiopaedia.org</a>. From the case <a href="https://radiopaedia.org/cases/21542">rID: 21542</a></figcaption>
 </figure>
 
+What makes these collections tricky is that the contrast with the adjacent cortex changes over time.
 
-The aspect of a Subdural hemorrhage (SDH) on a CT may vary: from hyperdense/heterogeneous in the acute phase to iso/hypodense during the chronic phase. In a mixed picture, fresh hemorrhages are seen in a chronic subdural hematoma.
-
-**Hyperacute**
-
-appearance: `relatively isodense (same density) to cortex with swirled appearance`. 
-
-mass-effect: `cerebral swelling accentuates the mass-effect created by the collection of the clot, serum and ongoing unclotted blood.`
-
-**Acute**
-
-shape: `crescent-shaped`
-
-appearance: `hyperdense relative to the cortex`
-
-**Subacute**
-
-duration: `takes 3-21 days`
-
-appearance: `isodense to the adjacent cortex`
-
-> Isodense appearance makes it hard to detect
-
-key-id's : `mass-effect, thickening of cortex, CSF-filled sulci do not reach the skull but rather fade out into the subdural.`
-
-**Chronic**
-
-duration: `~3 weeks`
-
-shape: `crescentic shape may change to a biconvex`
-
-appearance: `hypodense`
-
+- **Hyperacute.** A mixture of clotted and unclotted blood can give a swirling appearance. Some areas may look much like the cortex.
+- **Acute.** A crescent of relatively bright blood often stands out against the brain.
+- **Subacute.** Over the next few days to roughly three weeks, the collection can blend into the cortex. Look at where the sulci end. A collection may push them away from the skull.
+- **Chronic.** After several weeks the collection is often darker. Fresh bleeding into an older collection can leave both densities visible at once.
 
 <figure>
-<img src="/assets/img/read-ct/subdural-acute-chronic.png" width=500>
+<img alt="Mixed densities in a subdural hematoma" src="/assets/img/read-ct/subdural-acute-chronic.png" width=500>
 <figcaption>Chronic subdural hematoma (= hypodense) at right with an acute bleeding component (= hyperdense). <a href="https://www.startradiology.com/internships/neurology/brain/ct-brain-hemorrhage/">Source</a></figcaption>
 </figure>
 
+Those time ranges overlap. [CT density alone is a poor clock](https://pmc.ncbi.nlm.nih.gov/articles/PMC3054217/). [Radiopaedia’s subdural cases](https://radiopaedia.org/articles/subdural-haemorrhage?lang=us) are useful for comparing the appearances side by side.
 
-Please refer to ct scans for all above stages [here](https://radiopaedia.org/articles/subdural-haemorrhage?lang=us).
+### Subarachnoid hemorrhage
 
-### Subarachnoid hemorrhage (SAH)
-
-location: `subarachnoid spaces`
-
-> The subarachnoid spaces include the basal cisterns (= space around the brain stem), the Sylvian fissure, the cerebral sulci, the intraventricular space and the interhemispheric fissure
-
+The subarachnoid space normally contains CSF. Blood here can trace the grooves on the brain’s surface, fill a fissure or pool in the basal cisterns around the brainstem.
 
 <figure>
-<img src="/assets/img/read-ct/diagram-subarachnoid-haemorrhage.jpg" width=600>
+<img alt="Illustration of the subarachnoid space between arachnoid and pia" src="/assets/img/read-ct/diagram-subarachnoid-haemorrhage.jpg" width=600>
 <figcaption>Case courtesy of Dr Matt Skalski, <a href="https://radiopaedia.org/">Radiopaedia.org</a>. From the case <a href="https://radiopaedia.org/cases/21542">rID: 21542</a></figcaption>
 </figure>
 
-
-Small amounts of blood can sometimes be appreciated pooling in the interpeduncular fossa, appearing as a small hyperdense triangle, or within the occipital horns of the lateral ventricles.
-
+Compare the triangular space between the cerebral peduncles and the crescent in front of the pons with their usual dark appearance. In the first example, blood fills the prepontine cistern. In the second, it follows the cortical sulci.
 
 <figure>
-<img src="/assets/img/read-ct/subarachnoid-prepontine-cisterns-bleed.png" width=500>
-<figcaption>Subarachnoid blood in the prepontine cisterns (hyperdense obliteration of the moon shape).<a href="https://www.startradiology.com/internships/neurology/brain/ct-brain-hemorrhage/">Source</a></figcaption>
+<img alt="Subarachnoid blood in front of the pons" src="/assets/img/read-ct/subarachnoid-prepontine-cisterns-bleed.png" width=500>
+<figcaption>Subarachnoid blood in the prepontine cisterns (hyperdense obliteration of the moon shape). <a href="https://www.startradiology.com/internships/neurology/brain/ct-brain-hemorrhage/">Source</a></figcaption>
 </figure>
-
-
 
 <figure>
-<img src="/assets/img/read-ct/subarachnoid-cortical.png" width=500>
-<figcaption>Blood along the right cerebral convexity. The blood follows the cortical gyri sulci pattern, characteristic of subarachnoid blood.<a href="https://www.startradiology.com/internships/neurology/brain/ct-brain-hemorrhage/">Source</a></figcaption>
+<img alt="Subarachnoid blood outlining the right cortical sulci" src="/assets/img/read-ct/subarachnoid-cortical.png" width=500>
+<figcaption>Blood along the right cerebral convexity. The blood follows the cortical gyri sulci pattern, characteristic of subarachnoid blood. <a href="https://www.startradiology.com/internships/neurology/brain/ct-brain-hemorrhage/">Source</a></figcaption>
 </figure>
 
-
-
-<figure>
-<img src="/assets/img/read-ct/subarachnoid-intraventricular.png" width=500>
-<figcaption>Extensive intraventricular blood in the left lateral ventricle, the aqueduct and the 4th ventricle.<a href="https://www.startradiology.com/internships/neurology/brain/ct-brain-hemorrhage/">Source</a></figcaption>
-</figure>
-
+One uncommon look-alike is **subpial hemorrhage**, where the blood lies between the pia and the cortical surface.
 
 ### Intraventricular hemorrhage
 
-Intraventricular hemorrhage (IVH) denotes the presence of blood within the cerebral ventricular system.
-
-IVH is divided in 2 types: {% sidenote "side-note-3" '$$ P(primary) < P(secondary) \rightarrow $$ P being probablity' %}
-1. Primary - blood in the ventricles with little (if any) parenchymal blood
-2. Secondary - a large extraventricular component is present (e.g. parenchymal or subarachnoid) with secondary extension into the ventricles
-
-In above sections on hypertensive hemorrhage and subarachnoid hemorrhage, IVH CT scan is shown.
-
-
-### Subpial hemorrhage
-
-location: `between the cortical surface and the pia mater`
-
-> Difficult to distinguish from subarachnoid hemorrhage.
-
-It is very rare type of extra-axial intracranial hemorrhage.
-
-## Cerebral hemorrhagic contusion
-
-location: `in the frontal lobes adjacent to the floor of the anterior cranial fossa and in the temporal poles`.
-
-appearance: `hyperdense foci`
-
+Blood inside the ventricular system is called intraventricular hemorrhage (IVH). Small amounts can settle in the occipital horns of the lateral ventricles. The case below shows a much more extensive collection.
 
 <figure>
-<img src="/assets/img/read-ct/cerebral-contusions-bifrontal.png" width=400>
+<img alt="Blood in the left lateral ventricle, cerebral aqueduct and fourth ventricle" src="/assets/img/read-ct/subarachnoid-intraventricular.png" width=500>
+<figcaption>Extensive intraventricular blood in the left lateral ventricle, the aqueduct and the 4th ventricle. <a href="https://www.startradiology.com/internships/neurology/brain/ct-brain-hemorrhage/">Source</a></figcaption>
+</figure>
+
+[Isolated IVH in adults](https://pmc.ncbi.nlm.nih.gov/articles/PMC5605039/) is uncommon. A primary IVH has little or no associated bleeding in brain tissue. A secondary IVH extends from a bleed elsewhere, as in the basal ganglia case above.
+
+## What happens after an impact?
+
+A **hemorrhagic contusion** is a bruise in brain tissue. The frontal lobes near the floor of the anterior cranial fossa and the tips of the temporal lobes are particularly vulnerable. With sudden deceleration, the brain can strike the inner surface of the skull. A contusion opposite the site of impact is called a *contrecoup* injury.
+
+<figure>
+<img alt="Hemorrhagic contusions in both frontal lobes" src="/assets/img/read-ct/cerebral-contusions-bifrontal.png" width=400>
 <figcaption>Case courtesy of Assoc Prof Frank Gaillard, <a href="https://radiopaedia.org/">Radiopaedia.org</a>. From the case <a href="https://radiopaedia.org/cases/7149">rID: 7149</a></figcaption>
 </figure>
 
+The bright areas can range from tiny spots in the cortex and underlying white matter to a much larger bleed. [This review of traumatic brain injury](https://pmc.ncbi.nlm.nih.gov/articles/PMC4985461/) has more examples.
 
-Hemorrhagic contusion are common to see in significant head injury. Most contusions represent the brain coming to a sudden stop against the inner surface of the skull (contrecoup) accentuated by the natural contours of the skull.
+## What moved?
 
-> Contusions vary in size and can appear as small petechial foci of hyperdensity/hemorrhages involving the grey matter and subcortical white matter or large cortical/subcortical bleed. 
+At this point I find it useful to look away from the brightest part of the image. What happened to the spaces next to it?
 
-# Key Findings
+**Mass effect** describes compression or displacement of nearby structures. A collection of blood, a tumor, an abscess or swelling after an infarct can all produce it. The grooves on the surface may narrow, and a nearby ventricle can appear flattened. Radiologists call that loss of a visible space *effacement*.
 
-**Midline Shift**
-
-Midline of the brain is curved due to pressure build up inside brain either due to swelling or bleeding.
-
+**Midline shift** is one visible result. In this case, compare where you’d draw a line through the center of the skull with the actual position of the midline structures.
 
 <figure>
-<img src="/assets/img/read-ct/midline.jpg" width=400>
+<img alt="Axial CT with displacement of the midline structures" src="/assets/img/read-ct/midline.jpg" width=400>
 <figcaption>Case courtesy of UoE Radiology, <a href="https://radiopaedia.org/">Radiopaedia.org</a>. From the case <a href="https://radiopaedia.org/cases/34098">rID: 34098</a></figcaption>
 </figure>
 
+**Hydrocephalus** involves a buildup of CSF that enlarges the ventricles. A blocked pathway or impaired absorption can contribute. The same scan can show compression in one place and enlargement upstream of an obstruction. [Radiology Masterclass illustrates this nicely](https://www.radiologymasterclass.co.uk/tutorials/ct/ct_acute_brain/ct_brain_mass_effect).
 
-Caused due to following:
-1. extra-axial collection causing mass effect
-2. parenchymal tumor causing mass effect
-3. stroke with associated edema causing mass effect
-
-**Mass Effect**
-
-Mass effect describes what happens around a tumor in the brain. It may be caused by:
-1. tumors
-2. cerebral abscess
-3. infarction and associated edema
-4. hemorrhage
-
-**Hydrocephalus**
-
-It describes the situation where the intracranial ventricular system is enlarged because of increased pressure. It may be caused by:
-1. obstruction of CSF flow.
-2. altered CSF dynamics.
-
+That takes me back to the first case. I can describe a bright or dark patch on a single slice. Understanding what it displaced, where it came from and when it appeared takes more than that one image.

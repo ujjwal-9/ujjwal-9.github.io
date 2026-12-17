@@ -1,81 +1,45 @@
 ---
-layout: post
 title:  "Thinking, Fast and Slow"
+description: "Reading Daniel Kahneman with a mug, a spinning wheel and a few questions about how we make estimates."
 date: 2021-01-31
 last_update: 2021-02-01
-title_include: true
 categories: book
 ---
 
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  <!-- tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}, -->
-  jax: ["input/TeX","output/HTML-CSS"],
-  displayAlign: "left",
-  "HTML-CSS": { scale: 100}
-});
-</script>
+How much would you pay for a coffee mug? Put a number on it. Now imagine it’s your mug and I want to buy it from you. How much would you ask for?
 
-The book revolves around two systems that drive human thought:
- 
- - System 1: Fast, automatic, intuitive, and emotional. It operates effortlessly and is prone to biases and errors due to its reliance on heuristics.
- - System 2: Slow, deliberate, analytical, and logical. It requires effort and is often engaged for complex or unfamiliar problems.
+If the second number is higher, what changed? That’s the sort of small puzzle I like in Daniel Kahneman’s *Thinking, Fast and Slow*. These are the ones I want to remember.
 
-Example: System 1 helps us quickly judge if someone looks angry, while System 2 is needed to solve a math problem like 17 × 24.
+## Two ways of thinking
 
-## Anchoring Effect
+You see an angry face and recognize the expression almost immediately. Now try multiplying 17 by 24 in your head. You probably had to hold on to at least one intermediate result.
 
-Our judgments are often influenced by arbitrary numbers or information we encounter, even when they are irrelevant to the task at hand. This is the anchoring effect.
+Kahneman calls the quick, automatic mode **System 1** and the slower, more deliberate one **System 2**. The tricky part is noticing when the first has already offered an answer and the second has quietly accepted it.
 
-Example: When asked to estimate the percentage of African nations in the UN, participants’ answers were influenced by spinning a wheel of fortune showing random numbers. A higher number led to higher estimates.
+## Where did that number come from?
 
-Anchoring occurs when individuals rely too heavily on the first piece of information they encounter
+In one experiment, people watched a wheel of fortune land on a number before estimating what percentage of UN members were African countries. People who saw a higher number tended to give higher estimates. The wheel had nothing to tell them about the UN, yet its number gave them a starting point. That’s **anchoring**.
 
-## The Availability Heuristic
+Sometimes the starting point is a memory. Think about how easily you can call to mind footage of a plane crash. If you use ease of recall to estimate how often something happens, a vivid news story can carry an awful lot of weight. Kahneman calls that shortcut the **availability heuristic**.
 
-People judge the probability of an event based on how easily examples come to mind. This can lead to overestimating the likelihood of dramatic or recent events.
+## Back to the mug
 
-Example: Plane crashes are perceived as more frequent than they are because they receive extensive media coverage, making them easier to recall compared to car accidents, which are far more common.
+Imagine I’d pay \$5 for the mug but want \$10 to part with it. The gap between those two prices is an example of the **endowment effect**. Owning the mug can change how I value it.
 
-## Loss Aversion
+One way to think about it is **loss aversion**, a central idea in prospect theory. Losing \$50 can sting more than finding \$50 delights me. Once the mug is mine, selling it means giving something up.
 
-Humans feel the pain of loss more acutely than the pleasure of gain. This principle explains why people often avoid risks, even when potential rewards outweigh the risks.
+## How sure am I?
 
-Example: Losing $50 feels more painful than the pleasure gained from winning $50.
+A stock market forecast can sound precise enough to inspire confidence. I’d still like to know how often the forecaster’s previous predictions came true. **Overconfidence** is the gap between the certainty we feel and the accuracy we can demonstrate.
 
-Loss aversion is a key concept in prospect theory, which explains decision-making under risk.
+I find the **planning fallacy** especially easy to recognize. Ask how long a construction project will take and you may get a careful account of everything that needs to go right. Ask how long the last five comparable projects took and suddenly the delays and extra costs are part of the estimate.
 
-## The Endowment Effect
+The **halo effect** turns up in a different sort of judgment. Meet a colleague who’s easy to talk to and you may find yourself giving them extra credit for skills you haven’t seen them use yet.
 
-Ownership increases the perceived value of an object. People often demand much more to give up an item they own than they would be willing to pay to acquire it.
+## Did anything actually change?
 
-Example: A person who owns a mug might value it at $10, but if they didn’t own it, they might only be willing to pay $5 for it.
+Suppose a student gets an unusually high score on a test. On the next one, they score closer to their usual average. Did they stop working as hard?
 
-## Overconfidence Bias
+Maybe. But if performance varies from day to day, an exceptional result can reflect both ability and an unusually good day. The next test is unlikely to repeat that exact combination. That’s **regression to the mean**.
 
-People tend to overestimate the accuracy of their judgments and knowledge. This can lead to poor decision-making, especially in complex situations where uncertainty is high.
-
-Example: Experts in fields like stock market prediction often overrate their ability to forecast trends accurately.
-
-## The Planning Fallacy
-
-People are overly optimistic about how much time, resources, or effort a task will take, often underestimating potential obstacles.
-
-Example: Construction projects frequently take longer and cost more than initially planned due to this bias.
-
-The planning fallacy is a tendency to underestimate time, costs, and risks, while overestimating benefits.
-
-## The Halo Effect
-
-First impressions or a single positive trait can influence how we perceive unrelated attributes of a person or situation.
-
-Example: A competent and friendly employee might be assumed to be more capable than they actually are, just because of their warmth.
-
-## Regression to the Mean
-
-When outcomes are extreme, they tend to be followed by more moderate outcomes. This is not due to causation but simply statistical probability.
-
-Example: A student who scores unusually high on a test is likely to score closer to average on subsequent tests.
-
-These excerpts illustrate the rich insights from Thinking, Fast and Slow and highlight its relevance to understanding decision-making, biases, and human behavior. Let me know if you’d like to explore specific chapters or concepts further!
-
+This is the example I keep coming back to. I can think of half a dozen stories about why the student’s score dropped before it even occurs to me to ask how much their scores usually vary.

@@ -1,120 +1,74 @@
 ---
-layout: post
-title:  "True Intelligence - Part 1"
+title: "True Intelligence, Part 1"
+description: "What would convince us that a model can use familiar ideas in an unfamiliar setting?"
 date:   2024-12-01
-title_include: true
 categories: blog
 ---
 
+Imagine teaching a robot to pick up a cup and, separately, to reach around an obstacle. Now put the cup behind the obstacle. Has the robot learned enough to get you a drink?
 
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  <!-- tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}, -->
-  jax: ["input/TeX","output/HTML-CSS"],
-  displayAlign: "left",
-  "HTML-CSS": { scale: 110}
-});
-</script>
-# Abstract
+That’s the kind of test I have in mind when I talk about intelligence. I’m interested in the gap between learning two skills and knowing when and how to put them together.
 
-True intelligence lies in the ability to adapt to the unknown. This poses one of the most enduring challenges in artificial intelligence: how to create systems capable of reasoning and solving problems beyond their initial training data. While AI systems excel in specific tasks with clear data boundaries, they often falter when presented with novel problems or contexts, such as rare medical conditions or unseen scenarios in robotics. The essence of intelligence, both human and artificial, involves compositional reasoning—the ability to deconstruct tasks into core components and recombine them in new contexts. 
+## What changed between training and the test?
 
-In this blog, we explore the principles of compositional understanding, the theoretical underpinnings of true intelligence, and potential approaches to achieving adaptability in artificial systems.
+A model can do well on familiar examples for several reasons. Maybe it learned how to locate the cup. Maybe the cup was always in the same corner. As long as the test set keeps putting it there, the scores won’t tell us which explanation is right.
 
+Here’s the notation I use to keep track of that distinction. Let $X$ be the space of inputs and $T$ the space of tasks. A model $M$ trains on pairs drawn from $P(X,T)$. In a new setting, those pairs come from a different distribution, $P'(X,T)$.
 
-# The Challenge of Adaptation
-
-The human mind excels at navigating unknown situations. For instance, a clinician encountering an unfamiliar disease can rely on foundational medical knowledge and observations to draw meaningful conclusions. In contrast, many AI models are brittle, trained to excel only within narrowly defined distributions.
-
-The challenge can be mathematically framed as follows:
-
-Given an input space $$X$$, a task space $$T$$, and a distribution $$P(X, T)$$ over these spaces, an AI model $$M$$ is designed to map inputs $$x \in X$$ to outputs $$t \in T$$. True intelligence requires $$M$$ to generalize to distributions $$P'(X, T)$$, where $$P'(X, T)$$ may be significantly different from $$P(X, T)$$. This requires learning core abstractions $$A$$ such that:
+I want to know what the model can carry across that change. Call its reusable ideas $A$. If the model gets a chance to adapt to the new setting, I’ll sketch that as
 
 $$
-\text{Adaptation: } f: A \times P'(X, T) \to M'
+f: A \times P'(X,T) \to M'
 $$
 
-where $$M'$$ is the adapted model for the new distribution.
+Here $M'$ is the adapted model. This is shorthand for a research question. In an experiment, we’d have to say exactly what evidence the model gets from the new setting. Picking up the cup on the first try and learning to do it after a hundred demonstrations are very different results.
 
-# Compositional Reasoning
+## How much can we build from a few parts?
 
-Humans achieve generalization by leveraging compositional reasoning. This involves identifying atomic concepts or sub-problems and combining them to solve complex tasks. In mathematical terms, compositional reasoning can be expressed as:
+Think of recognizing an object in a drawing. You might pick out individual shapes, then use their arrangement to decide what you’re looking at. The same idea shows up in language. You can understand a sentence you’ve never read because you already know its words and something about how they fit together.
+
+One simple model of that process is
 
 $$
 M(x) = f\Big(\sum_{i=1}^{n} g_i(x)\Big)
 $$
 
-where $$g_i(x)$$ represents atomic functions capturing fundamental logic or features, and $$f$$ is the recombination function that enables solving a new problem.
+Each $g_i$ picks out a feature. The function $f$ combines the evidence into a decision. Even this little sketch raises a problem. A sum ignores order. If all I keep is a count of the shapes, how will I tell a cup *behind* an obstacle from a cup *in front of* it?
 
-For example:
-1. Recognizing individual shapes ($$g_i(x)$$) in a visual scene.
-2. Recombining these shapes ($$f$$) to infer the presence of an object.
+That’s why the choice of abstractions matters. Say we have a collection
 
-This approach mirrors how humans decompose problems like understanding a sentence by identifying words, syntax, and semantics.
+$$
+A = \{a_1, a_2, \dots, a_k\}.
+$$
 
+I’d split the work into two questions.
 
-# Bottlenecks in Current AI Systems
+1. **What belongs in the collection?** Clustering or other forms of unsupervised learning might uncover recurring patterns. A symbolic representation could give us a way to express relations like *behind*.
+2. **Which pieces belong together for this task?** A system needs to select and combine a few useful pieces. Searching every possible combination gets expensive quickly, much like trying every possible program until one solves a problem.
 
-Current AI systems primarily rely on pattern recognition, which struggles with:
-1. **Out-of-distribution scenarios**: Rare or novel cases are often misclassified.
-2. **Spurious correlations**: Systems often mistake correlation for causation.
-3. **Lack of interpretability**: Deep learning models often function as "black boxes."
+In shorthand, I’ve been writing the synthesis step as
 
-To move beyond these limitations, we must design systems that exhibit reasoning rather than rote memorization.
+$$
+S(x,T) = f(A,T).
+$$
 
+Here the input $x$ is implicit in the choice of abstractions we apply. The hard part is deciding which combination to try.
 
-# The Path to True Intelligence
+## What would count as evidence?
 
-True intelligence requires overcoming the combinatorial explosion of possibilities in real-world tasks. Consider program synthesis as an analogy: generating all possible programs that solve a task is infeasible. Instead, humans use intuition and abstraction to navigate vast solution spaces.
+Consider a model trained to recognize patterns associated with stroke. It might pick up features such as gaze deviation or a region of ischemia. I’d be curious to see how it handles a rare combination of features it has seen individually.
 
-## Abstraction and Generalization
+A wrong answer could mean the combination was unfamiliar. A right answer could still come from an accidental correlation in the training data. Either way, I’d want to see which regions of the scan contributed to the prediction, what the model called them, and how it connected those observations.
 
-Abstractions are reusable building blocks that form the foundation of reasoning. They can be conceptualized as:
+One way to record that chain is a directed acyclic graph, with observations linked to intermediate conclusions. Then we can test the explanation. If we change a feature the model claims to rely on, does its answer change in the way we expect?
 
-$$A = \{ a_1, a_2, \dots, a_k \}$$
+## The experiment I’d start with
 
-where $$a_i$$ represents a primitive abstraction derived from past experiences. A system capable of generalization must:
-1. Learn $$A$$ from data.
-2. Recombine $$A$$ to form solutions for unseen problems.
+I’d go back to the cup. Keep the objects and individual skills familiar. Hold out particular arrangements during training, then measure success on those arrangements before and after giving the robot feedback. Compare a learned model with one that also has explicit rules for combining skills.
 
-## Framework for Compositional AI
+The most interesting result might be a failure. If the robot reaches around the obstacle and then closes its gripper where the cup *used* to be, we know a little more about which parts of the problem it managed to put together.
 
-We propose a dual-phase framework:
-1. **Abstraction Generation**: Discover core abstractions using techniques like clustering, unsupervised learning, or symbolic representation.
-2. **Synthesis and Reasoning**: Use abstraction banks to compose solutions for novel tasks.
+## Further reading
 
-The formal process is: 
-
-$$ S(x, T) = f(A, T) $$
-
-where $$S(x, T)$$ synthesizes solutions $$x \to T$$ using abstractions $$A$$ and recombination logic $$f$$.
-
-
-# Applications in High-Stakes Domains
-
-Compositional AI is particularly relevant in high-stakes domains like healthcare. For example, in stroke detection:
-1. **Abstraction**: Identify features such as gaze deviation or ischemic regions.
-2. **Reasoning**: Combine these features to diagnose rare stroke patterns.
-
-Similarly, in robotics, compositional reasoning allows systems to adapt to dynamic environments by recombining learned motor skills and sensory processing.
-
-
-# Toward Explainability
-
-An essential requirement for true intelligence is interpretability. A system's reasoning process must be transparent and explainable, enabling users to trust its decisions. This can be achieved through structured outputs, such as:
-
-1. **Semantic annotations**: Annotating decisions with explanations tied to abstractions.
-2. **Visual grounding**: Linking outputs to visual or sensory evidence.
-3. **Structured reasoning graphs**: Representing inference paths as directed acyclic graphs (DAGs).
-
-
-# The Future of AI Research
-
-True intelligence is the next frontier in AI. It requires bridging the gap between pattern recognition and reasoning through abstractions and composition. The future lies in:
-1. Developing datasets and benchmarks that emphasize compositional complexity.
-2. Designing architectures that integrate deep learning with symbolic reasoning.
-3. Incorporating feedback loops for real-time adaptation and learning.
-
-True intelligence is not just about solving problems but understanding them in a way that allows adaptation to new, unknown challenges. By pursuing compositional AI, we take a significant step toward systems that mirror the adaptability and creativity of human cognition.
-
-> **Follow me on Twitter [@theujjwal9](https://twitter.com/theujjwal9)**
+- [On the Measure of Intelligence](https://arxiv.org/abs/1911.01547) by François Chollet
+- [Generalization without systematicity](https://arxiv.org/abs/1711.00350) by Brenden Lake and Marco Baroni

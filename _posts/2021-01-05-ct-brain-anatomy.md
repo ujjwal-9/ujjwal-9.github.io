@@ -1,380 +1,246 @@
 ---
-layout: post
-title:  "Brain Anatomy using CT Scans"
+title: "Brain Anatomy on CT"
+description: "A visual walk through a head CT, from the bright rim of the skull to the fluid spaces deep inside the brain."
 date:   2021-01-05
-title_include: true
 categories: blog
 image_url: /assets/img/brain-anatomy-ct/cover.jpg
 ---
 
-> What is a CT scan? Brain components visible in CT scan and their relevance.
+If you’re looking at a head CT for the first time, try finding three things. Where’s the patient’s right side? Which parts of the image contain fluid? And why does white matter look darker than gray matter?
 
-This blog doesn't dig deep into anatomy and may miss many key terms. Its purpose is to be familiar with brain anatomy for CT. 
+These are the landmarks I find useful when moving through a stack of slices. This is a set of anatomy notes, with a few examples of why location matters when studying a scan.
 
-CT scans use a series of X-ray beams passed through the head. The images are then developed on sensitive film. This method creates cross-sectional images of the brain and shows the structure of the brain, but not its function.
+## Which way am I looking?
 
-Brain imaging methods allow neuroscientists to see inside the living brain. These methods help neuroscientists:
-- Understand the relationships between specific areas of the brain and what function they serve.
-- Locate the areas of the brain that are affected by neurological disorders.
-- Develop new strategies to treat brain disorders
+A CT scanner uses X-rays taken from many angles to reconstruct cross sections of the head. A conventional head CT gives us a picture of structure. Other kinds of brain imaging can help researchers relate that structure to function and study how disease affects different regions.
 
-{% marginnote "side-note-video" "Brain Imaging, Crash Course" %}
-{% youtube "https://www.youtube.com/watch?v=DdPRfPm9SI4" %}
+<iframe title="Related video" loading="lazy" src="https://www.youtube-nocookie.com/embed/DdPRfPm9SI4" allowfullscreen></iframe>
 
-
-# Introduction
-
-Understanding brain anatomy is important to read CT scans. In this blog we will go through key anatomy which will make CT scans more apparent to you. For the first, CT scans are viewed from below, so right side of the brain is on left side of viewer. Front part of head (Anterior) is on top.
+For a standard axial slice, imagine looking up from the patient’s feet. Their right is on your left, and the front of the head is at the top of the image. I check the [orientation markers](https://www.radiologymasterclass.co.uk/tutorials/ct/ct_brain_anatomy/ct_brain_anatomy_start) before trusting my sense of direction.
 
 <figure>
-<img src="/assets/img/brain-anatomy-ct/sides.png" width=400>
+<img alt="Axial orientation with the patient’s right on the viewer’s left" src="/assets/img/brain-anatomy-ct/sides.png" width=400>
 <figcaption>CT Scan Orientation</figcaption>
 </figure>
 
-# Anatomy
+## Start at the skull
 
-## Skull
-
-The brain is located inside an area bounded by skull and skull base called cranial vault. It is a protective casing for brain and brianstem. At the skull base the bones of the cranial vault form the cranial fossae which accommodate and support the brain.
-
-<img src="https://upload.wikimedia.org/wikipedia/commons/6/69/1311_Brain_Stem.jpg" width="400"> {% marginnote "note-id" "Brain Stem" %}
-
-<img src="/assets/img/brain-anatomy-ct/cranial-fossae.png" width="300">{% marginnote "note-id" "Cranial Fossae" %}
-
-Skull sutures has jagged appearance by nature they are not to be confused with fracture. In the figure, **dipole** is a porous bone tissue which seprates outer (thick and dense) and inner (thin, dense and brittle) tables. [Source](https://en.wikipedia.org/wiki/Calvaria_(skull)#Layers)
+The bright rim around the brain is bone. The cranial vault and skull base enclose the brain, and the hollows in the base, called *cranial fossae*, support different parts of it.
 
 <figure>
-<img src="/assets/img/brain-anatomy-ct/skull.png" width=400>
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/69/1311_Brain_Stem.jpg" width="400" alt="Anatomical illustration locating the brainstem">
+<figcaption>The brainstem connects the brain to the spinal cord.</figcaption>
+</figure>
+
+<figure>
+<img src="/assets/img/brain-anatomy-ct/cranial-fossae.png" width="300" alt="The anterior, middle and posterior cranial fossae">
+<figcaption>The cranial fossae, viewed from above.</figcaption>
+</figure>
+
+Look closely at the [layers of the skull](https://en.wikipedia.org/wiki/Calvaria_(skull)#Layers). The inner and outer sheets of dense bone are called *tables*. The spongy layer in between is the **diploë**.
+
+<figure>
+<img alt="Skull cross section with two dense tables enclosing the diploë" src="/assets/img/brain-anatomy-ct/skull.png" width=400>
 <figcaption>Skull Bone Structure</figcaption>
 </figure>
 
+### Where the bones meet
 
-**Sutures**: There are 4 main sutures:
-1. Coronal (Connects *frontal bone with parietal bones*)
-2. Sagittal (Connects *parietal bones in the midline*)
-3. Lambdoid (Connects *parietal bones with the occipital bone*)
-4. Squamosal (Connects *squamous portion of the temporal bone with the parietal bones*)
-5. Metopic (Present in adults, Connects *2 fontal bones*)
+A jagged line in the skull can be a normal joint, or *suture*. I find it easier to remember the four main sutures by tracing the bones on each side.
+
+- The **coronal** suture joins the frontal bone to the parietal bones.
+- The **sagittal** suture runs between the parietal bones along the midline.
+- The **lambdoid** suture joins the parietal bones to the occipital bone.
+- The **squamosal** suture joins the temporal and parietal bones on each side.
+
+The **metopic** suture between the two halves of the frontal bone usually closes early in life. [It can persist into adulthood](https://pubmed.ncbi.nlm.nih.gov/17622463/). Another landmark is the *pterion*, a thin area where the frontal, parietal, temporal and sphenoid bones meet.
 
 <figure>
-<img src="/assets/img/brain-anatomy-ct/sutures.png" width=400>
+<img alt="Diagram of the sutures between the skull bones" src="/assets/img/brain-anatomy-ct/sutures.png" width=400>
 <figcaption>Sutures</figcaption>
 </figure>
 
+### Air inside bone
 
-> Thinnest part of skull is **PTERION**. The frontal, parietal, temporal and sphenoid bones unite at this point.
+The paranasal sinuses are air-filled cavities around the nose. Compare their position on the face with the dark spaces on CT. The mastoid air cells lie farther back and communicate with the middle ear.
 
+| Surface anatomy | Sinuses on CT | Frontal sinuses |
+| --- | --- | --- |
+| <img src="/assets/img/brain-anatomy-ct/sinuses-face.png" alt="Sinuses overlaid on the face"> | <img src="/assets/img/brain-anatomy-ct/sinuses.png" alt="CT with the paranasal sinuses marked"> | <img src="/assets/img/brain-anatomy-ct/frontal-sinuses.png" alt="Frontal sinuses above the eyes"> |
 
-## Sinuses
+After trauma, fluid in the sphenoid sinus can be a clue to a [fracture at the skull base](https://www.emdocs.net/basilar-skull-fracture-basics-beyond/). It’s one reason to pay attention to spaces that would usually contain air.
 
-The sinuses are hollow spaces in the skull and the face bones around your nose.
+| Skull base on CT | Associated clinical signs |
+| --- | --- |
+| <img src="/assets/img/brain-anatomy-ct/basilar-skull.png" alt="CT example of a fracture at the skull base"> | <img src="/assets/img/brain-anatomy-ct/skull-fracture-signs.png" alt="Illustrated signs associated with a skull base fracture"> |
 
-Sinuses Overlay on Face             |  Sinuses Overlay on CT | Frontal Sinuses on CT
-:-------------------------:|:-------------------------:|:-------------------------:
-<img src="/assets/img/brain-anatomy-ct/sinuses-face.png" width="400">|  <img src="/assets/img/brain-anatomy-ct/sinuses.png" width="300"> | <img src="/assets/img/brain-anatomy-ct/frontal-sinuses.png" width="300">
+## What sits between the skull and the brain?
 
-
-> The mastoid air cells are continuous with the middle ear.
-
-> In case of trauma, fluid in the sphenoid sinus may be a sign of a basal skull fracture.
-
-CT Scan for Basal skull fracture           |  Symptoms
-:-------------------------:|:-------------------------:
-<img src="/assets/img/brain-anatomy-ct/basilar-skull.png" width="330">  |  <img src="/assets/img/brain-anatomy-ct/skull-fracture-signs.png" width="350">
-
-[Source](http://www.emdocs.net/basilar-skull-fracture-basics-beyond/)
-
-## Meninges
-
-Meninges refer to the membranous coverings of the brain and spinal cord.
-
-Knowledge about meninges is essential for understanding intracranial bleeding and infection (meningitis) in CT scans.
+The **meninges** are three membranes around the brain and spinal cord. Their names turn up again in descriptions of bleeding and in *meningitis*, inflammation of these coverings.
 
 <figure>
-<img src="https://www.radiologymasterclass.co.uk/images/ct/ct-brain/anatomy/meninges_4.jpg">
+<img alt="Location of the meninges on a head CT" src="https://www.radiologymasterclass.co.uk/images/ct/ct-brain/anatomy/meninges_4.jpg">
 <figcaption>Meninges</figcaption>
 </figure>
 
-
-There are three layers of meninges (Acronym: Digital Audio Player):
-- Dura mater
-- Arachnoid mater
-- Pia mater.
+I remember the order with *Digital Audio Player*. From the skull inward, that gives us **dura**, **arachnoid**, **pia**.
 
 <figure>
-<img src="/assets/img/brain-anatomy-ct/Overview-of-the-Meninges-of-the-Brain.png" width=400>
+<img alt="Layers from skull to brain surface" src="/assets/img/brain-anatomy-ct/Overview-of-the-Meninges-of-the-Brain.png" width=400>
 <figcaption>Overview of the meninges, and their relationship to the skull and brain</figcaption>
 </figure>
 
+The tough outer **dura mater** has two layers in the skull. The periosteal layer lines the bone. The meningeal layer folds inward in places and continues into the spinal canal.
 
-Functions of these covering include:
-- To act as supportive framework for the cerebral and cranial vasculature.
-- Acting with cerebrospinal fluid to protect the central nervous system from mechanical damage.
+The **arachnoid mater** bridges grooves on the brain’s surface. Underneath it, the subarachnoid space contains cerebrospinal fluid (CSF). The delicate **pia mater** follows the contours of the brain closely. Together, the [meninges](https://teachmeanatomy.info/neuroanatomy/structures/meninges/) support blood vessels and help protect the central nervous system.
 
-### Dura Mater
-[Source](https://teachmeanatomy.info/neuroanatomy/structures/meninges/)
+### Two folds worth finding
 
-Physical property: hick, tough and inextensible.
-
-Within the cranial cavity, the dura contains two connective tissue sheets:
-- Periosteal layer – lines the inner surface of the bones of the cranium.
-- Meningeal layer – only layer present in the vertebral column.
-
-
-[**Viewer Discretion is advised** - Autopsy of a patient with meningitis. The dura mater is being retracted to show a grossly swollen cerebrum with pus accumulation.](https://teachmeanatomy.info/wp-content/uploads/Dura-Mater-in-Meningitis.jpg)
-
-
-**Tentorium cerebelli**
-
-Tentorium is an extension of the dura; it separates the cerebrum (brain) from the cerebellum.
+The *tentorium cerebelli* is a fold of dura that separates the cerebellum from the cerebral hemispheres above it.
 
 <figure>
-<img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Illu_tentorium.jpg">
+<img alt="Tentorium above the cerebellum" src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Illu_tentorium.jpg">
+<figcaption>The tentorium cerebelli.</figcaption>
 </figure>
 
+The next image, from Sinai EM’s *Tentorial Subdural Hemorrhage*, shows why the fold matters. Blood tracking along the tentorium can look as if it’s [inside the brain tissue](https://en.wikipedia.org/wiki/Intraparenchymal_hemorrhage) on an individual slice.
+
 <figure>
-<img src="/assets/img/brain-anatomy-ct/bleed.png" width=400>
+<img alt="CT showing blood along the tentorium" src="/assets/img/brain-anatomy-ct/bleed.png" width=400>
 <figcaption>Tentorial Subdural Hemorrhage</figcaption>
 </figure>
 
-[Source](https://sinaiem.org/tentorial-subdural-hemorrhage/#:~:text=They%20may%20resemble%20intraparenchymal%20bleed,portion%20of%20the%20occipital%20lobes.)
-
-This is what Tentorial Subdural Hemorrhage look like on CT. It may resemble [intraparenchymal bleed](https://en.wikipedia.org/wiki/Intraparenchymal_hemorrhage#:~:text=Intraparenchymal%20hemorrhage%20(IPH)%20is%20one,a%20wide%20spectrum%20of%20disorders.) on CT scans in rare cases.
-
-
-### Arachnoid Mater
-
-Underneath the arachnoid is a space known as the sub-arachnoid space. It contains cerebrospinal fluid, which acts to cushion the brain.
-
-### Pia Mater
-
-Physical Property: very thin, and tightly adhered to the surface of the brain and spinal cord.
-
-It covers contours of the brain (the gyri and fissures).
-
-
-### Falx cerebri
-
-It lies in midline and separates the left and right cerebral hemispheres.
+The *falx cerebri* runs between the cerebral hemispheres. It gives us a reference for the midline.
 
 <figure>
-<img src="/assets/img/brain-anatomy-ct/flax.png" width=400>
+<img alt="Midline fold of dura between the two cerebral hemispheres" src="/assets/img/brain-anatomy-ct/flax.png" width=400>
 <figcaption>Falx cerebri</figcaption>
 </figure>
 
-A midline shift may occur when the pressure exerted by the buildup of blood and swelling around the damaged brain tissues is powerful enough to push the entire brain off-center.
+Now compare that midline with the position of the deeper structures below. Swelling or a collection of blood can push them to one side, an example of [mass effect](https://www.radiologymasterclass.co.uk/tutorials/ct/ct_acute_brain/ct_brain_mass_effect).
 
 <figure>
-<img src="https://prod-images-static.radiopaedia.org/images/13472872/cb1f533317efe6888fc9620f217ffe_gallery.jpg" width=400>
-<figcaption>It suggestes bleeds or swelling in brain.</figcaption>
+<img alt="Displacement of midline brain structures" src="https://prod-images-static.radiopaedia.org/images/13472872/cb1f533317efe6888fc9620f217ffe_gallery.jpg" width=400>
+<figcaption>Midline shift on CT.</figcaption>
 </figure>
 
+## Follow the fluid
 
-## Cerebrospinal Fluid (CSF) spaces
+[CSF](https://www.ncbi.nlm.nih.gov/books/NBK470578/) cushions the brain, supports its weight through buoyancy and helps maintain a stable chemical environment. On CT it usually looks darker than brain tissue. That contrast makes it a useful way to trace the brain’s surface.
 
-The brain is surrounded by CSF fluids within the sulci, fissures and basal cisterns. 
-
-It serves three main functions:
-
-- Protection – acts as a cushion for the brain, limiting neural damage in cranial injuries.
-- Buoyancy – immersion in CSF reduces net weight of brain to ~25 grams. This prevents excessive pressure on the base of the brain.
-- Chemical stability – example. it maintains low extracellular K+ for synaptic transmission.
-
-> CSF has lower density than gray or white matter (discussed ahead), hence appear darker in CT scans. 
-
-- Gyrus = a fold of the brain surface (plural = gyri)
-- Sulcus = furrow between the gyri which contains CSF (plural = sulci)
+A raised fold is a *gyrus*. The groove between two folds is a *sulcus*. In the plural, those become *gyri* and *sulci*.
 
 <figure>
-<img src="/assets/img/brain-anatomy-ct/gyrus.png" width=400>
-<figcaption>It suggestes bleeds or swelling in brain.</figcaption>
+<img alt="Raised gyrus and neighboring sulcus" src="/assets/img/brain-anatomy-ct/gyrus.png" width=400>
+<figcaption>A gyrus and a sulcus on the brain’s surface.</figcaption>
 </figure>
 
-### Fissures
-
-These are components of brain which serperate the two halves of the brain.
-
-> Two **hemispheres** are seperated by **interhemispheric fissure**.
-
-> Two **lobes** - frontal and temporal lobes are seperated by **Sylvian**
+The deeper grooves have names of their own. The **interhemispheric fissure** separates the hemispheres. The **Sylvian fissure** separates the temporal lobe from the frontal and parietal lobes above it. Near the base of the brain, larger pockets of CSF called *basal cisterns* surround the brainstem.
 
 <figure>
-<img src="/assets/img/brain-anatomy-ct/fissures.png" width=400>
-<figcaption>Interhemispheric fissure and Sylvian.</figcaption>
+<img alt="The interhemispheric and Sylvian fissures" src="/assets/img/brain-anatomy-ct/fissures.png" width=400>
+<figcaption>The interhemispheric and Sylvian fissures.</figcaption>
 </figure>
 
+### Four connected ventricles
 
-### Ventricles
-
-Ventricles are spaces inside brain containing CSF and responsible for its production. There are 4 ventricles in brain:
-- Lateral Ventricles (left and right)
-- Third Ventricle
-- Fourth Ventricle
+Follow the same dark fluid deeper into the brain and you’ll find the [ventricular system](https://www.radiologymasterclass.co.uk/tutorials/ct/ct_brain_anatomy/ct_brain_anatomy_ventricles). The choroid plexus inside the ventricles produces much of the CSF.
 
 <figure>
-<img src="/assets/img/brain-anatomy-ct/ventricles-all.png" width=600>
+<img alt="Schematic of the four connected ventricles" src="/assets/img/brain-anatomy-ct/ventricles-all.png" width=600>
 <figcaption>Ventricles</figcaption>
 </figure>
 
-**Lateral ventricles**
-
-They are located on either side of brain.
+There’s a **lateral ventricle** in each hemisphere. Their size can increase with age. The choroid plexus often contains calcifications in adults, which explains some of the bright spots in these otherwise dark spaces.
 
 <figure>
-<img src="https://www.radiologymasterclass.co.uk/images/ct/ct-brain/anatomy/ventricles_lat.jpg" width=600>
-<figcaption>Lateral Ventricle</figcaption>
+<img alt="Paired lateral ventricles on axial CT" src="https://www.radiologymasterclass.co.uk/images/ct/ct-brain/anatomy/ventricles_lat.jpg" width=600>
+<figcaption>The lateral ventricles.</figcaption>
 </figure>
 
-Function:
-- It ensures the communication between the third and fourth ventricles. 
-- It is to house the cerebrospinal fluid (CSF) and provide the passage for its circulation.
-
-The marked choroid plexus produces CSF and is usually calcified (hardened by deposition of or conversion into calcium carbonate or another insoluble calcium compound) for adults.
-
-> **The volume of the lateral ventricles increases with age.**
-
-
-**Third Ventricle**
+Each lateral ventricle connects to the **third ventricle** through a small opening called the *foramen of Monro*.
 
 <figure>
-<img src="https://www.radiologymasterclass.co.uk/images/ct/ct-brain/anatomy/ventricles_third.jpg" width=600>
+<img alt="Third ventricle in the midline" src="https://www.radiologymasterclass.co.uk/images/ct/ct-brain/anatomy/ventricles_third.jpg" width=600>
 <figcaption>Third Ventricle</figcaption>
 </figure>
 
-Small white colored `Foramen of Monro` is a messenger between lateral and third ventricle.
-
-Abnormalities of the third ventricle are associated with various conditions including hydrocephalus, meningitis, and ventriculitis.
-
-**Fourth Ventricle**
+From there, CSF passes through the cerebral aqueduct to the **fourth ventricle**, then out into the subarachnoid space. Tracing the route helps explain how a blockage can enlarge the ventricles upstream.
 
 <figure>
-<img src="https://www.radiologymasterclass.co.uk/images/ct/ct-brain/anatomy/ventricles_fourth.jpg" width=600>
+<img alt="Fourth ventricle behind the brainstem" src="https://www.radiologymasterclass.co.uk/images/ct/ct-brain/anatomy/ventricles_fourth.jpg" width=600>
 <figcaption>Fourth Ventricle</figcaption>
 </figure>
 
+## Finding the lobes
 
-> CSF in the basal cisterns surrounds the brain stem structures.
-
-It has 2 function:
-- Production of cerebrospinal fluid (CSF) by choroid plexus
-- Circulation of CSF
-
-
-## Brain Lobes
-
-Brain has paired lobes.
+The neat outlines in [Mayo Clinic’s illustration of the lobes](https://www.mayoclinic.org/diseases-conditions/epilepsy/in-depth/brain/art-20546821?s=3) are much harder to pick out on [a CT slice](https://www.radiologymasterclass.co.uk/tutorials/ct/ct_brain_anatomy/ct_brain_anatomy_lobes). I think of these as regions with overlapping jobs.
 
 <figure>
-<img src="https://www.mayoclinic.org/-/media/kcms/gbs/patient-consumer/images/2013/11/15/17/44/ds00266_ds00810_im03440_bn7_lobesthu_jpg.png">
-<figcaption>Brain Lobes</figcaption>
+<img alt="CT with the parietal lobes marked" src="https://www.radiologymasterclass.co.uk/images/ct/ct-brain/anatomy/lobes_parietal.jpg">
+<figcaption>The parietal lobes on CT.</figcaption>
 </figure>
 
-<figure>
-<img src="https://www.radiologymasterclass.co.uk/images/ct/ct-brain/anatomy/lobes_parietal.jpg">
-<figcaption>Brain Lobes CT Scan</figcaption>
-</figure>
+- The **frontal lobes** contribute to planning and voluntary movement.
+- The **parietal lobes** help interpret touch, texture and temperature.
+- The **occipital lobes** process visual information.
+- The **temporal lobes** play a role in hearing, memory and other sensory processing.
 
+## Why white matter looks darker
 
-**Front Lobe** controls cognitive functions and voluntary movement.
-
-**Parietal Lobe** infers about temperature, taste, touch and movement from impulse recieved from receptors.
-
-**Occipital Lobe** is primarily responsible for vision.
-
-**Temporal Lobe** processes memories, integrating them with sensations of taste, sound, sight and touch.
-
-> Important point to note is that these lobes aren't well defined and are difficult to point to hence these are also refered to as 'regions'. Like temporal region, etc.
-
-## Grey matter v white matter
+The names come from the appearance of the tissue itself. On CT, normal white matter attenuates X-rays a little less than gray matter, so it looks darker. The difference is subtle. Try following the lighter rim along the surface in the next image.
 
 <figure>
-<img src="https://www.radiologymasterclass.co.uk/images/ct/ct-brain/anatomy/grey_v_white.jpg">
+<img alt="Subtle contrast between gray and white matter on CT" src="https://www.radiologymasterclass.co.uk/images/ct/ct-brain/anatomy/grey_v_white.jpg">
 <figcaption>Gray Matter vs White Matter</figcaption>
 </figure>
 
+### Gray matter
 
-> White matter is located centrally and appears blacker than grey matter due to its relatively low density but pathological processes may increase or decrease the differentiation in density between grey and white matter.
-
-**Gray Matter** comprises `bitcoin (BITC)`. Basal ganglia, Insula, Thalamus, and Cortex.
-
-> Grey matter contains relatively few axons and a higher number of cell bodies.
+Gray matter contains many neuronal cell bodies. My mnemonic for four [gray matter landmarks](https://www.radiologymasterclass.co.uk/tutorials/ct/ct_brain_anatomy/ct_brain_anatomy_grey_matter) is the start of *bitcoin*. **BITC** gives me basal ganglia, insula, thalamus and cortex.
 
 <figure>
-<img src="https://www.radiologymasterclass.co.uk/images/ct/ct-brain/anatomy/grey.jpg">
+<img alt="Cortical and deep gray matter structures" src="https://www.radiologymasterclass.co.uk/images/ct/ct-brain/anatomy/grey.jpg">
 <figcaption>Gray Matter</figcaption>
 </figure>
 
-Lets start with cortex, probably most recognized among all. It has huge number of variants in computer science field also :laughing: like [cortexnet](https://engineering.purdue.edu/elab/CortexNet/), [Cortex.Net](https://jspuij.github.io/Cortex.Net.Docs), etc.
+The **cerebral cortex** is the folded outer layer of the cerebrum. It contributes to [language, memory, movement and perception](https://www.visiblebody.com/learn/nervous/brain). Coming from computer science, I also recognize its name in projects like [CortexNet](https://docs.lib.purdue.edu/dissertations/AAI10607656/) and [Cortex.Net](https://jspuij.github.io/Cortex.Net.Docs/).
 
-**Cerebral cortex** is a layer of grey matter formed in gyri over the entire brain surface. 
-
-Cerebral cortex is required for voluntary activities, language, speech, and multiple brain functions, such as thinking and memory. In short you conscious behaviour (as per science).
-
-> The cerebrum is the largest brain structure and part of the forebrain (or prosencephalon). Its prominent outer portion, the cerebral cortex, not only processes sensory and motor information but enables consciousness, our ability to consider ourselves and the outside world.
-
-[Source](https://www.visiblebody.com/learn/nervous/brain#:~:text=The%20cerebrum%20is%20the%20largest,ourselves%20and%20the%20outside%20world.)
-
-Next big thing in `BITC` is probably **thalamus**. It has many essential roles in human physiology.
-
-> **Thalamus** is basically a translator used to convert high level impulses from receptors to low level signals for cerebral cortex.
-
-As for clinical significance, insults to thalamus may result in thalamic pain syndrome.
+The **insula** lies deep in the Sylvian fissure and plays a role in taste. The **thalamus** relays much of the sensory information that reaches the cortex.
 
 <figure>
-<img src="https://www.radiologymasterclass.co.uk/images/ct/ct-brain/anatomy/basal_ganglia_2.jpg">
+<img alt="The thalamus and basal ganglia on axial CT" src="https://www.radiologymasterclass.co.uk/images/ct/ct-brain/anatomy/basal_ganglia_2.jpg">
 <figcaption>Thalamus and Basal ganglia</figcaption>
 </figure>
 
+For the **basal ganglia**, two landmarks to pick out on CT are the caudate and lentiform nuclei. These structures participate in movement circuits, which helps explain the [movement problems associated with injury here](https://www.flintrehab.com/basal-ganglia-brain-damage/).
 
-**Basal ganglia = lentiform nucleus + caudate nucleus**
+### White matter
 
-> Important thing to note about **basal ganglia**, insults to this component may cause movement disorders.
+White matter contains bundles of myelinated axons. Two [tracts](https://www.radiologymasterclass.co.uk/tutorials/ct/ct_brain_anatomy/ct_brain_anatomy_white_matter) help me put the earlier landmarks in context.
 
-[Symptoms to detect damage basal ganglia](https://www.flintrehab.com/basal-ganglia-brain-damage/)
-
-The movement disorders are generally well treated using neuroplasticity of brain - ability of brain to repair itself- meaning you excersice the affected part often.
-
-Last of `BITC` - Insula. Name may be small but it regulates immune system itself among other major functions such as taste.
-
-**White Matter** 
-
-The internal capsules and corpus callosum are clinically important white matter tracts.
-
-> White matter has a high content of myelinated axons. 
-
-**Corpus Callosum** is visible in Sagittal CT's and connects white matter of the left and right cerebral hemispheres. Its clinical significance is that it can let lesions of brain to grow from one hemisphere to other. Elsewhere flax acts as a barrier to such invasions.
+The **corpus callosum** connects the two hemispheres. Its arch is particularly clear in a sagittal view. Some lesions can spread along it from one hemisphere to the other.
 
 <figure>
-<img src="https://www.radiologymasterclass.co.uk/images/ct/ct-brain/anatomy/corpus_callosum.jpg">
+<img alt="The corpus callosum connecting the cerebral hemispheres" src="https://www.radiologymasterclass.co.uk/images/ct/ct-brain/anatomy/corpus_callosum.jpg">
 <figcaption>Corpus Callosum</figcaption>
 </figure>
 
-![]()
-
-**Internal Capsule**
-
-> Even a small insult to the internal capsule can have a profound affect on motor and sensory function.
+The **internal capsule** carries tightly packed motor and sensory fibers. A small injury here can affect many connections at once.
 
 <figure>
-<img src="https://www.radiologymasterclass.co.uk/images/ct/ct-brain/anatomy/internal_capsule.jpg">
+<img alt="Internal capsule on axial CT" src="https://www.radiologymasterclass.co.uk/images/ct/ct-brain/anatomy/internal_capsule.jpg">
 <figcaption>Internal Capsule</figcaption>
 </figure>
 
-## Calcified Structures
+## Try another slice
 
-There are some structures in brain which are normal if calcified.
-[Please refer this](https://www.radiologymasterclass.co.uk/tutorials/ct/ct_brain_anatomy/ct_brain_anatomy_choroid_calcified).
+One last wrinkle is that some bright spots are normal. [This collection of common calcifications](https://www.radiologymasterclass.co.uk/tutorials/ct/ct_brain_anatomy/ct_brain_anatomy_choroid_calcified) includes the choroid plexus we saw earlier.
 
+For practice, I like the [slice-by-slice anatomy viewer at Radiology Cafe](https://www.radiologycafe.com/radiology-basics/head-and-spine/head-anatomy/). Start at the skull, pick out the dark fluid spaces and follow them across several slices. It’s much easier to see how the ventricles connect when you can scroll.
 
-# Final Words
+## Further reading
 
-You may also checkout [Head and spine anatomy](https://www.radiologycafe.com/medical-students/radiology-basics/head-anatomy). This provides brain anatomy on slice by slice basis.
-
-
-# References
-
-1. [radiologymasterclass.co.uk](https://www.radiologymasterclass.co.uk/)
-2. [kenhub.com](https://www.kenhub.com/)
-3. [mayoclinic.org](https://www.mayoclinic.org/)
-4. [teachmeanatomy.info](https://teachmeanatomy.info/)
-5. [radiologycafe.com](https://www.radiologycafe.com/medical-students/radiology-basics/head-anatomy)
+- [Radiology Masterclass](https://www.radiologymasterclass.co.uk/) for annotated CT examples
+- [Kenhub](https://www.kenhub.com/) and [TeachMeAnatomy](https://teachmeanatomy.info/) for anatomical illustrations
+- [Mayo Clinic](https://www.mayoclinic.org/) for an overview of brain function

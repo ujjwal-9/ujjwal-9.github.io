@@ -1,35 +1,33 @@
 ---
-layout: post
-title:  "BANTA & ZOPA"
+title: "BATNA and ZOPA"
+description: "A hardware sale shows how to work out your best alternative, your walk-away price and the room between two offers."
 date:   2021-02-02
-title_include: true
 categories: blog
 ---
 
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  <!-- tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}, -->
-  jax: ["input/TeX","output/HTML-CSS"],
-  displayAlign: "left",
-  "HTML-CSS": { scale: 100}
-});
-</script>
+Suppose I’m selling a piece of hardware. Someone has offered me \$1,900, and I’d happily take it. A second buyer calls. What’s the lowest offer I’d accept from them?
 
-## Banta
+I used to think of this as one number. It helps to write down three things separately.
 
-"BATNA" is an acronym which stands for 'Best Alternative to a Negotiated Agreement. It helps you in making a guess about your options if you are unsuccessful in agreeing on a deal.
+## What happens if we walk away?
 
-During negotiation, you not only need to access your BANTA but also of your negotiation counterparts. If your counterpart doesn't have options then your BANTA doesn't hold too much significance and same goes for you.
+My **BATNA**, or *best alternative to a negotiated agreement*, is what I’ll actually do if the second deal falls through. Here, I can sell to the first buyer for \$1,900, assuming the offer still stands.
 
-Apart from establishing a BANTA, it is also advised to establish a **Reservation Value**, which is least favourable number on which you will agree.
+The second buyer has a BATNA too. They could buy a similar machine elsewhere, repair the one they own, or wait. Each option changes how much this particular deal is worth to them.
 
-Example: If you are in a condition where you already have a initial offer on a piece of hardware, say $1900, then such offer can act as BANTA as long as you are comfortable with it and willing to accept it. Then you might want to set a bit higher reservation value, let say $2000, for your other negotitions.
+## Where would I draw the line?
 
-## Zopa
+My **reservation value** is the least favorable deal I’ll accept. If both buyers offer identical terms, I have little reason to accept less than \$1,900 from the second buyer.
 
-""ZOPA" stands for Zone of Possible Agreement. As the name suggests, it is range which both parties consider favourable as per their established BANTA.
+Now suppose the second sale involves an extra \$100 in shipping. I’d set my minimum at \$2,000 to come out even. I still have the same alternative. The terms of this deal changed my threshold.
 
-{% maincolumn 'assets/img/banta-zopa/banta-zopa.png' '<a href="http://www.successfulnegotiators.com/negotiators-blog/2017/1/16/basic-negotiation-terminology-batna-reservation-value-zopa">Source</a>' %}
+## Is there room for a deal?
 
+Say the second buyer can spend up to \$2,100. Any price from \$2,000 to \$2,100 could work for both of us. That overlap is the **zone of possible agreement**, or **ZOPA**. If their limit is \$1,950, we’d have to revisit the terms. Who pays for shipping would be a good place to start.
 
-We generally are more interested in knowing our counterpart's BANTA and reservation value. It is found out which some certainity during the negotition. But before the negotiation, we need to collect some open information like if you can get his/her bid for similar item, etc. Then using such information, we make our initial estimate.  
+<figure>
+  <img src="/assets/img/banta-zopa/banta-zopa.png" alt="Negotiation terms illustrated by Successful Negotiators" loading="lazy">
+  <figcaption><a href="http://www.successfulnegotiators.com/negotiators-blog/2017/1/16/basic-negotiation-terminology-batna-reservation-value-zopa">Negotiation terms illustrated by Successful Negotiators</a></figcaption>
+</figure>
+
+In practice, the buyer rarely hands me their number. I can look up comparable sales or bids they’ve made on similar equipment. That gives me a first estimate. The useful question to ask them next is what they’d do if this machine fell through.

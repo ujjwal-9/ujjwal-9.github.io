@@ -1,0 +1,37 @@
+---
+import Site from '../layouts/Site.astro';
+import { listPosts } from '../posts';
+import PostList from '../components/PostList.astro';
+import Arrow from '../components/Arrow.astro';
+const posts = await listPosts();
+const slides = [
+  ['ASPECTS', 'Scoring early signs of stroke on a head CT'],
+  ['Deep-Meta-Handles', 'Learning how to deform a 3D mesh'],
+  ['VMNet', 'Scene segmentation with voxels and meshes'],
+  ['SimSiam', 'How a Siamese network learns without labels'],
+  ['BYOL', 'Learning visual representations without negative pairs'],
+];
+---
+<Site title="Writing" description="Essays on AI and medical imaging, practical tutorials, book notes, and talks.">
+  <div class="wrap page">
+    <div class="section-title"><h1>Writing<span class="dot">.</span></h1>
+      <nav aria-label="Writing sections"><a href="#books">Book notes ↓</a><a href="#talks">Slides ↓</a></nav>
+    </div>
+    <PostList posts={posts.filter(p => p.entry.data.categories !== 'book')}/>
+    <h2 id="books">Book <em>notes</em></h2>
+    <PostList posts={posts.filter(p => p.entry.data.categories === 'book')}/>
+    <h2 id="talks">Slides</h2>
+    {slides.map(([file,topic])=><a class="slides" href={`/assets/pdf/${file}.pdf`}>
+      <strong>{file.replaceAll('-', ' ')}</strong><span>{topic}</span><small>PDF <Arrow/></small>
+    </a>)}
+  </div>
+</Site>
+<style>
+  nav { display: flex; gap: 1.4rem; font-size: .94rem }
+  h2 { padding-block: 4.7rem 2rem }
+  .slides { display: grid; grid-template-columns: 12rem 1fr auto; padding: 1.3rem 0; gap: .5rem; border-top: 1px solid var(--line); align-items: center }
+  strong { font-weight: 550 }
+  .slides span, small { color: var(--muted) }
+  small { display: flex; gap: .5rem }
+  @media(max-width:780px) { .slides { grid-template-columns: 1fr auto } .slides span { grid-area: 2/1/3/3 } }
+</style>
