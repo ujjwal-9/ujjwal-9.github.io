@@ -1,65 +1,173 @@
 [
   {
+    "scholarId": "Zph67rFs4hoC",
+    "year": 2026,
+    "title": "Time Blindness: Why Video-Language Models Can't See What Humans Can?",
+    "authors": "Ujjwal Upadhyay*, Mukul Ranjan*, Zhiqiang Shen, Mohamed Elhoseiny",
+    "venue": "CVPR",
+    "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Upadhyay_Time_Blindness_Why_Video-Language_Models_Cant_See_What_Humans_Can_CVPR_2026_paper.html",
+    "project": "https://timeblindness.github.io/",
+    "summary": "Each frame in SpookyBench looks like noise. Play the frames in sequence and a word or shape appears. People could read these patterns, but the video models we tested missed them.",
+    "feature": {
+      "title": "Time Blindness",
+      "figure": "time",
+      "label": "CVPR 2026",
+      "description": "Can a video model see a shape that only appears when the frames play in sequence?"
+    }
+  },
+  {
+    "scholarId": "MXK_kJrjxJIC",
+    "year": 2025,
+    "title": "3DCoMPaT++: An Improved Large-Scale 3D Vision Dataset for Compositional Recognition",
+    "authors": "Habib Slim, Xiang Li, Yuchen Li, Mahmoud Ahmed, Mohamed Ayman, Ujjwal Upadhyay, Ahmed Abdelreheem, Arpit Prajapati, Suhail Pothigara, Peter Wonka, Mohamed Elhoseiny",
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "url": "https://doi.org/10.1109/TPAMI.2025.3597476",
+    "project": "https://3dcompat-dataset.org/v2/",
+    "summary": "The dataset pairs rendered images with 3D meshes and point clouds. It lets us test whether a model can identify individual parts of an object and tell which material belongs to each part.",
+    "feature": {
+      "title": "3DCoMPaT++",
+      "figure": "chair",
+      "label": "IEEE TPAMI 2025",
+      "description": "A dataset for testing whether models can match materials to the parts of a 3D object."
+    }
+  },
+  {
+    "scholarId": "KlAtU1dfN6UC",
+    "year": 2024,
+    "title": "Correlating Age and Hematoma Volume with Extent of Midline Shift in Acute Subdural Hematoma Patients: Validation of an Artificial Intelligence Tool for Volumetric Analysis",
+    "authors": "Manisha Koneru, Umika Paul, Ujjwal Upadhyay, Swetha Tanamala, Satish Golla, Hamza A. Shaikh, Ajith J. Thomas, Corey M. Mossop, Daniel A. Tonetti",
+    "venue": "World Neurosurgery",
+    "url": "https://doi.org/10.1016/j.wneu.2024.03.064",
+    "summary": "We studied how patient age and the volume of a subdural hematoma relate to displacement of the brain’s midline. The study also evaluated automated measurements against manual readings."
+  },
+  {
+    "scholarId": "UebtZRa9Y70C",
+    "year": 2023,
+    "title": "Deep-ASPECTS: A Segmentation-Assisted Model for Stroke Severity Measurement",
+    "url": "https://doi.org/10.1007/978-3-031-25066-8_17",
+    "authors": "Ujjwal Upadhyay, Mukul Ranjan, Satish Golla, Swetha Tanamala, Preetham Sreenivas, Sasank Chilamkurthy, Jeyaraj Pandian, Jason Tarpley",
+    "venue": "ECCV 2022 Workshops",
+    "abstract": "The quick onset of a focused neurological deficit caused by interruption of blood flow in the territory supplied by the MCA is known as an MCA stroke. Alberta stroke programme early CT score (ASPECTS) is used to estimate the extent of early ischemic changes in patients with MCA stroke. This study proposes a deep learning-based method to score the CT scan for ASPECTS. Our work has three highlights. First, we propose a novel method for medical image segmentation for stroke detection. Second, we show the effectiveness of AI solution for fully-automated ASPECT scoring with reduced diagnosis time for a given non-contrast CT (NCCT) Scan. Our algorithms show a dice similarity coefficient of 0.64 for the MCA anatomy segmentation and 0.72 for the infarcts segmentation. Lastly, we show that our model's performance is inline with inter-reader variability between radiologists.",
+    "preprint": "https://arxiv.org/abs/2203.03622",
+    "feature": {
+      "title": "Deep-ASPECTS",
+      "figure": "brain",
+      "label": "ECCV 2022 Workshops",
+      "description": "Measuring the extent of early stroke changes on a head CT using image segmentation."
+    }
+  },
+  {
+    "scholarId": "5nxA0vEk-isC",
+    "year": 2023,
+    "title": "Mind the Clot: Automated LVO Detection on CTA Using Deep Learning",
+    "authors": "Shubham Kumar, Arjun Agarwal, Satish Golla, Swetha Tanamala, Ujjwal Upadhyay, Subhankar Chattoraj, Preetham Putha, Sasank Chilamkurthy",
+    "venue": "ICCV Workshops",
+    "url": "https://openaccess.thecvf.com/content/ICCV2023W/CVAMD/html/Kumar_Mind_the_Clot_Automated_LVO_Detection_on_CTA_Using_Deep_ICCVW_2023_paper.html",
+    "summary": "We investigated whether a deep learning model could identify a blockage in a large blood vessel from CT angiography scans."
+  },
+  {
+    "scholarId": "0EnyYjriUFMC",
+    "year": 2023,
+    "title": "Identification of Hemorrhage and Infarct Lesions on Brain CT Images using Deep Learning",
+    "authors": "Arunkumar Govindarajan, Arjun Agarwal, Subhankar Chattoraj, Dennis Robert, Satish Golla, Ujjwal Upadhyay, Swetha Tanamala, Aarthi Govindarajan",
+    "venue": "arXiv preprint",
+    "url": "https://arxiv.org/abs/2307.04425",
+    "summary": "We examined how deep learning can help identify regions of bleeding or infarction on noncontrast head CT scans."
+  },
+  {
+    "scholarId": "kNdYIx-mwKoC",
+    "year": 2023,
+    "title": "Using AI to Quantify Gaze Deviation on NCCT Scans to Predict Large Vessel Occlusion in Stroke Patients",
+    "authors": "Arjun Agarwal, Ujjwal Upadhyay, Satish Golla, Preetham Putha, Jason Tarpley",
+    "venue": "International Journal of Stroke · Abstract, p. 395",
+    "url": "https://doi.org/10.1177/17474930231192010"
+  },
+  {
+    "scholarId": "3fE2CSJIrl8C",
+    "year": 2023,
+    "title": "Application of AI for Infarct Detection on Non-Contrast CT Scans and Its Efficacy in Predicting Large Vessel Occlusions in Stroke Cases",
+    "authors": "Arjun Agarwal, Ujjwal Upadhyay, Satish Golla, Shubham Kumar",
+    "venue": "International Journal of Stroke · Abstract, p. 41",
+    "url": "https://doi.org/10.1177/17474930231192010"
+  },
+  {
+    "scholarId": "ufrVoPGSRksC",
+    "year": 2022,
     "title": "3DCoMPaT: Composition of Materials on Parts of 3D Things",
-    "url": "https://3dcompat-dataset.org/",
+    "url": "https://3dcompat-dataset.org/v1/",
     "authors": "Yuchen Li*, Ujjwal Upadhyay*, Habib Slim*, Ahmed Abdelreheem, Arpit Prajapati, Suhail Pothigara, Peter Wonka, Mohamed Elhoseiny",
-    "venue": "ECCV 2022 - Oral Track",
+    "venue": "ECCV · Oral",
     "abstract": "We present 3D CoMPaT, a richly annotated large-scale dataset of more than 7.19 million rendered compositions of Materials on Parts of 7262 unique 3D Models; 990 compositions per model on average. 3DCoMPaT covers 43 shape categories, 235 unique part names, and 167 unique material classes that can be applied to parts of 3D objects. Each object with the applied part-material compositions is rendered from four equally spaced views as well as four randomized views, leading to a total of 58 million renderings (7.19 million compositions ×8 views). This dataset primarily focuses on stylizing 3D shapes at part-level with compatible materials. We introduce a new task, called Grounded CoMPaT Recognition (GCR), to collectively recognize and ground compositions of materials on parts of 3D objects."
   },
   {
+    "scholarId": "2osOgNQ5qMEC",
+    "year": 2022,
     "title": "3DRefTransformer: Fine-Grained Object Identification in Real-World Scenes Using Natural Language",
-    "url": "https://openaccess.thecvf.com/content/WACV2022/papers/Abdelreheem_3DRefTransformer_Fine-Grained_Object_Identification_in_Real-World_Scenes_Using_Natural_Language_WACV_2022_paper.pdf",
+    "url": "https://openaccess.thecvf.com/content/WACV2022/html/Abdelreheem_3DRefTransformer_Fine-Grained_Object_Identification_in_Real-World_Scenes_Using_Natural_Language_WACV_2022_paper.html",
     "authors": "Ahmed Abdelreheem, Ujjwal Upadhyay, Ivan Skorokhodov, Rawan Al Yahya, Jun Chen, Mohamed Elhoseiny",
-    "venue": "WACV 2022",
+    "venue": "WACV",
     "abstract": "In this paper, we study fine-grained 3D object identification in real-world scenes described by a textual query. The task aims to discriminatively understand an instance of a particular 3D object described by natural language utterances among other instances of 3D objects of the same class appearing in a visual scene. We introduce the 3DRefTransformer net, a transformer-based neural network that identifies 3D objects described by linguistic utterances in real-world scenes. The network's input is 3D object segmented point cloud images representing a real-world scene and a language utterance that refers to one of the scene objects. The goal is to identify the referred object."
   },
   {
-    "title": "Deep-ASPECTS: A Segmentation-Assisted Model for Stroke Severity Measurement",
-    "url": "https://arxiv.org/abs/2203.03622",
-    "authors": "Ujjwal Upadhyay, Mukul Ranjan, Satish Golla, Swetha Tanamala, Preetham Sreenivas, Sasank Chilamkurthy, Jeyaraj Pandian, Jason Tarpley",
-    "venue": "ECCV 2022",
-    "abstract": "The quick onset of a focused neurological deficit caused by interruption of blood flow in the territory supplied by the MCA is known as an MCA stroke. Alberta stroke programme early CT score (ASPECTS) is used to estimate the extent of early ischemic changes in patients with MCA stroke. This study proposes a deep learning-based method to score the CT scan for ASPECTS. Our work has three highlights. First, we propose a novel method for medical image segmentation for stroke detection. Second, we show the effectiveness of AI solution for fully-automated ASPECT scoring with reduced diagnosis time for a given non-contrast CT (NCCT) Scan. Our algorithms show a dice similarity coefficient of 0.64 for the MCA anatomy segmentation and 0.72 for the infarcts segmentation. Lastly, we show that our model's performance is inline with inter-reader variability between radiologists."
+    "scholarId": "WF5omc3nYNoC",
+    "year": 2022,
+    "title": "Monitoring brain CT scan image",
+    "authors": "Ujjwal Upadhyay, Satish Kumar Golla, Swetha Tanamala, Sasank Chilamkurthy, Preetham Putha",
+    "venue": "US Patent 11,501,437 B1",
+    "url": "https://patents.google.com/patent/US11501437B1/en",
+    "summary": "The patent describes a method for estimating an ASPECTS score by measuring the overlap between infarcts and anatomical regions on a brain CT scan."
   },
   {
+    "scholarId": "Tyk-4Ss8FVUC",
+    "year": 2022,
     "title": "AI based gaze deviation detection to aid LVO diagnosis in NCCT",
-    "url": "https://jnis.bmj.com/content/14/Suppl_1/A41",
+    "url": "https://doi.org/10.1136/neurintsurg-2022-snis.64",
     "authors": "Ujjwal Upadhyay, Satish Golla, Shubham Kumar, Kamila Szweda, Reza Shahripour, Jason Tarpley",
-    "venue": "Society of NeuroInterventional Surgery (SNIS) 2022 - Podium Presentation",
+    "venue": "Journal of NeuroInterventional Surgery · SNIS podium presentation",
     "abstract": "Stroke caused by emergent large vessel occlusion (LVO) is a critical time-sensitive diagnosis requiring prompt identification to identify candidates for endovascular therapy (EVT). As a result, identifying imaging findings on non-contrast computed tomography (NCCT) that are predictive of LVO would aid in the identification of potential EVT candidates. We present and validate gaze deviation as an indicator for detecting LVO using NCCT. In addition, we present an Artificial Intelligence (AI) algorithm for detecting this indicator."
   },
   {
+    "scholarId": "_FxGoFyzp5QC",
+    "year": 2022,
     "title": "Deep Learning Based LVO Detection on CT Angiography of Brain",
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=lvpaXdEAAAAJ&citation_for_view=lvpaXdEAAAAJ:_FxGoFyzp5QC",
+    "url": "https://doi.org/10.1177/17474930221125973",
     "authors": "Shubham Kumar, Arjun Agarwal, Swetha Tanamala, Satish Golla, Preetham Putha, Ujjwal Upadhyay, Sasank Chilamkurthy, Jeyaraj Pandian",
-    "venue": "International Journal of Stroke 2022",
-    "abstract": ""
+    "venue": "International Journal of Stroke · Abstract, pp. 19–20"
   },
   {
+    "scholarId": "Y0pCki6q_DkC",
+    "year": 2022,
     "title": "Machine Learning Approach to Arterial Input Function Estimation in Cerebral Perfusion Imaging",
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=lvpaXdEAAAAJ&citation_for_view=lvpaXdEAAAAJ:Y0pCki6q_DkC",
+    "url": "https://doi.org/10.1177/17474930221115601",
     "authors": "Ravi Kushawaha, Sasank Chilamkurthy, Satish Golla, Ujjwal Upadhyay, Swetha Tanamala, Preetham Putha, Ken Butcher",
-    "venue": "ECCV 2022",
-    "abstract": ""
+    "venue": "International Journal of Stroke · Abstract, p. 36"
   },
   {
+    "scholarId": "u-x6o8ySG0sC",
+    "year": 2021,
     "title": "Generating Out of Distribution Adversarial Attack using Latent Space Poisoning",
-    "url": "https://arxiv.org/abs/2012.05027",
+    "url": "https://doi.org/10.1109/LSP.2021.3061327",
     "authors": "Ujjwal Upadhyay, Prerana Mukherjee",
-    "venue": "IEEE SPL 2021",
-    "abstract": "In this paper, we propose a novel mechanism of generating adversarial examples where the actual image is not corrupted rather its latent space representation is utilized to tamper with the inherent structure of the image while maintaining the perceptual quality intact and to act as legitimate data samples. As opposed to gradient-based attacks, the latent space poisoning exploits the inclination of classifiers to model the independent and identical distribution of the training dataset and tricks it by producing out of distribution samples. We train a disentangled variational autoencoder (beta-VAE) to model the data in latent space and then we add noise perturbations using a class-conditioned distribution function to the latent space under the constraint that it is misclassified to the target label."
+    "venue": "IEEE Signal Processing Letters",
+    "abstract": "In this paper, we propose a novel mechanism of generating adversarial examples where the actual image is not corrupted rather its latent space representation is utilized to tamper with the inherent structure of the image while maintaining the perceptual quality intact and to act as legitimate data samples. As opposed to gradient-based attacks, the latent space poisoning exploits the inclination of classifiers to model the independent and identical distribution of the training dataset and tricks it by producing out of distribution samples. We train a disentangled variational autoencoder (beta-VAE) to model the data in latent space and then we add noise perturbations using a class-conditioned distribution function to the latent space under the constraint that it is misclassified to the target label.",
+    "preprint": "https://arxiv.org/abs/2012.05027"
   },
   {
+    "scholarId": "d1gkVwhDpl0C",
+    "year": 2021,
     "title": "AI improves stroke diagnosis and care at a low resource hospital in India",
-    "url": "https://www.jns-journal.com/article/S0022-510X(21)02356-X/fulltext",
+    "url": "https://doi.org/10.1016/j.jns.2021.119660",
     "authors": "Ujjwal Upadhyay, Jemin Webster, Swetha Tanamala, Sasank Chilamkurthy, Satish Golla, Justy Antony Chiramal",
-    "venue": "Journal of the Neurological Sciences 2021",
+    "venue": "Journal of the Neurological Sciences",
     "abstract": "AI solution (qER) was developed to report abnormalities given a non-contrast CT (NCCT). qER compiles findings into a detailed report highlighting abnormalities, indicating affected brain region along with estimated volume for bleeds. These findings coupled with clinical symptoms helps identify stroke."
   },
   {
+    "scholarId": "u5HHmVD_uO8C",
+    "year": 2019,
     "title": "Indian EmoSpeech Command Dataset: A dataset for emotion based speech recognition in the wild",
     "url": "https://arxiv.org/abs/1910.13801",
     "authors": "Subham Banga*, Ujjwal Upadhyay*, Piyush Agarwal*, Aniket Sharma*, Prerana Mukherjee",
-    "venue": "Submitted to Computer Speech and Language Journal",
+    "venue": "arXiv preprint",
     "abstract": "Speech emotion analysis is an important task which further enables several application use cases. The non-verbal sounds within speech utterances also play a pivotal role in emotion analysis in speech. Due to the widespread use of smartphones, it becomes viable to analyze speech commands captured using microphones for emotion understanding by utilizing on-device machine learning models. The non-verbal information includes the environment background sounds describing the type of surroundings, current situation and activities being performed. In this work, we consider both verbal (speech commands) and non-verbal sounds (background noises) within an utterance for emotion analysis in real-life scenarios. We create an indigenous dataset for this task namely \"Indian EmoSpeech Command Dataset\". It contains keywords with diverse emotions and background sounds, presented to explore new challenges in audio analysis. ",
     "press": [
       {
@@ -78,9 +186,8 @@
   },
   {
     "title": "Video-AggNet: Fine-grained aggressive activity recognition in the wild",
-    "url": "",
     "authors": "Ujjwal Upadhyay, Prerana Mukherjee, Anupama Ray, Ritu Garg",
-    "venue": "Submitted to IEEE ICME 2021",
+    "venue": "Manuscript",
     "abstract": "In this paper, we propose an end-to-end attention guided fine-grained aggressive activity recognition framework namely Video-AggNet. We make an inherent assumption that criminal activities that are recorded in CCTV cameras are highly influenced by the location of the objects and their movement that might affect other objects in future timestamp. In order to handle this, we provide a keyframe selection strategy which is used to sample out the relevant frames and reduce processing."
   }
 ]

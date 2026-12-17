@@ -61,3 +61,17 @@ test('local links, section anchors and media resolve with exact casing', () => {
   }
   assert.deepEqual(errors, []);
 });
+
+test('research archive includes every Scholar record once and features the matching projects', () => {
+  const papers = JSON.parse(readFileSync('src/data/papers.json', 'utf8'));
+  const research = read('research.html');
+  const citations = [...research.matchAll(/citation_for_view=lvpaXdEAAAAJ:([\w-]+)/g)].map(m => m[1]);
+  const ids = papers.map(paper => paper.scholarId).filter(Boolean);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.deepEqual(citations.sort(), ids.sort());
+  const home = read('index.html');
+  for (const paper of papers.filter(p => p.feature)) {
+    assert.ok(home.includes(`href="${paper.project ?? paper.url}"`), paper.title);
+    assert.ok(home.includes(`/figures/${paper.feature.figure}.svg`), paper.title);
+  }
+});

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 112" fill="none" stroke="#303430" stroke-width="1.1">
+  <defs>
+    <pattern id="dots" width="8" height="9" patternUnits="userSpaceOnUse" fill="#434844" stroke="none">
+      <circle cx="1" cy="1" r="1"/><circle cx="5" cy="5.5" r="1"/>
+    </pattern>
+    <g id="frame">
+      <rect width="78" height="60" fill="#faf9f6"/>
+      <rect x="4" y="4" width="70" height="52" fill="url(#dots)" stroke="none"/>
+    </g>
+  </defs>
+  <g transform="translate(10 35) skewY(-15)">
+    <use href="#frame"/>
+    <circle cx="22" cy="19" r="10" fill="#faf9f6" stroke="#b64b29"/>
+    <use href="#frame" x="20" y="14"/>
+    <circle cx="56" cy="39" r="10" fill="#faf9f6" stroke="#b64b29"/>
+    <use href="#frame" x="40" y="28"/>
+    <circle cx="90" cy="59" r="11" fill="#b64b29" stroke="none"/>
+    <path d="M45 59H78M53 55H74M50 63H74" stroke="#b64b29" stroke-width="1.6"/>
+  </g>
+</svg>

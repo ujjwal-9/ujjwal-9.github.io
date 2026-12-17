@@ -2,46 +2,73 @@
 import Site from '../layouts/Site.astro';
 import Arrow from '../components/Arrow.astro';
 import papers from '../data/papers.json';
+import { scholarProfile, scholarRecord, years } from '../research';
 ---
-<Site title="Research" description="Selected papers on medical imaging, 3D vision, representation learning, and robustness.">
+<Site title="Research" description="Ujjwal Upadhyay’s papers, conference abstracts and patent on video understanding, 3D vision and medical imaging.">
   <div class="wrap page">
     <div class="section-title">
       <h1>Research<span class="dot">.</span></h1>
-      <a class="more" href="https://scholar.google.com/citations?user=lvpaXdEAAAAJ&hl=en">Google Scholar <Arrow/></a>
+      <a class="more" href={scholarProfile}>Google Scholar <Arrow/></a>
     </div>
-    <p class="lead">How does a model learn which details matter? I’ve studied that question in 3D scenes, brain scans and speech. Here are some of the papers that came out of that work.</p>
-    {papers.map(({title, authors, venue, url, abstract, press}) =>
-      <article>
-        <p class="venue">{venue}</p>
+    <p class="lead">I study how models interpret images and video, from motion hidden in a sequence of frames to small changes on brain scans.</p>
+    <nav class="years" aria-label="Research by year">
+      {years.map(year => <a href={`#year-${year ?? 'other'}`}>{year ?? 'Other work'}</a>)}
+    </nav>
+    {years.map(year =>
+      <section id={`year-${year ?? 'other'}`}>
+        <h2>{year ?? 'Other work'}</h2>
         <div>
-          <h2>{url ? <a href={url}>{title} <Arrow/></a> : title}</h2>
-          <p class="authors">{authors.split('Ujjwal Upadhyay').map((part,i) => <>{i>0 && <strong>Ujjwal Upadhyay</strong>}{part}</>)}</p>
-          {abstract && <details>
-            <summary>Abstract</summary>
-            <p>{abstract}</p>
-            {press && <p>Our work with IIT Delhi, the Marconi Society and Google on safety applications for edge devices was covered by {press.map(({label,url},i) => <>{i>0 && (i===press.length-1 ? ' and ' : ', ')}<a href={url}>{label}</a></>)}.</p>}
-          </details>}
+          {papers.filter(p => p.year === year).map(({title, authors, venue, url, abstract, summary, press, scholarId, project, preprint}) =>
+            <article>
+              <p class="venue">{venue}</p>
+              <h3>{url ? <a href={url}>{title} <Arrow/></a> : title}</h3>
+              <p class="authors">{authors.split('Ujjwal Upadhyay').map((part,i) => <>{i>0 && <strong>Ujjwal Upadhyay</strong>}{part}</>)}</p>
+              <div class="resources">
+                {(abstract || summary) && <details>
+                  <summary>{abstract ? 'Abstract' : 'Summary'}</summary>
+                  <p>{abstract ?? summary}</p>
+                  {press && <p>Our work with IIT Delhi, the Marconi Society and Google on safety applications for edge devices was covered by {press.map(({label,url},i) => <>{i>0 && (i===press.length-1 ? ' and ' : ', ')}<a href={url}>{label}</a></>)}.</p>}
+                </details>}
+                {project && <a href={project}>Project <Arrow/></a>}
+                {preprint && <a href={preprint}>Preprint <Arrow/></a>}
+                {scholarId && <a href={scholarRecord(scholarId)} aria-label={`Google Scholar record for ${title}`}>Scholar <Arrow/></a>}
+              </div>
+            </article>
+          )}
         </div>
-      </article>
+      </section>
     )}
     <p class="note">* Equal contribution</p>
   </div>
 </Site>
 <style>
-  .lead { font-size: clamp(1.13rem,1.7vw,1.3rem); max-width: 34em; letter-spacing: -.025em; margin: 0 0 3.5rem }
-  article { display: grid; grid-template-columns: 22% 1fr; gap: 6%; border-top: 1px solid var(--line); padding-block: 2.25rem }
+  .lead { font-size: clamp(1.13rem,1.7vw,1.3rem); max-width: 34em; letter-spacing: -.025em; margin: 0 0 2rem }
+  .years { display: flex; flex-wrap: wrap; gap: .7rem 1.6rem; margin-bottom: 1.4rem; font-size: .95rem; font-variant-numeric: tabular-nums }
+  .years a { text-decoration: underline; text-decoration-color: #b64b2980; text-underline-offset: .3rem }
+  section { display: grid; grid-template-columns: 20% 1fr; gap: 4%; border-top: 1px solid #22232159; scroll-margin-top: 1.5rem }
+  h2 { align-self: start; padding-top: 1.6rem; position: sticky; top: 0; font-size: 2.85rem; letter-spacing: -.02em }
+  article { padding-block: 2rem }
+  article + article { border-top: 1px solid var(--line) }
   .venue, .note { font-size: .87rem; color: var(--muted) }
-  .venue { padding-top: .3rem; text-wrap: balance }
-  h2 { font: 530 clamp(1.32rem,2.1vw,1.65rem)/1.24 var(--sans); letter-spacing: -.04em }
-  h2 :global(svg) { color: var(--rust) }
-  .authors { margin-top: .75rem; color: var(--muted); font-size: .94rem }
+  .venue { margin-bottom: .5rem }
+  h3 { font: 530 clamp(1.3rem,2vw,1.55rem)/1.28 var(--sans); letter-spacing: -.033em; text-wrap: pretty }
+  h3 :global(svg) { color: var(--rust) }
+  .authors { margin-top: .7rem; color: var(--muted); font-size: .94rem }
   strong { font-weight: 600; color: var(--ink) }
-  details { margin-top: 1rem }
-  summary { font-size: .9rem; color: var(--rust); cursor: pointer; list-style: none; width: fit-content }
+  .resources { margin-top: 1rem; display: flex; align-items: baseline; flex-wrap: wrap; gap: .8rem 1.25rem; font-size: .86rem }
+  .resources > a { display: inline-flex; align-items: center; gap: .22rem }
+  .resources :global(svg) { width: .8em; height: .8em }
+  details[open] { width: 100% }
+  summary { color: var(--rust); cursor: pointer; list-style: none; width: fit-content }
   summary::-webkit-details-marker { display: none }
   summary::before { content: '+ '; font-weight: 600 }
   details[open] summary::before { content: '− ' }
-  details p { line-height: 1.65; margin-top: .8rem }
+  details p { font-size: 1rem; line-height: 1.65; margin-top: .8rem }
   details a { text-decoration: underline }
-  @media(max-width:780px) { article { grid-template-columns: 1fr; gap: .6rem; padding-block: 1.5rem } }
+  @media(max-width:780px) {
+    section { display: block }
+    h2 { position: static; font-size: 2.4rem }
+    article { padding-block: 1.4rem }
+    .years { gap: .6rem 1.2rem }
+  }
 </style>

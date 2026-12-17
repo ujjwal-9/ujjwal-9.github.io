@@ -43,3 +43,9 @@ Use `published: false` or keep work in `_drafts/` to exclude it from the build. 
 Pushes to `main` and pull requests run checks and build the site. They do not deploy it. The live site currently uses the separate `gh-pages` branch.
 
 If you later want to publish this version, choose **GitHub Actions** under **Settings → Pages** and keep the custom domain set to `ujjwal9.com`. Allow deployments from `main` in the github-pages environment. GitHub shows the **Run workflow** control when the [Pages workflow](.github/workflows/pages.yml) is on the default branch. Run it manually on `main` to publish the tested `dist/` artifact. No application server or Ruby installation is needed.
+
+## Research updates
+
+The research page is a local snapshot of [Google Scholar](https://scholar.google.com/citations?user=lvpaXdEAAAAJ&hl=en), reviewed on 17 December 2026. Builds do not contact Scholar.
+
+In `src/data/papers.json`, use the publication year and the part after the colon in the Scholar record’s `citation_for_view` parameter as `scholarId`. Entries without a year appear under Other work. List a paper’s public URL in `url` and optionally provide `project`, `preprint`, an original `summary` or an author-provided `abstract`. The homepage shows entries with a `feature` object in file order, linking to the project when available.

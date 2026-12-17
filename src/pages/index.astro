@@ -2,18 +2,13 @@
 import Site from '../layouts/Site.astro';
 import Arrow from '../components/Arrow.astro';
 import { listPosts, formatDate } from '../posts';
-import papers from '../data/papers.json';
+import { featured, scholarProfile } from '../research';
 const posts = (await listPosts()).filter(p => p.entry.data.categories !== 'book');
 const profiles = [
-  ['Scholar', 'https://scholar.google.com/citations?user=lvpaXdEAAAAJ&hl=en'],
+  ['Scholar', scholarProfile],
   ['GitHub', 'https://github.com/ujjwal-9'],
   ['LinkedIn', 'https://www.linkedin.com/in/ujjwal-9/'],
   ['X', 'https://x.com/theujjwal9'],
-];
-const selected = [
-  { paper: papers[0], figure: 'chair', title: '3DCoMPaT', description: 'A dataset for studying how shapes, parts and materials fit together in 3D objects.' },
-  { paper: papers[2], figure: 'brain', title: 'Deep-ASPECTS', description: 'Measuring the extent of early stroke changes on a head CT using image segmentation.' },
-  { paper: papers[6], figure: 'space', title: 'Latent space poisoning', description: 'What happens when we perturb a model’s internal representation of an image?' },
 ];
 ---
 <Site>
@@ -23,9 +18,9 @@ const selected = [
         <img src="/assets/img/ujjwal.webp" width="1900" height="1425" fetchpriority="high" alt="Ujjwal Upadhyay"/>
       </a>
       <h1>Ujjwal Upadhyay</h1>
-      <p class="role">AI researcher</p>
-      <p>I work on medical imaging and 3D vision. I’m curious about what a model learns to notice.</p>
-      <p>It might be a subtle sign of stroke on a CT scan, or the one chair you meant in a room full of them.</p>
+      <p class="role">Senior AI Scientist at Cerebriu</p>
+      <p>I study what AI can see in brain scans, 3D scenes and video.</p>
+      <p>One question I keep coming back to is how we spot things in motion that disappear when we hit pause.</p>
       <div class="profiles">
         {profiles.map(([name, url]) => <a href={url}>{name} <Arrow/></a>)}
       </div>
@@ -34,11 +29,11 @@ const selected = [
     <div class="work">
       <section>
         <div class="heading"><h2>Selected research</h2><a href="/research">All research <span>→</span></a></div>
-        {selected.map(({paper,title,description,figure}) => (
-          <a class="paper" href={paper.url}>
+        {featured.map(({url,title,description,figure,label}) => (
+          <a class="paper" href={url}>
             <img src={`/figures/${figure}.svg`} alt="" width="120" height="96"/>
             <div>
-              <div class="label">{paper.venue.replace(' - Oral Track', ' · Oral')}</div>
+              <div class="label">{label}</div>
               <h3>{title}</h3>
               <p>{description}</p>
             </div>
