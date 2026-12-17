@@ -124,7 +124,7 @@ def figure_bounds(page, deck, n):
     if deck == 'aspects' and n == 12:
         clip.y1 = 350  # original white boxes behind timing labels
     # URL underlines and separators in these exports are vector strokes.
-    if (deck, n) in {("byol", 24), ("byol", 25), ("vmnet", 17), ("deep-meta-handles", 5)}:
+    if (deck, n) in {("byol", 25), ("vmnet", 17), ("deep-meta-handles", 5)}:
         clip = Rect()
         for image in page.get_image_info():
             clip |= Rect(image["bbox"])
@@ -143,15 +143,18 @@ EQUATIONS = {
 }
 
 
+def lesson_key(slug, n):
+    # BYOL concludes with the same twelve SimSiam lessons.
+    return ("simsiam", n - 26) if slug == "byol" and n > 26 else (slug, n)
+
+
 def formula_index(slug, n):
-    key = ("simsiam", n - 26) if slug == "byol" and n > 26 else (slug, n)
-    return EQUATIONS.get(key)
+    return EQUATIONS.get(lesson_key(slug, n))
 
 
 def paper_figure(slug, n):
-    # BYOL concludes with the same twelve SimSiam lessons.
-    key = f"simsiam/{n - 26}" if slug == "byol" and n > 26 else f"{slug}/{n}"
-    return FIGURES.get(key)
+    deck, slide = lesson_key(slug, n)
+    return FIGURES.get(f"{deck}/{slide}")
 
 
 def edema_comparison(page, paragraphs):
@@ -292,8 +295,8 @@ def build(path):
             label = "SimSiam"
         if (slug, n) == ("vmnet", 30):
             label = "Self-Damaging Contrastive Learning"
-        chapters = SECTIONS["simsiam"] if slug == "byol" and n > 26 else SECTIONS[slug]
-        index = n - 26 if slug == "byol" and n > 26 else n
+        deck, index = lesson_key(slug, n)
+        chapters = SECTIONS[deck]
         section = chapters[max(start for start in chapters if start <= index)]
         paper = paper_figure(slug, n)
         page = frame(out, label, total, section, paper["source"] if paper else url)

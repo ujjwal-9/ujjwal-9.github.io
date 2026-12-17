@@ -16,6 +16,11 @@ export function getStaticPaths() {
 }
 
 export async function GET({ props: { file, panel } }: APIContext) {
-  const png = await sharp(file).extract(panel).png().toBuffer();
+  // Dense heatmaps and sparse tables compress best with different PNG filters.
+  const crop = sharp(file).extract(panel);
+  const [plain, adaptive] = await Promise.all([false, true].map(adaptiveFiltering =>
+    crop.clone().png({ compressionLevel: 9, adaptiveFiltering }).toBuffer()
+  ));
+  const png = plain.length <= adaptive.length ? plain : adaptive;
   return new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png' } });
 }

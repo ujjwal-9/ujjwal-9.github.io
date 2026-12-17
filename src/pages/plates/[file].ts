@@ -19,6 +19,6 @@ export async function GET({ props: { name, format } }: APIContext) {
   const png = await sharp(new TextEncoder().encode(svg), { density: 360 })
     .resize(1200, 630, { fit: 'contain', background: '#faf9f6' })
     .flatten({ background: '#faf9f6' })
-    .png().toBuffer();
+    .png({ compressionLevel: 9 }).toBuffer();
   return new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png' } });
 }

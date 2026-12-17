@@ -30,7 +30,7 @@ The date and title are required. The filename supplies the slug. The example app
 
 The Writing archive, homepage, reading time, section links and RSS feed are generated automatically. Use `##` headings for the table of contents. Markdown supports fenced code, tables, footnotes, inline math with `$...$` and display math with `$$` on separate lines. Escape literal dollar signs with `\$`. Store site images in `public/assets/img/` and link them as `![Description](/assets/img/example.webp)`.
 
-Use `published: false` or keep work in `_drafts/` to exclude it from the build. Future dates alone do not hide a post. Everything in `public/` is copied into the published site. Retired illustrations live in the top-level `assets/` archive and remain visible in the GitHub repository.
+Use `published: false` or keep work in `_drafts/` to exclude it from the build. Future dates alone do not hide a post. Everything in `public/` is copied into the published site. Keep source files used only by the presentation renderer in `scripts/figures/`. Retired artwork is recoverable from Git history.
 
 ## Other pages
 
