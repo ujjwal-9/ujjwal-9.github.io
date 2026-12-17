@@ -1,8 +1,8 @@
-.prose { margin-top: 2.6rem; font: 400 clamp(1.12rem,1.5vw,1.21rem)/1.72 'Source Serif 4 Variable', Georgia, serif; overflow-wrap: anywhere }
+.prose { margin-top: 2.6rem; font: 400 clamp(1.16rem,1.68vw,1.26rem)/1.58 var(--serif); overflow-wrap: anywhere }
 .prose :is(p,ul,ol,pre,blockquote,figure,table) { margin-block: 1.28em }
 .prose :is(h2,h3,h4) { scroll-margin-top: 2rem; text-wrap: balance; line-height: 1.17 }
-.prose h2 { margin-top: 1.6em; font-size: clamp(2.15rem,3.3vw,2.78rem); letter-spacing: -.018em }
-.prose h3, .prose h4 { margin-top: 1.85em; font: 570 1.09em/1.35 var(--sans); letter-spacing: -.03em }
+.prose h2 { margin-top: 1.6em; font-size: clamp(1.8rem,3vw,2.32rem); letter-spacing: -.018em }
+.prose h3, .prose h4 { margin-top: 1.85em; font: 570 1.09em/1.35 var(--serif); letter-spacing: -.012em }
 .prose :is(h2,h3,h4) + :is(p,ul,ol) { margin-top: .72em }
 .prose :is(ul,ol) { padding-left: 1.25em }
 .prose li { padding-left: .25rem; margin: .52em 0 }
@@ -12,13 +12,13 @@
 .prose img, .prose figure > svg { display: block; max-width: 100%; margin-inline: auto }
 .prose img { height: auto; max-height: 80vh; object-fit: contain }
 .prose figure { margin: 2em auto; text-align: center }
-.prose figcaption { font: .88rem/1.55 var(--sans); color: var(--muted); margin-top: .8rem }
+.prose figcaption { font: .88rem/1.55 var(--serif); color: var(--muted); margin-top: .8rem }
 .prose iframe { border: none; width: 100%; aspect-ratio: 16/9 }
 .prose blockquote { border-left: 2px solid var(--orange); padding-left: 1em; margin-inline: 0; color: #4e5147; font-style: italic }
 .prose code { font: .8em/1.6 ui-monospace,monospace }
 .prose :not(pre) > code { background: #edeae0; padding: .12em .28em; border-radius: 3px }
 .prose pre { border: 1px solid var(--line); padding: 1.2em; overflow: auto; line-height: 1.3; border-radius: 9px; tab-size: 2 }
-.prose table { display: block; overflow: auto; border-collapse: collapse; font: .94rem/1.5 var(--sans) }
+.prose table { display: block; overflow: auto; border-collapse: collapse; font: .94rem/1.5 var(--serif) }
 .prose td,.prose th { border-bottom: 1px solid var(--line); padding: .75em .55em; text-align: left; min-width: 7em; overflow-wrap: normal }
 .prose table img { min-width: min(32vw, 260px) }
 .prose .katex { font-size: 1.05em }

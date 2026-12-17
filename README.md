@@ -40,9 +40,9 @@ Use `published: false` or keep work in `_drafts/` to exclude it from the build. 
 
 ## GitHub Pages
 
-Pushes to `main` and pull requests run checks and build the site. They do not deploy it. The live site currently uses the separate `gh-pages` branch.
+The [Pages workflow](.github/workflows/pages.yml) checks, builds and tests the site on every push to `main`. Once the checks pass, GitHub Actions publishes `dist/` to [ujjwal9.com](https://ujjwal9.com). Pull requests into `main` run the same checks without deploying.
 
-If you later want to publish this version, choose **GitHub Actions** under **Settings → Pages** and keep the custom domain set to `ujjwal9.com`. Allow deployments from `main` in the github-pages environment. GitHub shows the **Run workflow** control when the [Pages workflow](.github/workflows/pages.yml) is on the default branch. Run it manually on `main` to publish the tested `dist/` artifact. No application server or Ruby installation is needed.
+Keep the Pages source set to **GitHub Actions** and the custom domain set to `ujjwal9.com`. Astro builds the site in the workflow, so generated files stay out of Git.
 
 ## Research updates
 

@@ -1,7 +1,5 @@
 ---
 import Site from './Site.astro';
-import '@fontsource-variable/source-serif-4';
-import '@fontsource-variable/source-serif-4/wght-italic.css';
 import 'katex/dist/katex.min.css';
 import '../styles/prose.css';
 import type { MarkdownHeading } from 'astro';
@@ -42,8 +40,8 @@ const sections = headings.filter(({depth})=>depth===2);
   }
   .reader { width: min(88%, 700px); margin: auto; padding-top: clamp(2.7rem,5vw,5rem) }
   .back { display: inline-block; margin-bottom: 2rem; color: var(--rust); font-size: .93rem }
-  h1 { font-size: clamp(3.2rem,5.9vw,5.1rem); line-height: 1.01; overflow-wrap:anywhere }
-  .standfirst { font-size: clamp(1.2rem, 2vw, 1.48rem); line-height: 1.4; color: #51574a; letter-spacing: -.026em; margin: 1.3rem 0 1.6rem; text-wrap: pretty }
+  h1 { font-size: clamp(2.4rem,5.3vw,4rem); line-height: 1.01; overflow-wrap:anywhere }
+  .standfirst { font-size: clamp(1.2rem, 2vw, 1.48rem); line-height: 1.4; color: #51574a; letter-spacing: -.01em; margin: 1.3rem 0 1.6rem; text-wrap: pretty }
   details { margin-top: 2rem; padding-block: .85rem; border-block: 1px solid var(--line); font-size: .92rem }
   summary { cursor: pointer; font-weight: 560; list-style: none }
   summary::-webkit-details-marker { display: none }

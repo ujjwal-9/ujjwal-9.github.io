@@ -19,8 +19,8 @@ const profiles = [
       </a>
       <h1>Ujjwal Upadhyay</h1>
       <p class="role">Senior AI Scientist at Cerebriu</p>
-      <p>I study what AI can see in brain scans, 3D scenes and video.</p>
-      <p>One question I keep coming back to is how we spot things in motion that disappear when we hit pause.</p>
+      <p>I develop AI methods to detect subtle changes in medical data over time. I’m exploring which of those changes could serve as new biomarkers.</p>
+      <p>I also study how AI interprets 3D scenes and video.</p>
       <div class="profiles">
         {profiles.map(([name, url]) => <a href={url}>{name} <Arrow/></a>)}
       </div>
@@ -57,40 +57,40 @@ const profiles = [
 <style>
   .overview { display: grid; grid-template-columns: 31% minmax(0,1fr); column-gap: 10%; margin-top: clamp(3rem,6svh,5rem) }
   .bio { min-width: 0; position: relative }
-  .portrait { display: block; overflow: hidden; width: clamp(116px,10.5vw,150px); aspect-ratio: 1; border-radius: 3px; background: #dedcd4 }
-  .portrait img { width: 100%; height: 100%; object-fit: cover; transform: scale(2.25); transform-origin: 52% 37%; filter: grayscale(1) contrast(1.05); transition: transform 1s, filter .6s }
-  .portrait:hover img { transform: scale(1.75); filter: none }
-  h1 { font-size: clamp(2.4rem,4.1vw,3.6rem); margin-top: .46em; line-height: 1.12; letter-spacing: -.035em }
+  .portrait { display: block; overflow: hidden; width: clamp(136px,12.5vw,180px); aspect-ratio: 1; border-radius: 3px; background: #dedcd4 }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; transform: scale(2.25); transform-origin: 52% 37%; transition: transform 1s }
+  .portrait:hover img { transform: scale(1.75) }
+  h1 { font-size: min(3.48vw, 2.72rem); margin-top: .46em; line-height: 1.12; letter-spacing: -.035em }
   .role { font-size: 1rem; color: var(--rust); font-weight: 480; margin-top: .35rem }
-  .bio p:not(.role) { font-size: 1.015rem; max-width: 19.2em; line-height: 1.58; margin-top: 1.15rem; letter-spacing: -.014em; color: #3f403d; text-wrap: pretty }
-  .profiles { display: flex; flex-wrap: wrap; gap: .25rem 1.12rem; margin-top: 1.25rem; font-size: .85rem; font-weight: 510 }
+  .bio p:not(.role) { font-size: 1.09rem; max-width: 18em; line-height: 1.44; margin-top: 1rem; color: #3f403d; text-wrap: pretty }
+  .profiles { display: flex; flex-wrap: wrap; gap: .25rem 1.12rem; margin-top: 1.25rem; font-size: .93rem; font-weight: 510 }
   .profiles a { display: flex; align-items: center; gap: .22rem; padding-block: .4rem }
   .profiles :global(svg) { width: .8em; height: .8em; color: var(--muted) }
   .tree { width: clamp(122px, 11.6vw, 172px); height: auto; margin-top: 1.5rem; display: block }
   .heading, .heading a, .essay, .paper { display: flex; align-items: center }
   .heading { justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: .78rem; border-bottom: 1px solid #22232159 }
-  h2 { font-size: clamp(2rem, 2.7vw, 2.5rem); line-height: 1.08; letter-spacing: -.023em }
-  .heading a { gap: .45rem; font-size: .82rem; font-weight: 465 }
+  h2 { font-size: clamp(1.76rem, 2.65vw, 2.18rem); line-height: 1.08; letter-spacing: -.023em }
+  .heading a { gap: .45rem; font-size: .93rem; font-weight: 465 }
   .heading span, .essay span { transition: transform .25s }
   a:hover span { transform: translateX(3px) }
   .paper { display: grid; grid-template-columns: 17.5% 1fr auto; gap: 4%; padding: 1.05rem 0; border-bottom: 1px solid var(--line) }
   .paper img { width: 100%; height: auto; transition: transform .4s }
   .paper:hover img { transform: scale(1.065) }
-  .label { font: .7rem/1.3 ui-monospace, 'SFMono-Regular', monospace; text-transform: uppercase; color: var(--muted); letter-spacing: .055em }
-  h3 { font-size: 1.23rem; font-weight: 545; line-height: 1.24; margin: .2rem 0 .27rem; letter-spacing: -.033em }
-  .paper p { color: #585955; font-size: .92rem; letter-spacing: -.008em; line-height: 1.44; max-width: 31em; text-wrap: pretty }
+  .label { font-size: .72rem; line-height: 1.3; font-weight: 520; text-transform: uppercase; color: var(--muted); letter-spacing: .08em }
+  h3 { font-size: 1.23rem; font-weight: 545; line-height: 1.24; margin: .2rem 0 .27rem; letter-spacing: -.012em }
+  .paper p { color: #585955; font-size: 1rem; line-height: 1.32; max-width: 31em; text-wrap: pretty }
   .paper :global(svg) { align-self: start; margin-top: .25rem; transition: transform .2s }
   .paper:hover :global(svg) { transform: translate(2px,-2px) }
   .writing { margin-top: clamp(2rem, 4.7svh, 3.8rem) }
   .essay { gap: 1rem; border-bottom: 1px solid var(--line); padding: .85rem 0 }
-  time { flex: 0 0 6rem; font-size: .81rem; font-variant-numeric: tabular-nums; color: var(--muted) }
-  .essay h3 { margin: 0; font-size: 1.02rem; letter-spacing: -.018em; font-weight: 475 }
+  time { flex: 0 0 6rem; font-size: .9rem; font-variant-numeric: tabular-nums; color: var(--muted) }
+  .essay h3 { margin: 0; font-size: 1.08rem; letter-spacing: -.01em; font-weight: 475 }
   .essay span { margin-left: auto }
   @media(min-width:1051px) and (max-height:800px) {
     .overview { margin-top: 2rem }
-    .portrait { width: 112px }
-    h1 { font-size: 2.85rem; margin-top: .35em }
-    .bio p:not(.role) { margin-top: .85rem; font-size: .99rem }
+    .portrait { width: 134px }
+    h1 { font-size: min(3.48vw, 2.55rem); margin-top: .35em }
+    .bio p:not(.role) { margin-top: .85rem; font-size: 1.06rem }
     .profiles { margin-top: .9rem }
     .tree { width: 124px; margin-top: .9rem }
     .paper { padding-block: .82rem }
@@ -104,15 +104,15 @@ const profiles = [
   @media(max-width:780px) {
     .overview { display: block; max-width: 580px; margin-top: 2.3rem }
     .bio { display: grid; grid-template-columns: auto 1fr; column-gap: 1.2rem; align-items: center }
-    .portrait { grid-row: 1/3; width: clamp(72px,20vw,98px) }
-    h1 { margin-top: 0; font-size: clamp(1.92rem, 8.4vw, 3rem); align-self: end }
+    .portrait { grid-row: 1/3; width: clamp(82px,23vw,114px) }
+    h1 { margin-top: 0; font-size: clamp(1.55rem, 8vw, 2.65rem); align-self: end }
     .role { margin: .25rem 0 0; align-self: start; font-size: .93rem }
     .bio p:not(.role) { grid-column: 1/-1; max-width: none; margin-top: 1rem }
     .tree { grid-area: 5/1; width: clamp(66px,17vw,89px); margin: 1rem 0 0 }
-    .profiles { grid-area: 5/2; gap: .1rem .7rem; font-size: .83rem; justify-content: flex-end; margin-top: 1rem }
+    .profiles { grid-area: 5/2; gap: .1rem .7rem; font-size: .92rem; justify-content: flex-end; margin-top: 1rem }
     .work { margin-top: 2.2rem }
     .paper { grid-template-columns: 21% 1fr auto; gap: .85rem }
-    .paper p { font-size: .9rem }
+    .paper p { font-size: 1rem }
     .paper h3 { font-size: 1.14rem }
     .essay { gap: .5rem }
     time { flex-basis: 5.35rem }
@@ -120,8 +120,8 @@ const profiles = [
   @media(max-width:425px) {
     .paper { grid-template-columns: 23% 1fr; position: relative }
     .paper :global(svg) { position: absolute; top: .9rem; right: 0; width: 15px }
-    .profiles { font-size: clamp(.76rem, 3.5vw, .87rem) }
+    .profiles { font-size: clamp(.82rem, 3.8vw, .94rem) }
     .bio { column-gap: .8rem }
-    h2 { font-size: 1.8rem }
+    h2 { font-size: 1.5rem }
   }
 </style>
