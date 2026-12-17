@@ -11,17 +11,27 @@
 .prose a { text-decoration: underline; text-underline-offset: .16em; text-decoration-color: #dc7a39; text-decoration-thickness: 1px }
 .prose img { display: block; max-width: 100%; margin-inline: auto; height: auto; max-height: 80vh; object-fit: contain }
 .prose figure { margin: 2em auto; text-align: center; break-inside: avoid }
-.prose figcaption { font: italic .96rem/1.45 var(--serif); color: #53594e; max-width: 34rem; margin: 1rem auto 0; text-wrap: balance }
+.prose figcaption { font: italic .96rem/1.45 var(--serif); color: var(--secondary); max-width: 34rem; margin: 1rem auto 0; text-wrap: balance }
 .prose figcaption a { font-style: normal }
 .prose img[src^="/diagrams/"] { max-height: none }
+@media screen {
+  [data-theme="dark"] :is(.prose, dialog) img[src*="/diagrams/"] {
+    background: #f1efe8; padding: clamp(.5rem, 2vw, 1rem); border-radius: 4px;
+  }
+}
 .prose .comparison { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 195px),1fr)); gap: 1.4rem 1rem; margin-block: 2em }
 .prose .comparison figure { display: grid; grid-template-rows: 1fr auto; align-items: center; margin: 0 }
 .prose .comparison figcaption { margin-top: .5rem }
 .prose iframe { border: none; width: 100%; aspect-ratio: 16/9 }
-.prose blockquote { border-left: 2px solid var(--orange); padding-left: 1em; margin-inline: 0; color: #4e5147; font-style: italic }
+.prose blockquote { border-left: 2px solid var(--orange); padding-left: 1em; margin-inline: 0; color: var(--secondary); font-style: italic }
 .prose code { font: .8em/1.6 ui-monospace,monospace }
-.prose :not(pre) > code { background: #edeae0; padding: .12em .28em; border-radius: 3px }
+.prose :not(pre) > code { background: var(--surface); padding: .12em .28em; border-radius: 3px }
 .prose pre { border: 1px solid var(--line); padding: 1.2em; overflow: auto; line-height: 1.3; border-radius: 9px; tab-size: 2 }
+@media screen {
+  /* Shiki writes its light token colors inline. */
+  [data-theme="dark"] .astro-code { background-color: var(--shiki-dark-bg) !important }
+  [data-theme="dark"] .astro-code, [data-theme="dark"] .astro-code span { color: var(--shiki-dark) !important }
+}
 .prose table { display: block; overflow: auto; border-collapse: collapse; font: .94rem/1.5 var(--serif) }
 .prose td,.prose th { border-bottom: 1px solid var(--line); padding: .75em .55em; text-align: left; min-width: 7em; overflow-wrap: normal }
 .prose .katex { font-size: 1.05em }

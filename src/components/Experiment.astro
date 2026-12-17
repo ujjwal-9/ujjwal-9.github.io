@@ -59,14 +59,14 @@ const example = examples[topic];
         const value = n + input.dataset.unit!;
         input.setAttribute('aria-valuetext', value);
         this.querySelector('output')!.value = value;
-        const accent = '#b64b29';
+        const accent = 'var(--orange)';
         const point = (x:number,y:number) => `<circle cx="${x}" cy="${y}" r="7" fill="${accent}" stroke="none"/>`;
         const label = (x:number,y:number,text:string) => `<text x="${x}" y="${y}" font-size="21" fill="currentColor" stroke="none" text-anchor="middle">${text}</text>`;
         const angle = n * Math.PI / 180;
         let result = '';
         switch (this.dataset.topic) {
           case 'aspects':
-            graph.innerHTML = Array.from({length:10},(_,i)=>`<rect x="${26+i*56}" y="44" width="44" height="66" fill="${i<n ? accent : '#eae7dc'}"/>`).join('') +
+            graph.innerHTML = Array.from({length:10},(_,i)=>`<rect x="${26+i*56}" y="44" width="44" height="66" fill="${i<n ? accent : 'var(--surface)'}"/>`).join('') +
               label(300,150,'10 − ' + n + ' = ' + (10-n));
             result = (10-n) + ' of the ten points remain.';
             break;
@@ -85,7 +85,7 @@ const example = examples[topic];
           }
           case 'simsiam': {
             const x = 300+120*Math.cos(angle), y = 150-120*Math.sin(angle);
-            graph.innerHTML = `<path d="M180 150A120 120 0 0 1 420 150" stroke="#b6b6ae" stroke-dasharray="3 6"/>
+            graph.innerHTML = `<path d="M180 150A120 120 0 0 1 420 150" stroke="var(--muted)" stroke-dasharray="3 6"/>
               <path d="M300 150H420" stroke-width="5"/><path d="M300 150L${x} ${y}" stroke="${accent}" stroke-width="3"/>` +
               point(x,y)+label(500,158,'Bicycle')+label(x,y-14,'Cat');
             result = 'Within each pair, similarity is 1. Between images, it’s ' + Math.cos(angle).toFixed(2) + '.';
@@ -94,7 +94,7 @@ const example = examples[topic];
           case 'byol': {
             const target = (i:number) => 1 - (n/100)**i;
             const points = Array.from({length:21},(_,i) => (72+i*23)+','+(142-target(i)*118));
-            graph.innerHTML = `<path d="M72 24H532" stroke-dasharray="4 6"/><path d="M72 24V142H532" stroke="#b6b6ae"/>
+            graph.innerHTML = `<path d="M72 24H532" stroke-dasharray="4 6"/><path d="M72 24V142H532" stroke="var(--muted)"/>
               <polyline points="${points.join(' ')}" stroke="${accent}" stroke-width="3"/>`+
               point(532,142-target(20)*118)+label(48,31,'1')+label(48,148,'0')+label(300,172,'20 updates');
             result = 'After 20 updates, the target weight is ' + target(20).toFixed(3) + '.';

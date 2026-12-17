@@ -60,18 +60,18 @@ const profiles = [
 <style>
   .overview { display: grid; grid-template-columns: 31% minmax(0,1fr); column-gap: 10%; margin-top: clamp(3rem,6svh,5rem) }
   .bio { min-width: 0; position: relative }
-  .portrait { display: block; overflow: hidden; width: clamp(136px,12.5vw,180px); aspect-ratio: 1; border-radius: 3px; background: #dedcd4 }
+  .portrait { display: block; overflow: hidden; width: clamp(136px,12.5vw,180px); aspect-ratio: 1; border-radius: 3px; background: var(--surface) }
   .portrait img { width: 100%; height: 100%; object-fit: cover; transform: scale(2.25); transform-origin: 52% 37%; transition: transform 1s }
   .portrait:hover img { transform: scale(1.75) }
   h1 { font-size: min(3.48vw, 2.72rem); margin-top: .46em; line-height: 1.12; letter-spacing: -.035em }
   .role { font-size: 1rem; color: var(--rust); font-weight: 480; margin-top: .35rem }
-  .bio p:not(.role) { font-size: 1.09rem; max-width: 18em; line-height: 1.44; margin-top: 1rem; color: #3f403d; text-wrap: pretty }
+  .bio p:not(.role) { font-size: 1.09rem; max-width: 18em; line-height: 1.44; margin-top: 1rem; color: var(--body); text-wrap: pretty }
   .profiles { display: flex; flex-wrap: wrap; gap: .25rem 1.12rem; margin-top: 1.25rem; font-size: .93rem; font-weight: 510 }
   .profiles a { display: flex; align-items: center; gap: .22rem; padding-block: .4rem }
   .profiles :global(svg) { width: .8em; height: .8em; color: var(--muted) }
   .tree { width: clamp(122px, 11.6vw, 172px); height: auto; margin-top: 1.5rem; display: block }
   .heading a, .essay { display: flex; align-items: center }
-  .heading { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: .78rem; border-bottom: 1px solid #22232159 }
+  .heading { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: .78rem; border-bottom: 1px solid var(--rule) }
   h2 { font-size: clamp(1.76rem, 2.65vw, 2.18rem); line-height: 1.08; letter-spacing: -.023em }
   .heading a { gap: .45rem; font-size: .93rem; font-weight: 465 }
   .heading span, .essay span { transition: transform .25s }
@@ -81,7 +81,7 @@ const profiles = [
   .paper:hover img { transform: scale(1.065) }
   .label { font-size: .72rem; line-height: 1.3; font-weight: 520; text-transform: uppercase; color: var(--muted); letter-spacing: .08em }
   h3 { font-size: 1.23rem; font-weight: 545; line-height: 1.24; margin: .2rem 0 .27rem; letter-spacing: -.012em }
-  .paper p { color: #585955; font-size: 1rem; line-height: 1.32; max-width: 31em; text-wrap: pretty }
+  .paper p { color: var(--secondary); font-size: 1rem; line-height: 1.32; max-width: 31em; text-wrap: pretty }
   .paper :global(svg) { align-self: start; margin-top: .25rem; transition: transform .2s }
   .paper:hover :global(svg) { transform: translate(2px,-2px) }
   .writing { margin-top: clamp(2rem, 4.7svh, 3.8rem) }

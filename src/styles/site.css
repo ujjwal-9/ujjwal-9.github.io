@@ -1,16 +1,40 @@
 :root {
+  color-scheme: light;
   --ink: #20211f;
   --muted: #62645f;
+  --body: #3f403d;
+  --secondary: #53594e;
   --orange: #b64b29;
   --rust: #ac440b;
   --paper: #faf9f6;
+  --surface: #edeae0;
   --line: #292e252a;
+  --rule: #22232159;
   --serif: 'EB Garamond Variable', Georgia, serif;
   --mast: clamp(76px, 10svh, 96px);
   font: 18px/1.5 var(--serif);
   color: var(--ink);
   background: var(--paper);
   scroll-behavior: smooth;
+}
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #f0ede5;
+    --muted: #b3b6ae;
+    --body: #dadbd3;
+    --secondary: #c4c8be;
+    --orange: #ee8956;
+    --rust: #ffa16d;
+    --paper: #191b19;
+    --surface: #2c302b;
+    --line: #ecece02f;
+    --rule: #ecece069;
+  }
+  /* Only recolor decorative line art. Keep scans, photos and plot scales intact. */
+  [data-theme="dark"] :is(.brand img, .tree, img[src^="/figures/"], img[src^="/plates/"]) {
+    filter: invert(.92) hue-rotate(180deg);
+  }
 }
 * { box-sizing: border-box }
 body, h1, h2, h3, p, figure { margin: 0 }
@@ -23,14 +47,24 @@ h2 { font-size: clamp(2.55rem,4.2vw,3.7rem) }
 .skip { position: fixed; z-index: 5; left: 1rem; top: -99px; padding: .7rem; background: var(--paper) }
 .skip:focus { top: 1rem }
 .wrap { width: min(88%, 1120px); margin-inline: auto }
-.mast nav, .brand, .contact, .colophon, .more { display: flex; align-items: center }
+.mast nav, .brand, .tools, .contact, .colophon, .more { display: flex; align-items: center }
 .mast { width: min(88%, 1120px); margin: auto; height: var(--mast); display: grid; align-items: center; grid-template-columns: 1fr auto auto; column-gap: 3.5rem; border-bottom: 1px solid var(--line); font-size: 1rem; font-weight: 480 }
 .brand { justify-self: start; gap: .65rem; font-size: 1.12rem; font-weight: 585; letter-spacing: -.025em }
 .mast nav { gap: clamp(1.5rem, 3.3vw, 4rem) }
 .mast nav a { position: relative; line-height: 40px }
 .mast [aria-current]::after { content: ''; width: 100%; height: 1px; background: var(--orange); position: absolute; left: 0; bottom: 4px }
-.contact { justify-self: end; gap: .42rem }
+.tools { justify-self: end; gap: 1rem }
+.contact { gap: .42rem }
 .contact svg { width: 16px }
+.envelope, #theme-toggle, .sun, [data-theme="dark"] .moon { display: none }
+@media screen {
+  [data-theme] #theme-toggle {
+    display: grid; place-items: center; width: 42px; height: 42px; margin-right: -10px;
+    border: 0; padding: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer;
+  }
+  #theme-toggle:hover { color: var(--rust); background: var(--surface) }
+  [data-theme="dark"] .sun { display: block; color: var(--rust) }
+}
 .contact svg, .more svg { transition: transform .25s }
 .contact:hover svg, .more:hover svg { transform: translate(2px,-2px) }
 .colophon { margin-top: 6rem; padding-block: 1.7rem 2.5rem; gap: 1.7rem; color: var(--muted); font-size: .84rem; border-top: 1px solid var(--line) }
@@ -46,20 +80,24 @@ h2 { font-size: clamp(2.55rem,4.2vw,3.7rem) }
   .brand span { display: none }
   .brand img { width: 39px; height: 35px }
   .mast nav { gap: clamp(.75rem, 3.6vw, 1.6rem) }
+  .tools { gap: .55rem }
   .contact { gap: .2rem }
   .colophon { flex-wrap: wrap; gap: 1rem; margin-top: 4rem }
   .colophon span { width: 100% }
   .section-title { margin-bottom: 1.5rem; flex-wrap: wrap }
 }
 @media(max-width:550px) {
-  .mast { width: 92%; grid-template-columns: auto 1fr auto; gap: .9rem; font-size: clamp(.82rem, 3.9vw, 1rem) }
-  .mast nav { justify-content: space-evenly; gap: .4rem }
-  .contact svg { width: 13px }
+  .mast { width: 92%; grid-template-columns: auto 1fr auto; gap: .65rem; font-size: clamp(.82rem, 3.9vw, 1rem) }
+  .mast nav { justify-content: space-evenly; gap: .45rem }
+  .tools { gap: 0 }
+  .contact { justify-content: center; width: 34px; height: 42px }
+  .contact > :not(.envelope) { display: none }
+  .contact .envelope { display: block; width: 19px }
   .brand img { width: 32px }
 }
 @media(max-width:359px) {
-  .mast { gap: .5rem }
-  .contact svg { display: none }
+  .mast { gap: .4rem }
+  .contact { display: none }
 }
 @media(prefers-reduced-motion:reduce) {
   :root { scroll-behavior: auto }

@@ -11,6 +11,23 @@ const domain = 'https://' + read('CNAME').trim();
 const articles = [...files].filter(f => f.startsWith('articles/') && f.endsWith('.html'));
 const talks = [...files].filter(f => f.startsWith('presentations/') && f.endsWith('.html'));
 
+test('site pages expose one accessible theme toggle and code supports both palettes', () => {
+  for (const file of files) {
+    if (!file.endsWith('.html') || file === 'blog.html') continue;
+    const nodes = [...elements(parse(read(file)))];
+    const controls = nodes.filter(node => node.tagName === 'button' &&
+      node.attrs.some(a => a.name === 'id' && a.value === 'theme-toggle'));
+    assert.equal(controls.length, 1, file);
+    const attrs = Object.fromEntries(controls[0].attrs.map(a => [a.name, a.value]));
+    assert.equal(attrs['aria-label'], 'Dark mode', file);
+    assert.equal(attrs['aria-pressed'], 'false', file);
+    for (const pre of nodes.filter(node => node.tagName === 'pre')) {
+      const style = pre.attrs.find(a => a.name === 'style')?.value;
+      if (style?.includes('background-color:')) assert.match(style, /--shiki-dark-bg:/, file);
+    }
+  }
+});
+
 test('homepage portrait variants match their advertised widths and are smaller than the original', async () => {
   const home = read('index.html');
   const original = readFileSync('dist/assets/img/ujjwal.webp');

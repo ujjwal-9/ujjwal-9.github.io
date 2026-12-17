@@ -18,6 +18,42 @@ const pageTitle = title ? title + ' · Ujjwal Upadhyay' : 'Ujjwal Upadhyay · AI
     <title>{pageTitle}</title>
     <meta name="description" content={description}/>
     <meta name="theme-color" content="#faf9f6"/>
+    <script is:inline>
+      // Set the palette before the first paint, including on direct article links.
+      (() => {
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        const meta = document.querySelector('meta[name="theme-color"]');
+        let preference;
+        function apply() {
+          const dark = preference === 'dark' || (preference !== 'light' && system.matches);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          meta.content = dark ? '#191b19' : '#faf9f6';
+          const button = document.getElementById('theme-toggle');
+          if (button) {
+            button.setAttribute('aria-pressed', String(dark));
+            button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+          }
+        }
+        function restore() {
+          try { preference = localStorage.getItem('theme'); } catch {}
+          apply();
+        }
+        restore();
+        system.addEventListener('change', apply);
+        window.addEventListener('storage', event => {
+          if (event.key === 'theme' || event.key === null) restore();
+        });
+        window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+        document.addEventListener('DOMContentLoaded', () => {
+          apply();
+          document.getElementById('theme-toggle').addEventListener('click', () => {
+            preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            apply();
+            try { localStorage.setItem('theme', preference); } catch {}
+          });
+        });
+      })();
+    </script>
     <meta property="og:title" content={pageTitle}/>
     <meta property="og:description" content={description}/>
     <meta property="og:image" content={new URL(image, Astro.site)}/>
@@ -40,7 +76,23 @@ const pageTitle = title ? title + ' · Ujjwal Upadhyay' : 'Ujjwal Upadhyay · AI
       <nav aria-label="Main">
         {nav.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a>)}
       </nav>
-      <a href={email} class="contact">Email <Arrow/></a>
+      <div class="tools">
+        <a href={email} class="contact" aria-label="Email">
+          <span>Email</span><Arrow/>
+          <svg class="envelope" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>
+          </svg>
+        </a>
+        <button id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+            <g class="sun">
+              <circle cx="12" cy="12" r="4.5"/>
+              <path d="M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2M4.6 4.6 6 6m12 12 1.4 1.4M4.6 19.4 6 18M18 6l1.4-1.4"/>
+            </g>
+          </svg>
+        </button>
+      </div>
     </header>
     <main id="main"><slot/></main>
     <footer class="colophon wrap">
