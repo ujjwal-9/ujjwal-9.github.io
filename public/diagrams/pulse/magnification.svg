@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 325" fill="none">
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0 0 6 3 0 6Z" fill="#303430"/>
+    </marker>
+    <g id="row">
+      <g stroke="#303430" stroke-width="1.5" marker-end="url(#arrow)">
+        <path d="M0 0H48"/>
+        <path d="M148 0H193"/>
+        <path d="M244 0H300"/>
+        <path d="M20 0V-33H318V-18"/>
+        <path d="M336 0H378"/>
+      </g>
+      <circle cx="20" r="3" fill="#303430"/>
+      <rect x="50" y="-18" width="98" height="36" rx="2" fill="#eae7dc"/>
+      <path d="M58 0Q65-21 72 0T86 0T100 0 114 0 128 0 142 0" stroke="#b64b29" stroke-width="2.2"/>
+      <path d="M195-22V22L244 0Z" stroke="#b64b29" fill="#b64b29" fill-opacity=".06" stroke-width="1.7"/>
+      <circle cx="318" r="17" stroke="#303430" stroke-width="1.5"/>
+      <path d="M311 0h14m-7-7V7" stroke="#303430" stroke-width="1.7"/>
+    </g>
+    <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 0H6V6" fill="none" stroke="#747d70" stroke-width="1"/>
+    </pattern>
+    <g id="levels" fill="url(#mesh)" stroke="#303430" stroke-width="1.5">
+      <rect x="0" y="62" width="60" height="60"/>
+      <rect x="12" y="164" width="36" height="36"/>
+      <rect x="18" y="260" width="24" height="24"/>
+    </g>
+  </defs>
+  <use href="#levels" x="20"/>
+  <use href="#levels" x="520"/>
+  <use href="#row" x="80" y="92"/>
+  <use href="#row" x="68" y="182"/>
+  <use href="#row" x="62" y="272"/>
+  <g stroke="#303430" stroke-width="1.5" marker-end="url(#arrow)">
+    <path d="M458 92H518"/>
+    <path d="M446 182H530"/>
+    <path d="M440 272H536"/>
+  </g>
+  <g fill="#303430" font-family="Georgia,serif" font-size="19" text-anchor="middle">
+    <text x="50" y="27">Split</text>
+    <text x="173" y="27">Filter</text>
+    <text x="280" y="27">Amplify</text>
+    <text x="395" y="27">Add</text>
+    <text x="542" y="27">Rebuild</text>
+    <g fill="#a74729" font-style="italic">
+      <text x="289" y="98">α₁</text>
+      <text x="277" y="188">α₂</text>
+      <text x="271" y="278">α₃</text>
+    </g>
+    <text x="52" y="316" font-style="italic">Original</text>
+    <text x="542" y="316" font-style="italic">Magnified</text>
+  </g>
+</svg>

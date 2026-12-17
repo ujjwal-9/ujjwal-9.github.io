@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 218" fill="none" stroke="#303430" stroke-width="1.5">
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6L6 0" stroke="#b64b29"/>
+    </pattern>
+    <g id="axis" stroke="#747d70" stroke-width="1">
+      <path d="M0 0H200M0 54H200M0 108H200" opacity=".4"/>
+      <path d="M0 -10V116M200 -10V116"/>
+    </g>
+  </defs>
+  <use href="#axis" x="98" y="67"/>
+  <use href="#axis" x="370" y="67"/>
+  <path d="M98 56H298V78H98Z" fill="#747d70"/>
+  <path d="M370 56H512V78H370ZM370 110H421V132H370ZM370 164H377V186H370Z" stroke="#b64b29" fill="url(#hatch)"/>
+  <g font-family="Georgia,serif" font-size="21" text-anchor="middle" fill="#303430" stroke="none">
+    <text x="198" y="30">Training label</text>
+    <text x="470" y="30">Soft target</text>
+    <g font-style="italic" text-anchor="end">
+      <text x="78" y="73">Car</text>
+      <text x="78" y="127">Truck</text>
+      <text x="78" y="181">Cat</text>
+    </g>
+    <g font-size="18">
+      <text x="98" y="209">0</text><text x="298" y="209">1</text>
+      <text x="370" y="209">0</text><text x="570" y="209">1</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 236">
+  <defs>
+    <g id="boat">
+      <path d="M-23 0 Q-13-8 0-8 T23 0 Q13 8 0 8 T-23 0Z" fill="#faf9f6" stroke="currentColor" stroke-width="1.9"/>
+      <path d="M-16 0Q0-10 16 0Q0 10-16 0Z" fill="currentColor"/>
+      <path d="M-4-5V5M3-5V5" stroke="#faf9f6" stroke-width="1.5"/>
+    </g>
+    <linearGradient id="river">
+      <stop stop-color="#747d70" stop-opacity=".12"/>
+      <stop offset=".14" stop-color="#747d70"/>
+      <stop offset=".86" stop-color="#747d70"/>
+      <stop offset="1" stop-color="#747d70" stop-opacity=".12"/>
+    </linearGradient>
+    <clipPath id="banks">
+      <path d="M12 65C151 -18 209 132 342 84S490 26 588 73V203C490 169 475 180.3 342 207.5C209 234.7 151 109.4 12 195Z"/>
+    </clipPath>
+  </defs>
+  <g fill="none" stroke="url(#river)" stroke-width="1.15">
+    <path d="M12 65 C151 -18 209 132 342 84 S490 26 588 73"/>
+    <path d="M12 75 C151 -8.2 209 139.9 342 93.5 S490 37 588 83"/>
+    <path d="M12 85 C151 1.6 209 147.8 342 103 S490 48 588 93"/>
+    <path d="M12 95 C151 11.4 209 155.7 342 112.5 S490 59 588 103"/>
+    <path d="M12 105 C151 21.2 209 163.6 342 122 S490 70 588 113"/>
+    <path d="M12 115 C151 31 209 171.5 342 131.5 S490 81 588 123"/>
+    <path d="M12 125 C151 40.8 209 179.4 342 141 S490 92 588 133"/>
+    <path d="M12 135 C151 50.6 209 187.3 342 150.5 S490 103 588 143"/>
+    <path d="M12 145 C151 60.4 209 195.2 342 160 S490 114 588 153"/>
+    <path d="M12 155 C151 70.2 209 203.1 342 169.5 S490 125.0 588 163"/>
+    <path d="M12 165 C151 80 209 211 342 179 S490 136 588 173"/>
+    <path d="M12 175 C151 89.8 209 218.9 342 188.5 S490 147 588 183"/>
+    <path d="M12 185 C151 99.6 209 226.8 342 198 S490 158 588 193"/>
+    <path d="M12 195 C151 109.4 209 234.7 342 207.5 S490 169 588 203"/>
+  </g>
+  <path clip-path="url(#banks)" d="M28 0V236 M48 0V236 M68 0V236 M88 0V236 M108 0V236 M128 0V236 M148 0V236 M168 0V236 M188 0V236 M208 0V236 M228 0V236 M248 0V236 M268 0V236 M288 0V236 M308 0V236 M328 0V236 M348 0V236 M368 0V236 M388 0V236 M408 0V236 M428 0V236 M448 0V236 M468 0V236 M488 0V236 M508 0V236 M528 0V236 M548 0V236 M568 0V236" opacity=".35" stroke="#747d70"/>
+  <path d="M268 136h20v20h-20Z" fill="#b64b29"/>
+  <circle cx="278" cy="146" r="20" fill="none" stroke-width="1.8" stroke="#b64b29"/>
+  <path d="M278 126V28h25" fill="none" stroke-width="1.7" stroke="#b64b29"/>
+  <text x="312" y="33" font-style="italic" font-family="Georgia,serif" font-size="20" fill="#a74729">Fixed pixel</text>
+  <g color="#303430"><use href="#boat" transform="translate(418 113) rotate(-14)"/></g>
+</svg>

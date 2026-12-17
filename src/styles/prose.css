@@ -11,8 +11,13 @@
 .prose a { text-decoration: underline; text-underline-offset: .16em; text-decoration-color: #dc7a39; text-decoration-thickness: 1px }
 .prose img, .prose figure > svg { display: block; max-width: 100%; margin-inline: auto }
 .prose img { height: auto; max-height: 80vh; object-fit: contain }
-.prose figure { margin: 2em auto; text-align: center }
-.prose figcaption { font: .88rem/1.55 var(--serif); color: var(--muted); margin-top: .8rem }
+.prose figure { margin: 2em auto; text-align: center; break-inside: avoid }
+.prose figcaption { font: italic .96rem/1.45 var(--serif); color: #53594e; max-width: 34rem; margin: 1rem auto 0; text-wrap: balance }
+.prose figcaption a { font-style: normal }
+.prose img[src^="/diagrams/"] { max-height: none }
+.prose .comparison { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 195px),1fr)); gap: 1.4rem 1rem; margin-block: 2em }
+.prose .comparison figure { display: grid; grid-template-rows: 1fr auto; align-items: center; margin: 0 }
+.prose .comparison figcaption { margin-top: .5rem }
 .prose iframe { border: none; width: 100%; aspect-ratio: 16/9 }
 .prose blockquote { border-left: 2px solid var(--orange); padding-left: 1em; margin-inline: 0; color: #4e5147; font-style: italic }
 .prose code { font: .8em/1.6 ui-monospace,monospace }

@@ -3,7 +3,7 @@ title: "Brain Anatomy on CT"
 description: "A visual walk through a head CT, from the bright rim of the skull to the fluid spaces deep inside the brain."
 date:   2021-01-05
 categories: blog
-image_url: /assets/img/brain-anatomy-ct/cover.jpg
+plate: anatomy
 ---
 
 If you’re looking at a head CT for the first time, try finding three things. Where’s the patient’s right side? Which parts of the image contain fluid? And why does white matter look darker than gray matter?
@@ -64,15 +64,18 @@ The **metopic** suture between the two halves of the frontal bone usually closes
 
 The paranasal sinuses are air-filled cavities around the nose. Compare their position on the face with the dark spaces on CT. The mastoid air cells lie farther back and communicate with the middle ear.
 
-| Surface anatomy | Sinuses on CT | Frontal sinuses |
-| --- | --- | --- |
-| <img src="/assets/img/brain-anatomy-ct/sinuses-face.png" alt="Sinuses overlaid on the face"> | <img src="/assets/img/brain-anatomy-ct/sinuses.png" alt="CT with the paranasal sinuses marked"> | <img src="/assets/img/brain-anatomy-ct/frontal-sinuses.png" alt="Frontal sinuses above the eyes"> |
+<div class="comparison">
+  <figure><img src="/assets/img/brain-anatomy-ct/sinuses-face.png" alt="Sinuses overlaid on the face"><figcaption>Surface anatomy</figcaption></figure>
+  <figure><img src="/assets/img/brain-anatomy-ct/sinuses.png" alt="CT with the paranasal sinuses marked"><figcaption>Sinuses on CT</figcaption></figure>
+  <figure><img src="/assets/img/brain-anatomy-ct/frontal-sinuses.png" alt="Frontal sinuses above the eyes"><figcaption>Frontal sinuses</figcaption></figure>
+</div>
 
 After trauma, fluid in the sphenoid sinus can be a clue to a [fracture at the skull base](https://www.emdocs.net/basilar-skull-fracture-basics-beyond/). It’s one reason to pay attention to spaces that would usually contain air.
 
-| Skull base on CT | Associated clinical signs |
-| --- | --- |
-| <img src="/assets/img/brain-anatomy-ct/basilar-skull.png" alt="CT example of a fracture at the skull base"> | <img src="/assets/img/brain-anatomy-ct/skull-fracture-signs.png" alt="Illustrated signs associated with a skull base fracture"> |
+<div class="comparison">
+  <figure><img src="/assets/img/brain-anatomy-ct/basilar-skull.png" alt="CT example of a fracture at the skull base"><figcaption>Skull base on CT</figcaption></figure>
+  <figure><img src="/assets/img/brain-anatomy-ct/skull-fracture-signs.png" alt="Illustrated signs associated with a skull base fracture"><figcaption>Associated clinical signs</figcaption></figure>
+</div>
 
 ## What sits between the skull and the brain?
 

@@ -4,6 +4,7 @@ description: "Reading Daniel Kahneman with a mug, a spinning wheel and a few que
 date: 2021-01-31
 last_update: 2021-02-01
 categories: book
+plate: pendulum
 ---
 
 How much would you pay for a coffee mug? Put a number on it. Now imagine it’s your mug and I want to buy it from you. How much would you ask for?

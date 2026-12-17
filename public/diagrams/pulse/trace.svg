@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 244" fill="none">
+  <path d="M42 80H568 M42 140H568" stroke="#e1ded3" stroke-dasharray="4 5"/>
+  <path d="M42 46V200H568m-8-5 8 5-8 5" stroke="#747d70" stroke-width="1.4"/>
+  <path d="M42 109C81 91 106 64 152 64S228 178 296 178 396 44 458 44 527 122 568 174" stroke="#526d58" stroke-width="3.5"/>
+  <path d="M42 115C74 115 97 103 145 103S243 135 301 135 400 104 452 104 528 118 568 136" stroke="#b64b29" stroke-width="3.5" stroke-dasharray="10 4"/>
+  <g font-family="Georgia,serif" font-size="19" fill="#303430">
+    <text x="42" y="26" font-style="italic">Mean intensity</text>
+    <text x="568" y="228" font-style="italic" text-anchor="end">Time</text>
+    <text x="183" y="58" fill="#526d58">Green</text>
+    <text x="445" y="133" fill="#a74729">Red</text>
+  </g>
+</svg>

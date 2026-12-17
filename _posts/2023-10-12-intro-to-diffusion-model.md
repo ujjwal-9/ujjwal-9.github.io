@@ -3,6 +3,7 @@ title:  "Introduction to Diffusion Models"
 description: "A closer look at the small decisions that turn random noise into a picture."
 date:   2023-10-12
 categories: blog
+plate: diffusion
 ---
 
 Start with a photograph. Add a little Gaussian noise, then a little more, until you can barely make out the subject. Now imagine I hand you only the noisy result. Which pixel would you change first? And by how much?

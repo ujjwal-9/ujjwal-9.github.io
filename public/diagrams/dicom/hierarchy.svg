@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 258" fill="#303430" font-family="Georgia, serif" font-size="21">
+  <title>One patient with two studies, four series and twelve instances</title>
+  <defs>
+    <g id="series" stroke="#303430" stroke-width="1.25" fill="#eae7dc">
+      <path stroke="#747d70" fill="none" d="M-30 52V31h60v21M0 0v52"/>
+      <circle r="7"/>
+      <path d="M-40 52h20v26h-20zM-10 52h20v26h-20zM20 52h20v26H20z"/>
+    </g>
+  </defs>
+  <path d="M124 24v210" stroke="#747d70" stroke-width="1"/>
+  <text x="18" y="36">Patient</text>
+  <text x="18" y="98">Study</text>
+  <text x="18" y="160">Series</text>
+  <text x="18" y="225">Instance</text>
+  <g fill="none" stroke="#747d70" stroke-width="1.25">
+    <path d="M361 30v31H251v31m110-31h110v31M251 92v31h-55v31m55-31h55v31M471 92v31h-55v31m55-31h55v31"/>
+  </g>
+  <use href="#series" x="196" y="154"/>
+  <use href="#series" x="306" y="154"/>
+  <use href="#series" x="416" y="154"/>
+  <use href="#series" x="526" y="154"/>
+  <circle cx="471" cy="92" r="9" stroke="#303430" stroke-width="1.25" fill="#eae7dc"/>
+  <g stroke="#b64b29" stroke-width="2">
+    <path fill="none" d="M361 30v31H251v62h55v83"/>
+    <circle cx="361" cy="30" r="11"/>
+    <circle cx="251" cy="92" r="9"/>
+    <circle cx="306" cy="154" r="7"/>
+    <path fill="#b64b29" d="M296 206h20v26h-20z"/>
+  </g>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 346" fill="#303430" font-family="Georgia, serif" text-anchor="middle" font-size="20">
+  <title>Exam orders, worklists, image storage and retrieval</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 10 5 0 10 2 5Z" fill="#b64b29"/>
+    </marker>
+  </defs>
+  <g font-size="21">
+    <text x="54" y="33">Hospital</text>
+    <text x="180" y="33">RIS</text>
+    <text x="303" y="33">Scanner</text>
+    <text x="428" y="33">PACS</text>
+    <text x="544" y="33">Viewer</text>
+  </g>
+  <path d="M54 52v260m126-260v260m123-260v260m125-260v260m116-260v260" stroke="#747d70" stroke-dasharray="3 5"/>
+  <g stroke="#303430" stroke-width="1.3" fill="#eae7dc">
+    <circle cx="54" cy="52" r="5"/>
+    <circle cx="180" cy="52" r="5"/>
+    <circle cx="303" cy="52" r="5"/>
+    <circle cx="428" cy="52" r="5"/>
+    <circle cx="544" cy="52" r="5"/>
+  </g>
+  <g stroke="#b64b29" stroke-width="1.65" marker-end="url(#arrow)">
+    <path d="M54 105H180"/>
+    <path d="M303 151H180"/>
+    <path d="M180 180H303"/>
+    <path d="M303 226H428"/>
+    <path d="M544 272H428"/>
+    <path d="M428 301H544"/>
+  </g>
+  <g font-style="italic">
+    <text x="117" y="91">Exam order</text>
+    <text x="241" y="137">Query</text>
+    <text x="241" y="205">Worklist</text>
+    <text x="365" y="212">Store</text>
+    <text x="486" y="258">Request</text>
+    <text x="486" y="325">Images</text>
+  </g>
+  <text x="200" y="111" text-anchor="start" fill="#994122" font-size="18">HL7</text>
+  <text x="158" y="172" text-anchor="end" fill="#994122" font-size="18">DICOM</text>
+  <text x="280" y="232" text-anchor="end" fill="#994122" font-size="18">DICOM</text>
+  <text x="405" y="293" text-anchor="end" fill="#994122" font-size="18">DICOM</text>
+</svg>

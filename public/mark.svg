@@ -1,18 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 48 48" fill="none" stroke="#222320" stroke-width="1.25">
-  <ellipse cx="0" cy="-7.5" rx="7" ry="14.5" transform="rotate(0)"/>
-  <ellipse cx="0" cy="-7.5" rx="7" ry="14.5" transform="rotate(22.5)"/>
-  <ellipse cx="0" cy="-7.5" rx="7" ry="14.5" transform="rotate(45)"/>
-  <ellipse cx="0" cy="-7.5" rx="7" ry="14.5" transform="rotate(67.5)"/>
-  <ellipse cx="0" cy="-7.5" rx="7" ry="14.5" transform="rotate(90)"/>
-  <ellipse cx="0" cy="-7.5" rx="7" ry="14.5" transform="rotate(112.5)"/>
-  <ellipse cx="0" cy="-7.5" rx="7" ry="14.5" transform="rotate(135)"/>
-  <ellipse cx="0" cy="-7.5" rx="7" ry="14.5" transform="rotate(157.5)"/>
-  <ellipse cx="0" cy="-7.5" rx="7" ry="14.5" transform="rotate(180)"/>
-  <ellipse cx="0" cy="-7.5" rx="7" ry="14.5" transform="rotate(202.5)"/>
-  <ellipse cx="0" cy="-7.5" rx="7" ry="14.5" transform="rotate(225)"/>
-  <ellipse cx="0" cy="-7.5" rx="7" ry="14.5" transform="rotate(247.5)"/>
-  <ellipse cx="0" cy="-7.5" rx="7" ry="14.5" transform="rotate(270)"/>
-  <ellipse cx="0" cy="-7.5" rx="7" ry="14.5" transform="rotate(292.5)"/>
-  <ellipse cx="0" cy="-7.5" rx="7" ry="14.5" transform="rotate(315)"/>
-  <ellipse cx="0" cy="-7.5" rx="7" ry="14.5" transform="rotate(337.5)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 64" fill="none">
+  <title>Infinity</title>
+  <g transform="rotate(-8 54 32)">
+    <!-- The fine returning stroke passes underneath the broad diagonal. -->
+    <path d="M5 33 C5 57 30 63 54 32 S103 7 103 31" stroke="#b64b29" stroke-width="5"/>
+    <path d="M39 17 Q54 32 69 47" stroke="#faf9f6" stroke-width="16"/>
+    <path fill="#282b26" d="M2.5 33C2 6 27 -2 50 20C63 32 73 50 85 50C94 50 100 43 100.5 31L105.5 31C106 58 81 66 58 44C45 32 35 14 23 14C14 14 8 21 7.5 33Z"/>
+    <path stroke="#faf9f6" stroke-width="1.8" d="M5 33C6 7 26 1 47 23C63 40 74 57 88 54C97 52 103 43 103 31"/>
+  </g>
 </svg>

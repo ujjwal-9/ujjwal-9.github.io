@@ -23,7 +23,7 @@ const pageTitle = title ? title + ' — Ujjwal Upadhyay' : 'Ujjwal Upadhyay — 
     <meta property="og:image" content={new URL(image, Astro.site)}/>
     <link rel="canonical" href={new URL(pathname, Astro.site)}/>
     <link rel="alternate" type="application/rss+xml" title="Ujjwal Upadhyay" href="/feed.xml"/>
-    <link rel="icon" href="/mark.svg" type="image/svg+xml"/>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
     {import.meta.env.PROD && <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-70SVKC0TJP"></script>}
     {import.meta.env.PROD && <script is:inline>
       window.dataLayer = window.dataLayer || [];
@@ -35,7 +35,7 @@ const pageTitle = title ? title + ' — Ujjwal Upadhyay' : 'Ujjwal Upadhyay — 
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="mast">
-      <a href="/" class="brand" aria-label="Ujjwal Upadhyay — Home"><img width="42" height="42" src="/mark.svg" alt=""/><span>ujjwal9</span></a>
+      <a href="/" class="brand" aria-label="Ujjwal Upadhyay — Home"><img width="50" height="30" src="/mark.svg" alt=""/><span>ujjwal9</span></a>
       <nav aria-label="Main">
         {nav.map(([href, label]) => <a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a>)}
       </nav>

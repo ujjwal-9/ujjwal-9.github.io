@@ -3,7 +3,7 @@ title:  "Introduction to Lean"
 description: "A first walk through Lean 3, from checking a function’s type to proving there are infinitely many primes."
 date:   2022-12-11
 categories: blog
-image_url: /assets/img/intro-lean/cover.png
+plate: primes
 ---
 
 Pick a number. Can you find a prime at least that large? Euclid’s argument gives us a way to answer yes, no matter how high you start. I wanted to see how much of that argument I’d have to spell out for a computer.

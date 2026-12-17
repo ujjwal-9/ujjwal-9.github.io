@@ -2,8 +2,8 @@
 title:  "Viewing CT slices with pydicom"
 date:   2020-12-31
 categories: blog
+plate: planes
 description: "Use pydicom and NumPy to load a CT series, inspect slice spacing and compare three views of the same volume."
-image_url: /assets/img/pydicom-tutorial/cover.png
 ---
 
 If we stack a folder of CT slices into a NumPy array, can we turn the stack on its side and see a sensible image?
@@ -66,8 +66,8 @@ patient_dicom, slice_spacing = load_scan("path/to/series")
 The difference between the first two positions estimates **spacing**, the distance from one slice center to the next. I keep it separate from **thickness**, the depth each reconstructed slice represents.
 
 <figure>
-  <img src="/assets/img/pydicom-tutorial/slice-increment-and-thickness.png" alt="The spacing between adjacent slice centers can differ from the thickness of a slice." loading="lazy">
-  <figcaption>The spacing between adjacent slice centers can differ from the thickness of a slice.</figcaption>
+  <img src="/diagrams/dicom/spacing.svg" width="600" height="245" loading="lazy" alt="Two 2 mm slices touch at 2 mm spacing, overlap by 1 mm at 1 mm spacing and leave a 2 mm gap at 4 mm spacing.">
+  <figcaption>Each slice is 2 mm thick. The orange line measures the distance between centers.</figcaption>
 </figure>
 
 If thickness exceeds spacing, the slices overlap. If spacing exceeds thickness, there’s a gap. Replacing one value with the other would hide that distinction.

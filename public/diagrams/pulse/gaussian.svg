@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 226" fill="none">
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0 0 6 3 0 6Z" fill="#303430"/>
+    </marker>
+    <pattern id="grid" width="9" height="9" patternUnits="userSpaceOnUse">
+      <path d="M0 0H9V9" stroke="#faf9f6" stroke-width="1.4"/>
+    </pattern>
+    <g id="field">
+      <rect width="144" height="144" fill="#eae7dc"/>
+      <circle cx="72" cy="72" r="44" fill="#747d70"/>
+      <circle cx="72" cy="72" r="25" fill="#303430"/>
+      <circle cx="72" cy="72" r="14" fill="#b64b29"/>
+    </g>
+    <filter id="blur"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="more"><feGaussianBlur stdDeviation="15"/></filter>
+    <g id="step" stroke="#303430" stroke-width="1.6" marker-end="url(#arrow)">
+      <path d="M0 0H120"/>
+    </g>
+  </defs>
+  <g transform="translate(14 28)">
+    <use href="#field"/>
+    <rect width="144" height="144" stroke="#303430" fill="url(#grid)"/>
+  </g>
+  <use href="#step" x="172" y="100"/>
+  <g transform="translate(306 64)">
+    <rect width="72" height="72" fill="#eae7dc"/>
+    <use href="#field" transform="scale(.5)" filter="url(#blur)"/>
+    <rect width="72" height="72" stroke="#303430" fill="url(#grid)"/>
+  </g>
+  <use href="#step" x="392" y="100"/>
+  <g transform="translate(526 82)">
+    <rect width="36" height="36" fill="#eae7dc"/>
+    <use href="#field" transform="scale(.25)" filter="url(#more)"/>
+    <rect width="36" height="36" stroke="#303430" fill="url(#grid)"/>
+  </g>
+  <g fill="#303430" text-anchor="middle" font-family="Georgia,serif" font-size="20">
+    <text x="86" y="209">16 × 16</text>
+    <text x="342" y="209">8 × 8</text>
+    <text x="544" y="209">4 × 4</text>
+    <g font-size="18" fill="#a74729" font-style="italic">
+      <text x="232" y="85">Blur</text>
+      <text x="232" y="127">Halve</text>
+      <text x="452" y="85">Blur</text>
+      <text x="452" y="127">Halve</text>
+    </g>
+  </g>
+</svg>

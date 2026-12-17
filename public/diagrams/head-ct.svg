@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 382" font-family="Georgia,serif" fill="#303430" font-size="20">
+  <title>Three passes through the same CT series</title>
+  <g stroke="#747d70" fill="none">
+    <path d="M198 60H225M243 24H225V96H243M225 60H243"/>
+    <path d="M198 194H225M243 158H225V234H243M225 208H243"/>
+    <path d="M198 318H225M243 300H225V336H243"/>
+    <path opacity=".45" d="M12 125H588M12 263H588"/>
+  </g>
+  <g fill="#a33f1c">
+    <circle cx="225" cy="60" r="4"/><circle cx="225" cy="194" r="4"/><circle cx="225" cy="318" r="4"/>
+    <g font-style="italic" font-size="24">
+      <text x="18" y="67">Brain tissue</text>
+      <text x="18" y="187">Extra-axial spaces</text><text x="18" y="214">and ventricles</text>
+      <text x="18" y="325">Bone</text>
+    </g>
+  </g>
+  <text x="258" y="31">Midline shift</text><text x="258" y="67">Abnormal hyperdensity</text><text x="258" y="103">Abnormal hypodensity</text>
+  <text x="258" y="165">Epidural, subdural, subarachnoid</text><text x="258" y="189">or intraventricular blood</text>
+  <text x="258" y="214">Hydrocephalus</text><text x="258" y="240">Dural venous thrombosis</text>
+  <text x="258" y="307">Skull fractures</text><text x="258" y="343">Paranasal sinuses</text>
+</svg>

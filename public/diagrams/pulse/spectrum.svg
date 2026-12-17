@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 244" fill="none">
+  <path d="M42 80H568 M42 140H568" stroke="#e1ded3" stroke-dasharray="4 5"/>
+  <path d="M42 46V200H568m-8-5 8 5-8 5" stroke="#747d70" stroke-width="1.4"/>
+  <path d="M133 176C149 160 154 75 170 47C187 80 193 157 218 179V199H133Z" fill="#b64b29" opacity=".12"/>
+  <path d="M42 193l16-8 12 5 12-9 14 5 12-10Q120 188 133 176C149 160 154 75 170 47C187 80 193 157 218 179L237 169 256 181 266 175 282 181 301 172Q318 186 362 178L375 187 400 177 405 182 442 170 448 181 461 185 477 176 490 184 502 179 518 186 532 176 546 184 560 178" stroke="#303430" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M170 200V47H203" stroke="#b64b29" stroke-dasharray="5 4" stroke-width="1.6"/>
+  <circle cx="170" cy="47" r="5" fill="#b64b29"/>
+  <g font-family="Georgia,serif" font-size="19" fill="#303430">
+    <text x="42" y="26" font-style="italic">Magnitude</text>
+    <text x="568" y="228" font-style="italic" text-anchor="end">Frequency</text>
+    <text x="211" y="53" fill="#a74729">0.9 Hz · 54 bpm</text>
+  </g>
+</svg>

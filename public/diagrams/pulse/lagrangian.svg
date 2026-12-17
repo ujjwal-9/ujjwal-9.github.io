@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 236">
+  <defs>
+    <g id="boat">
+      <path d="M-23 0 Q-13-8 0-8 T23 0 Q13 8 0 8 T-23 0Z" fill="#faf9f6" stroke="currentColor" stroke-width="1.9"/>
+      <path d="M-16 0Q0-10 16 0Q0 10-16 0Z" fill="currentColor"/>
+      <path d="M-4-5V5M3-5V5" stroke="#faf9f6" stroke-width="1.5"/>
+    </g>
+    <linearGradient id="river">
+      <stop stop-color="#747d70" stop-opacity=".12"/>
+      <stop offset=".14" stop-color="#747d70"/>
+      <stop offset=".86" stop-color="#747d70"/>
+      <stop offset="1" stop-color="#747d70" stop-opacity=".12"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#river)" stroke-width="1.15">
+    <path d="M12 65 C151 -18 209 132 342 84 S490 26 588 73"/>
+    <path d="M12 75 C151 -8.2 209 139.9 342 93.5 S490 37 588 83"/>
+    <path d="M12 85 C151 1.6 209 147.8 342 103 S490 48 588 93"/>
+    <path d="M12 95 C151 11.4 209 155.7 342 112.5 S490 59 588 103"/>
+    <path d="M12 105 C151 21.2 209 163.6 342 122 S490 70 588 113"/>
+    <path d="M12 115 C151 31 209 171.5 342 131.5 S490 81 588 123"/>
+    <path d="M12 125 C151 40.8 209 179.4 342 141 S490 92 588 133"/>
+    <path d="M12 135 C151 50.6 209 187.3 342 150.5 S490 103 588 143"/>
+    <path d="M12 145 C151 60.4 209 195.2 342 160 S490 114 588 153"/>
+    <path d="M12 155 C151 70.2 209 203.1 342 169.5 S490 125.0 588 163"/>
+    <path d="M12 165 C151 80 209 211 342 179 S490 136 588 173"/>
+    <path d="M12 175 C151 89.8 209 218.9 342 188.5 S490 147 588 183"/>
+    <path d="M12 185 C151 99.6 209 226.8 342 198 S490 158 588 193"/>
+    <path d="M12 195 C151 109.4 209 234.7 342 207.5 S490 169 588 203"/>
+  </g>
+  <path d="M32 123C155 63 207 185 342 141S490 92 565 125" stroke-width="2.5" stroke-dasharray="6 5" stroke="#b64b29" fill="none"/>
+  <path d="M552 113L567 126L548 126" stroke-width="2.5" stroke="#b64b29" fill="none"/>
+  <g color="#b64b29">
+    <use href="#boat" transform="translate(96 111) rotate(4)"/>
+    <use href="#boat" transform="translate(278 151) rotate(-1)"/>
+    <use href="#boat" transform="translate(483 104) rotate(3)"/>
+  </g>
+  <g font-style="italic" font-family="Georgia,serif" font-size="20" text-anchor="middle" fill="#303430">
+    <text x="96" y="24">t₁</text>
+    <text x="278" y="56">t₂</text>
+    <text x="483" y="23">t₃</text>
+  </g>
+  <path d="M96 33V99 M278 66V138 M483 32V91" stroke="#303430" stroke-dasharray="3 3" fill="none"/>
+</svg>

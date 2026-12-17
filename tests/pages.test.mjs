@@ -3,11 +3,23 @@ import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 import { parse } from 'parse5';
 import { XMLParser } from 'fast-xml-parser';
+import sharp from 'sharp';
 
 const files = new Set(readdirSync('dist', { recursive: true }));
 const read = file => readFileSync('dist/' + file, 'utf8');
 const domain = 'https://' + read('CNAME').trim();
 const articles = [...files].filter(f => f.startsWith('articles/') && f.endsWith('.html'));
+
+test('illustrations load as SVGs and each plate has a wide sharing image', async () => {
+  for (const file of files) {
+    if (!/^(?:plates\/.+|diagrams\/.+|mark|favicon)\.svg$/.test(file)) continue;
+    const svg = await sharp('dist/' + file).metadata();
+    assert.equal(svg.format, 'svg', file);
+    if (!file.startsWith('plates/')) continue;
+    const png = await sharp('dist/' + file.replace(/\.svg$/, '.png')).metadata();
+    assert.deepEqual([png.format, png.width, png.height], ['png', 1200, 630], file);
+  }
+});
 
 test('archive and RSS link to every article at the original domain', () => {
   assert.equal(domain, 'https://ujjwal9.com');

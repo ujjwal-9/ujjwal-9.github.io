@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 272" fill="none" stroke="#303430" stroke-width="1.5">
+  <defs>
+    <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 8V0H8" stroke="#747d70"/>
+    </pattern>
+    <g id="plane" fill="#eae7dc">
+      <path d="M-24 -24H24V24H-24Z"/>
+      <path d="M-24 -24H24V24H-24Z" fill="url(#grid)"/>
+    </g>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M1 1L7 4L1 7" stroke="#747d70" stroke-width="1"/>
+    </marker>
+  </defs>
+  <g stroke="#747d70" marker-end="url(#arrow)">
+    <path d="M90 136C131 136 118 34 164 34"/>
+    <path d="M90 136C131 136 118 102 164 102"/>
+    <path d="M90 136C131 136 118 170 164 170"/>
+    <path d="M90 136C131 136 112 238 151 238"/>
+    <path d="M282 102H350"/><path d="M282 170H350"/><path d="M296 238H350"/>
+    <path d="M282 34H452C485 34 476 136 508 136"/>
+    <path d="M450 102C485 102 476 136 508 136"/>
+    <path d="M450 170C485 170 476 136 508 136"/>
+    <path d="M450 238C485 238 476 136 508 136"/>
+  </g>
+  <g transform="translate(51 136) skewY(-18)">
+    <use href="#plane" x="-10"/><use href="#plane" x="-5"/><use href="#plane"/>
+  </g>
+  <g transform="translate(556 136) skewY(-18)">
+    <use href="#plane"/><use href="#plane" x="-6"/><use href="#plane" x="-12"/><use href="#plane" x="-18"/>
+  </g>
+  <path d="M169 54H280M169 122H280M169 190H280M159 258H290M356 122H448M356 190H448M356 258H448" stroke="#b64b29"/>
+  <g font-family="Georgia,serif" font-size="20" text-anchor="middle" fill="#303430" stroke="none">
+    <text x="224" y="41">1×1 conv</text>
+    <text x="224" y="109">1×1 conv</text>
+    <text x="224" y="177">1×1 conv</text>
+    <text x="224" y="245">3×3 max pool</text>
+    <text x="402" y="109">3×3 conv</text>
+    <text x="402" y="177">5×5 conv</text>
+    <text x="402" y="245">1×1 conv</text>
+    <text x="46" y="195" font-style="italic">Input</text>
+    <text x="547" y="195" font-style="italic">Join</text>
+  </g>
+</svg>

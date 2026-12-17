@@ -4,6 +4,7 @@ description: "Notes on the first two chapters of Chris Voss’s book, from open 
 date: 2021-02-05
 last_update: 2021-02-10
 categories: book
+plate: mirror
 ---
 
 You’ve walked miles to play basketball. When you get to the court, someone tells you it’s maintenance day. Do you turn around?

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 210" fill="none" stroke="#303430" stroke-width="1.5">
+  <defs>
+    <g id="paper" stroke="#747d70" stroke-width="1" opacity=".55">
+      <path d="M0 0H162M0 120H162M0 60H162" stroke-dasharray="4 5"/>
+      <path d="M-5 0H5M-5 60H5M-5 120H5M157 0H167M157 60H167M157 120H167"/>
+    </g>
+  </defs>
+  <use href="#paper" x="62" y="26"/><use href="#paper" x="376" y="26"/>
+  <path d="M301 13V188" stroke="#747d70" stroke-width=".8" opacity=".5"/>
+  <g stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M104 55C132 7 199 23 176 62C163 84 125 92 101 129Q92 143 108 145C122 147 157 149 172 126"/>
+    <path d="M424 57Q446 18 497 29L411 147L497 142"/>
+  </g>
+  <g stroke="#b64b29" stroke-dasharray="6 5" stroke-width="3.3">
+    <path d="M115 41C152 -4 224 22 189 61Q176 78 149 81C224 65 188 141 142 154Q107 166 91 144"/>
+    <path d="M412 35L512 22L426 153"/>
+  </g>
+  <g font-family="Georgia,serif" font-size="21" text-anchor="middle" fill="#303430" stroke="none">
+    <text x="143" y="192">A hint of <tspan fill="#b64b29" font-style="italic">3</tspan></text>
+    <text x="457" y="192">A hint of <tspan fill="#b64b29" font-style="italic">7</tspan></text>
+  </g>
+</svg>

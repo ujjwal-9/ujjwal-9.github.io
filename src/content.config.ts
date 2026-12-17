@@ -10,6 +10,7 @@ const posts = defineCollection({
     description: z.string().optional(),
     last_update: z.coerce.date().optional(),
     image_url: z.string().optional(),
+    plate: z.string().optional(),
     categories: z.string().default('blog'),
     published: z.boolean().default(true),
   }),

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 214" fill="none" stroke="#303430" stroke-width="1.6">
+  <defs>
+    <g id="pair">
+      <circle r="18" fill="#eae7dc"/><circle cx="60" r="18" fill="#eae7dc"/>
+    </g>
+    <g id="subset" stroke="#b64b29">
+      <path d="M0 -26H60A26 26 0 0 1 60 26H0A26 26 0 0 1 0 -26Z"/>
+      <circle r="13"/><circle cx="60" r="13"/>
+    </g>
+    <g id="labels" font-family="Georgia,serif" font-size="18" text-anchor="middle" stroke="none" fill="#303430">
+      <text x="0" y="6">A</text><text x="60" y="6">B</text>
+      <text x="155" y="6">C</text><text x="215" y="6">D</text>
+      <text x="310" y="6">E</text><text x="370" y="6">F</text>
+    </g>
+  </defs>
+  <g transform="translate(181 39)">
+    <path d="M0 18V63M60 18V63M155 18V63M215 18V63M310 18V63M370 18V63" stroke="#747d70" stroke-dasharray="3 5"/>
+    <path d="M0 -30H370A30 30 0 0 1 370 30H0A30 30 0 0 1 0 -30Z"/>
+    <use href="#pair"/><use href="#pair" x="155"/><use href="#pair" x="310"/>
+    <use href="#labels"/>
+    <use href="#subset" y="103"/><use href="#subset" x="155" y="103"/><use href="#subset" x="310" y="103"/>
+    <use href="#labels" y="103"/>
+  </g>
+  <g font-family="Georgia,serif" font-size="21" fill="#303430" stroke="none">
+    <text x="18" y="46">Generalist</text>
+    <text x="18" y="149">Specialists</text>
+    <g text-anchor="middle" font-style="italic" fill="#b64b29">
+      <text x="211" y="199">I</text><text x="366" y="199">II</text><text x="521" y="199">III</text>
+    </g>
+  </g>
+</svg>

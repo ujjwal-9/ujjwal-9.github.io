@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 246" fill="none" stroke="#303430" stroke-width="1.6">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M1 1L7 4L1 7" stroke="#747d70" stroke-width="1"/>
+    </marker>
+  </defs>
+  <path d="M15 162H585" stroke="#747d70" stroke-width=".9" opacity=".55"/>
+  <g marker-end="url(#arrow)" stroke="#747d70">
+    <path d="M159 84C220 84 212 34 292 34"/>
+    <path d="M159 84C220 84 212 135 292 135"/>
+    <path d="M159 214H292"/>
+    <path d="M387 34H436"/><path d="M387 135H447"/><path d="M387 214H447"/>
+  </g>
+  <g font-family="Georgia,serif" font-size="20" text-anchor="middle" fill="#303430" stroke="none">
+    <text x="84" y="55" font-style="italic" fill="#b64b29">Training</text>
+    <text x="84" y="90">Student logits</text>
+    <text x="84" y="190" font-style="italic" fill="#b64b29">Testing</text>
+    <text x="84" y="220">Student logits</text>
+    <g font-style="italic">
+      <text x="341" y="40">τ &gt; 1</text>
+      <text x="341" y="141">τ = 1</text>
+      <text x="341" y="220">τ = 1</text>
+    </g>
+    <text x="521" y="40">Match teacher</text>
+    <text x="521" y="141">Match label</text>
+    <text x="521" y="220">Predict class</text>
+  </g>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 216" fill="none" stroke="#303430" stroke-width="1.5" stroke-linejoin="round">
+  <title>From CT scanner to archive and viewer</title>
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(33)">
+      <path d="M0 0V5" stroke="#747d70" stroke-width="1.25"/>
+    </pattern>
+    <g id="drive">
+      <path fill="#eae7dc" d="M0 0h66v20H0z"/>
+      <path d="M7 7h34M7 12h34" stroke="#747d70" stroke-width="1"/>
+      <circle cx="56" cy="10" r="2.5" stroke="none" fill="#b64b29"/>
+    </g>
+  </defs>
+
+  <!-- Gantry and moving bed -->
+  <g transform="translate(19 19)">
+    <path fill="url(#hatch)" d="M65 9h17c29 0 45 23 45 50v49H38V59C38 32 51 9 65 9Z"/>
+    <path fill="#eae7dc" d="M65 9c27 0 45 22 45 50v49H20V59C20 31 38 9 65 9Z"/>
+    <circle cx="65" cy="58" r="34" stroke="#747d70" stroke-width="1"/>
+    <circle cx="65" cy="58" r="27" fill="#faf9f6"/>
+    <path d="M65 31a27 27 0 0 0 0 54c-23-13-23-41 0-54Z" fill="url(#hatch)" stroke="#747d70"/>
+    <path d="M58 17h14" stroke="#b64b29" stroke-width="3"/>
+    <path fill="url(#hatch)" d="M17 91h47l-10 40H17z"/>
+    <path fill="#faf9f6" d="M17 91h31v40H17z"/>
+    <path fill="#faf9f6" d="M48 66h35L57 91H6z"/>
+    <path fill="#eae7dc" d="M6 91h51l26-25v7L57 99H6Z"/>
+    <path d="M57 91v8M10 131h53"/>
+  </g>
+
+  <!-- Archive -->
+  <g transform="translate(259 34)">
+    <path fill="url(#hatch)" d="M78 5h10v103H78z"/>
+    <path fill="#faf9f6" d="M0 5h78v103H0z"/>
+    <use href="#drive" x="6" y="11"/>
+    <use href="#drive" x="6" y="34"/>
+    <use href="#drive" x="6" y="57"/>
+    <path d="M9 84v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12" stroke="#747d70"/>
+    <path d="M6 108v8h10v-8m48 0v8h10v-8" fill="#eae7dc"/>
+  </g>
+
+  <!-- Workstation -->
+  <g transform="translate(446 47)">
+    <path fill="url(#hatch)" d="M53 65h23l4 32H49Z"/>
+    <path fill="#faf9f6" d="M34 97h61v6H34Z"/>
+    <rect width="130" height="80" rx="3" fill="#eae7dc"/>
+    <path d="M6 6h118v63H6z" fill="#faf9f6"/>
+    <path d="m34 49 31-13 31 13-31 13Z" fill="url(#hatch)"/>
+    <path d="m34 38 31-13 31 13-31 13Z" fill="#eae7dc"/>
+    <path d="m34 27 31-13 31 13-31 13Z" fill="#faf9f6" stroke="#b64b29"/>
+  </g>
+
+  <g stroke="#b64b29" stroke-width="1.75">
+    <path d="M162 91h78m-10-5 10 5-10 5M363 91h68m-10-5 10 5-10 5"/>
+  </g>
+  <g fill="#303430" stroke="none" font-family="Georgia, serif" font-size="21" text-anchor="middle">
+    <text x="84" y="188">CT scanner</text>
+    <text x="301" y="188">PACS archive</text>
+    <text x="511" y="188">Viewer</text>
+    <g font-style="italic" font-size="18" fill="#994122">
+      <text x="201" y="75">Store</text>
+      <text x="397" y="75">Retrieve</text>
+    </g>
+  </g>
+</svg>

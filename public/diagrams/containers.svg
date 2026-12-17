@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 318" fill="none" stroke="#303430">
+  <title>Containers share a kernel. Each virtual machine runs a guest operating system.</title>
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M1 0V5" stroke="#b64b29" opacity=".32"/>
+    </pattern>
+    <g id="app">
+      <rect width="123" height="75" fill="#faf9f6"/>
+      <path d="M0 36H123" stroke="#747d70"/>
+      <g font-size="19" stroke="none" fill="#303430">
+        <text x="61" y="25">Application</text>
+        <text x="61" y="62">Libraries</text>
+      </g>
+    </g>
+    <g id="guest">
+      <rect width="123" height="38" fill="url(#hatch)" stroke="#b64b29"/>
+      <text x="61" y="26" font-size="19" stroke="none" fill="#803519">Guest OS</text>
+    </g>
+  </defs>
+  <g font-family="Georgia,serif" text-anchor="middle">
+    <g font-size="23" font-style="italic" fill="#303430" stroke="none">
+      <text x="151" y="30">Containers</text><text x="449" y="30">Virtual machines</text>
+    </g>
+    <use href="#app" x="19" y="97"/><use href="#app" x="160" y="97"/>
+    <use href="#app" x="317" y="49"/><use href="#app" x="458" y="49"/>
+    <use href="#guest" x="317" y="134"/><use href="#guest" x="458" y="134"/>
+    <rect x="19" y="184" width="264" height="38"/>
+    <rect x="19" y="234" width="264" height="38" fill="url(#hatch)" stroke="#b64b29"/>
+    <rect x="317" y="184" width="264" height="88"/>
+    <path d="M19 282H283V314H19ZM317 282H581V314H317Z" fill="#eae7dc" stroke="none"/>
+    <g font-size="19" stroke="none" fill="#303430">
+      <text x="151" y="209">Container runtime</text>
+      <text x="151" y="259" fill="#803519">Shared host kernel</text>
+      <text x="449" y="234">Hypervisor</text>
+      <text x="151" y="304">Hardware</text><text x="449" y="304">Hardware</text>
+    </g>
+  </g>
+</svg>

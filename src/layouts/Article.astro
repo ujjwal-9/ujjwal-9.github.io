@@ -7,20 +7,24 @@ interface Props {
   title: string;
   description?: string;
   image?: string;
+  plate?: string;
   headings: MarkdownHeading[];
   notes?: boolean;
 }
-const { title, description, image, headings, notes } = Astro.props;
+const { title, description, image, plate, headings, notes } = Astro.props;
 const sections = headings.filter(({depth})=>depth===2);
 ---
-<Site title={title} description={description} image={image}>
+<Site title={title} description={description} image={image ?? (plate && `/plates/${plate}.png`)}>
   <div class="progress"></div>
   <article class="reader page">
     <header>
       {!notes && <a class="back" href="/writings">← All writing</a>}
       <h1>{title}</h1>
-      {description && <p class="standfirst">{description}</p>}
-      <slot name="byline"/>
+      <div class:list={{ illustrated: plate }}>
+        {plate && <img src={`/plates/${plate}.svg`} width="200" height="146" alt=""/>}
+        {description && <p class="standfirst">{description}</p>}
+        <slot name="byline"/>
+      </div>
     </header>
     {sections.length > 1 && <details>
       <summary>On this page</summary>
@@ -42,6 +46,12 @@ const sections = headings.filter(({depth})=>depth===2);
   .back { display: inline-block; margin-bottom: 2rem; color: var(--rust); font-size: .93rem }
   h1 { font-size: clamp(2.4rem,5.3vw,4rem); line-height: 1.01; overflow-wrap:anywhere }
   .standfirst { font-size: clamp(1.2rem, 2vw, 1.48rem); line-height: 1.4; color: #51574a; letter-spacing: -.01em; margin: 1.3rem 0 1.6rem; text-wrap: pretty }
+  .illustrated { display: flow-root }
+  .illustrated img { float: right; width: 28%; height: auto; margin: 1.25rem 0 0 1.6rem }
+  @media(max-width:580px) {
+    .illustrated img { width: 30%; margin: 1.5rem 0 .45rem 1rem }
+    .illustrated .standfirst { text-wrap: wrap }
+  }
   details { margin-top: 2rem; padding-block: .85rem; border-block: 1px solid var(--line); font-size: .92rem }
   summary { cursor: pointer; font-weight: 560; list-style: none }
   summary::-webkit-details-marker { display: none }

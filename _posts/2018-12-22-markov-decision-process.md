@@ -2,6 +2,7 @@
 title:  "Markov decision processes and the limits of what we can see"
 date:   2018-12-22
 categories: blog
+plate: chain
 description: "Chess and poker show how much of the past a decision-maker needs to remember."
 ---
 

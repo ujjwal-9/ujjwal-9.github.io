@@ -3,6 +3,7 @@ title: "BATNA and ZOPA"
 description: "A hardware sale shows how to work out your best alternative, your walk-away price and the room between two offers."
 date:   2021-02-02
 categories: blog
+plate: overlap
 ---
 
 Suppose I’m selling a piece of hardware. Someone has offered me \$1,900, and I’d happily take it. A second buyer calls. What’s the lowest offer I’d accept from them?
@@ -26,8 +27,8 @@ Now suppose the second sale involves an extra \$100 in shipping. I’d set my mi
 Say the second buyer can spend up to \$2,100. Any price from \$2,000 to \$2,100 could work for both of us. That overlap is the **zone of possible agreement**, or **ZOPA**. If their limit is \$1,950, we’d have to revisit the terms. Who pays for shipping would be a good place to start.
 
 <figure>
-  <img src="/assets/img/banta-zopa/banta-zopa.png" alt="Negotiation terms illustrated by Successful Negotiators" loading="lazy">
-  <figcaption><a href="http://www.successfulnegotiators.com/negotiators-blog/2017/1/16/basic-negotiation-terminology-batna-reservation-value-zopa">Negotiation terms illustrated by Successful Negotiators</a></figcaption>
+  <img src="/diagrams/agreement.svg" width="600" height="244" alt="The seller accepts $2,000 or more and the buyer pays up to $2,100. Their ranges overlap by $100." loading="lazy">
+  <figcaption>Both sides can accept the shaded range. More on <a href="http://www.successfulnegotiators.com/negotiators-blog/2017/1/16/basic-negotiation-terminology-batna-reservation-value-zopa">negotiation terms from Successful Negotiators</a>.</figcaption>
 </figure>
 
 In practice, the buyer rarely hands me their number. I can look up comparable sales or bids they’ve made on similar equipment. That gives me a first estimate. The useful question to ask them next is what they’d do if this machine fell through.

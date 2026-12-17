@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 438" fill="none">
+  <defs>
+    <g id="axes" fill="none">
+      <path d="M0 0H228 M0 48H228 M76 0V96 M152 0V96 M228 0V96" stroke="#dad7ca" stroke-dasharray="4 4"/>
+      <path d="M0-5V96H231 M76 96V101 M152 96V101 M228 96V101" stroke="#747d70" stroke-width="1.4"/>
+      <g fill="#303430" font-size="17" text-anchor="end">
+        <text x="-8" y="6">1</text>
+        <text x="-8" y="54">0.5</text>
+        <text x="-8" y="102">0</text>
+      </g>
+    </g>
+    <g id="hz">
+      <text y="123">0</text>
+      <text x="76" y="123">5</text>
+      <text x="152" y="123">10</text>
+      <text x="228" y="123">15</text>
+    </g>
+  </defs>
+  <g font-family="Georgia,serif" fill="#303430" font-size="18" text-anchor="middle">
+    <text x="12" y="20" font-style="italic" text-anchor="start">Amplitude</text>
+    <g transform="translate(45 75)">
+      <text x="114" y="-22">(a) Ideal · 0.8–1 Hz</text>
+      <use href="#axes"/>
+      <use href="#hz"/>
+      <path d="M0 96H12.16V0H15.2V96H228" stroke="#b64b29" stroke-width="2.3" fill="none"/>
+    </g>
+    <g transform="translate(346 75)">
+      <text x="114" y="-22">(b) Ideal · 175–225 Hz</text>
+      <use href="#axes"/>
+      <text y="123">0</text>
+      <text x="76" y="123">100</text>
+      <text x="152" y="123">200</text>
+      <text x="228" y="123">300</text>
+      <path d="M0 96H133V0H171V96H228" stroke="#b64b29" stroke-width="2.3" fill="#b64b29" fill-opacity=".09"/>
+    </g>
+    <g transform="translate(45 264)">
+      <text x="114" y="-22">(c) Butterworth · 3.6–6.2 Hz</text>
+      <use href="#axes"/>
+      <use href="#hz"/>
+      <path d="M0 96Q15 67 38 70C69 73 101 84 152 88S204 94 228 96" stroke="#b64b29" stroke-width="2.3" fill="#b64b29" fill-opacity=".09"/>
+    </g>
+    <g transform="translate(346 264)">
+      <text x="114" y="-22">(d) Second-order IIR</text>
+      <use href="#axes"/>
+      <use href="#hz"/>
+      <path d="M0 96Q2 10 17 18C37 26 55 46 89 56S172 74 228 74" stroke="#b64b29" stroke-width="2.3" fill="none"/>
+      <path d="M0 96Q2 10 17 18C37 26 55 46 89 56S172 74 228 74V96Z" fill="#b64b29" fill-opacity=".09"/>
+    </g>
+    <text x="300" y="423" font-style="italic">Frequency (Hz)</text>
+  </g>
+</svg>

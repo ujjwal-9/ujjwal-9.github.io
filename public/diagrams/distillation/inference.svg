@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 232" fill="none" stroke="#303430" stroke-width="1.6" stroke-linejoin="round">
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 5L5 0" stroke="#747d70" stroke-width=".9"/>
+    </pattern>
+    <g id="phone">
+      <path fill="url(#hatch)" d="M-34 8Q-34 0 -26 0H29Q38 0 38 9V123Q38 132 29 132H-26Q-34 132 -34 124Z"/>
+      <rect x="-38" width="71" height="132" rx="9" fill="#faf9f6"/>
+      <path d="M-38 16H33M-38 112H33M-12 8H6"/>
+      <circle cx="-2" cy="122" r="4"/>
+      <path d="M-29 50V43H-22M16 43H23V50M-29 78V85H-22M16 85H23V78" stroke="#747d70"/>
+      <g transform="translate(-3 64)" fill="#eae7dc">
+        <path d="M-21 6V-2L-15 -4L-10 -11H5L12 -4L21 -2V6Z"/>
+        <path d="M-14 -4H11M-3 -11V-4"/>
+        <circle cx="-12" cy="6" r="4" fill="#303430"/>
+        <circle cx="12" cy="6" r="4" fill="#303430"/>
+      </g>
+    </g>
+    <g id="rack">
+      <rect width="82" height="25" fill="#eae7dc"/>
+      <path d="M82 0L95 -8V17L82 25Z" fill="url(#hatch)"/>
+      <path d="M9 7V18M14 7V18M19 7V18M24 7V18M29 7V18M34 7V18M39 7V18"/>
+      <circle cx="69" cy="12.5" r="3.4" fill="#b64b29" stroke="none"/>
+    </g>
+  </defs>
+  <path d="M354 13V212" stroke="#747d70" stroke-width=".9" opacity=".55"/>
+  <use href="#phone" x="66" y="54"/>
+  <path d="M211 77L224 69H306L293 77Z" fill="#eae7dc"/>
+  <use href="#rack" x="211" y="77"/>
+  <use href="#rack" x="211" y="106"/>
+  <use href="#rack" x="211" y="135"/>
+  <path d="M113 95H201L193 90M201 95L193 100M201 145H113L121 140M113 145L121 150" stroke="#b64b29"/>
+  <use href="#phone" x="469" y="54"/>
+  <path d="M518 90C576 90 576 150 518 150L526 145M518 150L526 155" stroke="#b64b29"/>
+  <g font-family="Georgia,serif" font-size="20" text-anchor="middle" fill="#303430" stroke="none">
+    <text x="174" y="28">Remote inference</text>
+    <text x="477" y="28">Local inference</text>
+    <g font-size="18" font-style="italic">
+      <text x="157" y="84">photo</text>
+      <text x="157" y="133" fill="#b64b29">“car”</text>
+      <text x="258" y="216">server</text>
+      <text x="66" y="216">phone</text>
+      <text x="466" y="157" fill="#b64b29">“car”</text>
+      <text x="469" y="216">phone</text>
+    </g>
+  </g>
+</svg>

@@ -3,7 +3,7 @@ title: "How to Read a Head CT"
 description: "A collection of annotated head CT cases showing where blood collects and how it changes the structures around it."
 date:   2021-01-09
 categories: blog
-image_url: /assets/img/read-ct/cover.jpg
+plate: scanner
 ---
 
 An older patient arrives with sudden confusion. A head CT shows a large dark patch in the right frontal lobe. There’s an obvious finding on the scan. Does it explain what’s happening today?
@@ -33,21 +33,11 @@ The mnemonic [Blood Can Be Very Bad](https://radiopaedia.org/articles/emergency-
 4. **Ventricles.** Are they enlarged, compressed or displaced? Is there blood where we expect to see cerebrospinal fluid (CSF)?
 5. **Bone.** On bone windows, is there a fracture, especially at the skull base? After trauma, nearby swelling, air inside the skull or fluid in the sinuses or mastoid air cells can offer clues.
 
-I grouped those questions into three sketches while studying. The first covers brain tissue, the second covers the spaces around it and the ventricular system, and the third covers bone.
+I grouped those questions into three passes through the same series.
 
 <figure>
-<img alt="Diagram of parenchymal review for midline shift and changes in density" src="/assets/img/read-ct/step1.png" width=400>
-<figcaption>1. Brain tissue and the midline</figcaption>
-</figure>
-
-<figure>
-<img alt="Diagram of collections around the brain, ventricular findings and dural venous thrombosis" src="/assets/img/read-ct/step2.png" width=400>
-<figcaption>2. Extra-axial spaces and ventricles</figcaption>
-</figure>
-
-<figure>
-<img alt="Diagram of skull fractures and paranasal sinuses" src="/assets/img/read-ct/step3.png" width=400>
-<figcaption>3. Bone and paranasal sinuses</figcaption>
+  <img src="/diagrams/head-ct.svg" width="600" height="382" loading="lazy" alt="Brain tissue shows midline shift and areas of abnormal density. The second pass covers extra-axial and intraventricular blood, hydrocephalus and dural venous thrombosis. The bone review covers skull fractures and paranasal sinuses.">
+  <figcaption>How I organize my notes on a head CT.</figcaption>
 </figure>
 
 ## Where is the blood?

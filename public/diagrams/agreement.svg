@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 244" font-family="Georgia,serif" font-size="20" fill="#303430">
+  <title>Possible prices for the hardware sale</title>
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M1 0V5" stroke="#b64b29" opacity=".5"/>
+    </pattern>
+  </defs>
+  <rect x="225" y="46" width="150" height="141" fill="url(#hatch)"/>
+  <path d="M225 46V187M375 46V187" stroke="#b64b29"/>
+  <text x="300" y="29" fill="#a33f1c" text-anchor="middle" font-style="italic" font-size="23">Room for a deal</text>
+  <text x="33" y="90">Seller’s minimum</text>
+  <text x="567" y="151" text-anchor="end">Buyer’s limit</text>
+  <path d="M225 83H556M375 144H44" stroke="#303430" stroke-width="2"/>
+  <path d="M550 77L567 83L550 89ZM50 138L33 144L50 150Z"/>
+  <circle cx="225" cy="83" r="6" fill="#b64b29"/><circle cx="375" cy="144" r="6" fill="#b64b29"/>
+  <path stroke="#747d70" d="M32 187H568M75 187V196M225 187V196M375 187V196M525 187V196"/>
+  <g text-anchor="middle">
+    <text x="75" y="222">$1,900</text><text x="225" y="222">$2,000</text>
+    <text x="375" y="222">$2,100</text><text x="525" y="222">$2,200</text>
+  </g>
+</svg>

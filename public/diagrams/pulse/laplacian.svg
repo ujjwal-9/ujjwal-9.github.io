@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 221">
+  <defs>
+    <g id="frame">
+      <rect x="-24" y="-24" width="192" height="192" fill="#eae7dc"/>
+      <circle cx="72" cy="72" r="44" fill="#747d70"/>
+      <circle cx="72" cy="72" r="25" fill="#303430"/>
+      <circle cx="72" cy="72" r="14" fill="#b64b29"/>
+    </g>
+    <filter id="blur" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="difference" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="7" result="coarse"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values=".5 0 0 0 .25 0 .5 0 0 .25 0 0 .5 0 .25 0 0 0 1 0" result="shifted"/>
+      <feComposite in="shifted" in2="coarse" operator="arithmetic" k2="2" k3="-1"/>
+    </filter>
+    <clipPath id="boundary"><rect width="144" height="144"/></clipPath>
+  </defs>
+  <g transform="translate(12 18)" clip-path="url(#boundary)">
+    <use href="#frame"/>
+  </g>
+  <g transform="translate(228 18)" clip-path="url(#boundary)">
+    <rect x="-24" y="-24" width="192" height="192" fill="#eae7dc"/>
+    <use href="#frame" filter="url(#blur)"/>
+  </g>
+  <g transform="translate(444 18)" clip-path="url(#boundary)">
+    <use href="#frame" filter="url(#difference)"/>
+  </g>
+  <g stroke="#303430" fill="none">
+    <rect x="12" y="18" width="144" height="144"/>
+    <rect x="228" y="18" width="144" height="144"/>
+    <rect x="444" y="18" width="144" height="144"/>
+    <path d="M180 90H204 M396 86H420 M396 94H420" stroke-width="2.5"/>
+  </g>
+  <g fill="#303430" text-anchor="middle" font-family="Georgia,serif" font-size="20">
+    <text x="84" y="197">Original</text>
+    <text x="300" y="197">Expanded coarse layer</text>
+    <text x="516" y="197" font-style="italic" fill="#a74729">Detail</text>
+  </g>
+</svg>

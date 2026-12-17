@@ -2,8 +2,8 @@
 title:  "Can a camera pick up a heartbeat?"
 date:   2019-04-06
 categories: blog
+plate: pulse
 description: "The color of a forehead changes with each heartbeat, and a camera can pick up the rhythm."
-image_url: /assets/img/heartrate/cover.png
 ---
 
 Watch a video of someone sitting still. You can spot a blink easily enough. Can you count their pulse?
@@ -19,15 +19,15 @@ You can feel a pulse at the wrist, along the radial artery, or at the neck, alon
 For each frame, average the red, green and blue values across the forehead patch. Plot each average against time. I focused on red and green because the blue channel looked noisier in this setup.
 
 <figure>
-  <img src="https://cdn-images-1.medium.com/max/2000/1*rBux120Fg5f-jZUyB8P-0A.png" alt="Figure 1. Average color intensity across a patch of forehead over time." loading="lazy">
-  <figcaption>Figure 1. Average color intensity across a patch of forehead over time.</figcaption>
+  <img src="/diagrams/pulse/trace.svg" width="600" height="244" loading="lazy" alt="The solid green trace and dashed red trace rise and fall together, with larger swings in green.">
+  <figcaption>Figure 1. A sketch of the average red and green intensity across the forehead patch.</figcaption>
 </figure>
 
 To see which rhythms stand out, take a **Fourier transform** of each trace.
 
 <figure>
-  <img src="https://cdn-images-1.medium.com/max/2000/1*YCLMq00v1riy1at2b5-kwg.png" alt="Figure 2. A peak in the frequency spectrum gives a candidate pulse rate." loading="lazy">
-  <figcaption>Figure 2. A peak in the frequency spectrum gives a candidate pulse rate.</figcaption>
+  <img src="/diagrams/pulse/spectrum.svg" width="600" height="244" loading="lazy" alt="A frequency spectrum with one prominent peak at 0.9 Hz.">
+  <figcaption>Figure 2. In this example, the peak at 0.9 Hz suggests a pulse of 54 beats per minute.</figcaption>
 </figure>
 
 A Fourier transform breaks a [function of time](https://en.wikipedia.org/wiki/Function_(mathematics)) into frequencies. Each frequency gets a [complex number](https://en.wikipedia.org/wiki/Complex_number). Its magnitude tells us how strong that component is, and its [argument](https://en.wikipedia.org/wiki/Complex_argument) gives the [phase offset](https://en.wikipedia.org/wiki/Phase_offset).
@@ -43,8 +43,8 @@ Finding a peak gives us a number. To see the color change in the original video,
 Imagine studying a river from a boat drifting downstream. Record the boat’s position over time and you have a trajectory. That’s the **Lagrangian** view.
 
 <figure>
-  <img src="https://cdn-images-1.medium.com/max/2000/1*eODd2ohQgUxhCOOBvdqwfA.png" alt="Lagrangian perspective of flow." loading="lazy">
-  <figcaption>Lagrangian perspective of flow.</figcaption>
+  <img src="/diagrams/pulse/lagrangian.svg" width="600" height="236" loading="lazy" alt="Three successive positions of the same boat along a winding river.">
+  <figcaption>The Lagrangian view follows the boat as it moves.</figcaption>
 </figure>
 
 In a video, this means tracking features across frames. It takes computation to estimate each path, especially when objects move in and out of view. Exaggerating the motion also leaves gaps where an object used to be. We have to work out how to fill them.
@@ -52,8 +52,8 @@ In a video, this means tracking features across frames. It takes computation to 
 Now sit on the bank and watch the water pass a fixed point. You might see ripples, reflections and the occasional leaf. They all change what you see at that spot, each at its own pace. That’s the **Eulerian** view.
 
 <figure>
-  <img src="https://cdn-images-1.medium.com/max/2000/1*P__1_fSDtjWqBWnvDNo3Ew.png" alt="Eulerian perspective of flow." loading="lazy">
-  <figcaption>Eulerian perspective of flow.</figcaption>
+  <img src="/diagrams/pulse/eulerian.svg" width="600" height="236" loading="lazy" alt="One square in a grid stays fixed as the boat moves downstream.">
+  <figcaption>The Eulerian view records what passes through a single pixel.</figcaption>
 </figure>
 
 With the camera fixed, we can watch each pixel over time and amplify changes in a chosen frequency band. The trade-off is that anything moving at a similar rate can get amplified too.
@@ -68,8 +68,8 @@ The [original paper by Wu and colleagues](https://people.csail.mit.edu/mrub/pape
 4. Add it back and reconstruct the video.
 
 <figure>
-  <img src="https://cdn-images-1.medium.com/max/2000/1*PIbHq6tg6djUwnmelOhaDw.png" alt="Figure 3. The stages of Eulerian video magnification." loading="lazy">
-  <figcaption>Figure 3. The stages of Eulerian video magnification.</figcaption>
+  <img src="/diagrams/pulse/magnification.svg" width="600" height="325" loading="lazy" alt="At each spatial scale, the signal splits into two paths. The filtered and amplified signal rejoins the original before reconstruction.">
+  <figcaption>Figure 3. Each scale has its own gain, α. Adapted from <a href="https://people.csail.mit.edu/mrub/papers/vidmag.pdf">Wu and colleagues</a>.</figcaption>
 </figure>
 
 ### Choose a spatial scale
@@ -79,15 +79,15 @@ Averaging neighboring pixels can make a weak signal easier to see. The idea behi
 Start with a **Gaussian pyramid**. Blur the frame with a Gaussian kernel and downsample it. The standard deviation $\sigma$ controls the amount of blur. Repeat on successively smaller copies, halving the resolution along each axis at every step.
 
 <figure>
-  <img src="https://cdn-images-1.medium.com/max/2000/1*DvmPVVn8qAFibpwcmj_ybA.png" alt="Figure 4. The star denotes convolution with a Gaussian filter and the downward arrow denotes downsampling." loading="lazy">
-  <figcaption>Figure 4. The star denotes convolution with a Gaussian filter and the downward arrow denotes downsampling.</figcaption>
+  <img src="/diagrams/pulse/gaussian.svg" width="600" height="226" loading="lazy" alt="A pattern of concentric circles at three resolutions, from 16 by 16 pixels down to 4 by 4.">
+  <figcaption>Figure 4. Each step of the Gaussian pyramid blurs the image and halves its width and height.</figcaption>
 </figure>
 
 To build a **Laplacian pyramid**, expand the next coarser image back to the current size and subtract it. The difference captures the band of detail lost in that step. Keep these differences and the coarsest image so you can reconstruct the frame later.
 
 <figure>
-  <img src="https://cdn-images-1.medium.com/max/2000/1*MFjKM3pJIBluxOvjDiyZJQ.png" alt="Figure 5. I and f are Gaussian images and h represents Laplacian images." loading="lazy">
-  <figcaption>Figure 5. I and f are Gaussian images and h represents Laplacian images.</figcaption>
+  <img src="/diagrams/pulse/laplacian.svg" width="600" height="221" loading="lazy" alt="Subtracting a blurred copy of a pattern of circles from the original reveals the edges of the rings.">
+  <figcaption>Figure 5. A Laplacian layer captures the detail lost between two Gaussian levels.</figcaption>
 </figure>
 
 ### Choose a time scale
@@ -127,8 +127,8 @@ Add $\alpha B(x,t)$ to the original frame and the displacement term grows by a f
 ### Picking a filter and a gain
 
 <figure>
-  <img src="https://cdn-images-1.medium.com/max/2000/1*ET0w7uEXFCneh4BMRVdkgQ.png" alt="Figure 6. The ideal filters (a) and (b) are implemented using DCT (Discrete Cosine Transform). The second-order IIR filter (d) has a broader passband than an ideal filter." loading="lazy">
-  <figcaption>Figure 6. The ideal filters (a) and (b) are implemented using DCT (Discrete Cosine Transform). The second-order IIR filter (d) has a broader passband than an ideal filter.</figcaption>
+  <img src="/diagrams/pulse/filters.svg" width="600" height="438" loading="lazy" alt="Two ideal filters with rectangular passbands, a Butterworth response and a second-order IIR response with a broad tail.">
+  <figcaption>Figure 6. Approximate filter responses from <a href="https://people.csail.mit.edu/mrub/papers/vidmag.pdf">Wu and colleagues</a> for a face (a), a guitar (b), a subway (c) and pulse detection (d). The two ideal filters use a discrete cosine transform. <a href="https://cdn-images-1.medium.com/max/2000/1*ET0w7uEXFCneh4BMRVdkgQ.png">Original plots</a>.</figcaption>
 </figure>
 
 The ideal filters in the figure have sharp cutoffs. For real-time processing, we used a second-order Butterworth infinite impulse response (IIR) filter, whose response is broader.

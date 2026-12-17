@@ -3,6 +3,7 @@ title: "True Intelligence, Part 1"
 description: "What would convince us that a model can use familiar ideas in an unfamiliar setting?"
 date:   2024-12-01
 categories: blog
+plate: knot
 ---
 
 Imagine teaching a robot to pick up a cup and, separately, to reach around an obstacle. Now put the cup behind the obstacle. Has the robot learned enough to get you a drink?

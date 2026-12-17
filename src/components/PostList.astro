@@ -6,7 +6,8 @@ const { posts } = Astro.props;
 ---
 <ul>
   {posts.map(({ entry: { data }, href, minutes }) => (
-    <li><a href={href}>
+    <li><a href={href} class:list={{ illustrated: data.plate }}>
+      {data.plate && <img src={`/plates/${data.plate}.svg`} width="120" height="88" alt="" loading="lazy"/>}
       <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
       <div><h3>{data.title}</h3><p>{data.description}</p></div>
       <span>{minutes} min</span><Arrow/>
@@ -16,6 +17,10 @@ const { posts } = Astro.props;
 <style>
   ul { padding: 0; margin: 0; list-style: none; border-bottom: 1px solid var(--line) }
   a { border-top: 1px solid var(--line); display: grid; grid-template-columns: 6.2rem 1fr 3rem auto; align-items: baseline; gap: 2rem; padding: 1.8rem 0 }
+  a.illustrated { grid-template-columns: 6.2rem 1fr 6.2rem 3rem auto; align-items: center; column-gap: clamp(1rem,2.8vw,2rem) }
+  img { width: 100%; height: auto }
+  .illustrated time { grid-column: 3; grid-row: 1 }
+  .illustrated div { grid-column: 2; grid-row: 1 }
   time, span { color: var(--muted); font-size: .83rem; font-variant-numeric: tabular-nums }
   h3 { font-size: clamp(1.28rem,2vw,1.58rem); letter-spacing: -.018em; font-weight: 535; line-height: 1.25; text-wrap: balance }
   p { margin-top: .42rem; font-size: 1.02rem; color: var(--muted); line-height: 1.48 }
@@ -24,5 +29,14 @@ const { posts } = Astro.props;
   @media(max-width:780px) {
     a { grid-template-columns: auto 1fr auto; gap: .6rem 1rem; padding: 1.4rem 0 }
     div { grid-area: 2/1/3/4 }
+    a.illustrated { grid-template-columns: clamp(4.4rem,16vw,6rem) 1fr auto auto; gap: .5rem .9rem }
+    .illustrated img { grid-area: 1/1/3/2 }
+    .illustrated time { grid-column: 2 }
+    .illustrated div { grid-area: 2/2/3/5 }
+  }
+  @media(max-width:520px) {
+    a.illustrated { grid-template-columns: 4.2rem 1fr auto auto; column-gap: .65rem }
+    .illustrated img { grid-area: 1/1 }
+    .illustrated div { grid-area: 2/1/3/5 }
   }
 </style>
