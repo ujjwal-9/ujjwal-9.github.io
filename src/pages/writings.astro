@@ -26,14 +26,18 @@ const presentations = await listTalks();
   </div>
 </Site>
 <style>
+  .page { --art-width: clamp(6.2rem, 9.5vw, 7.5rem) }
   nav { display: flex; gap: 1.4rem; font-size: .94rem }
   h2 { padding-block: 4.7rem 2rem }
-  .talk { display: grid; grid-template-columns: 6.2rem 1fr auto auto; padding: 1.5rem 0; gap: clamp(1rem,2.8vw,2rem); border-top: 1px solid var(--line); align-items: center }
+  .talk { display: grid; grid-template-columns: var(--art-width) 1fr auto auto; padding: 1.5rem 0; gap: clamp(1rem,2.8vw,2rem); border-top: 1px solid var(--line); align-items: center }
   img { width: 100%; height: auto }
   h3 { font-size: clamp(1.28rem,2vw,1.58rem); font-weight: 535; letter-spacing: -.018em }
   p, small { color: var(--muted) }
   @media(max-width:620px) {
-    .talk { grid-template-columns: 4.2rem 1fr auto; gap: .5rem .65rem }
+    .talk { grid-template-columns: var(--art-width) 1fr auto; gap: .5rem .65rem }
     .talk div { grid-area: 2/1/3/4 }
+  }
+  @media(max-width:560px) {
+    .page { --art-width: max(5rem, 16.25vw) }
   }
 </style>
